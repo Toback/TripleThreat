@@ -2,7 +2,8 @@ extends Node2D
 
 enum GameState {
 	PLAYING,
-	BETWEEN_ROUNDS
+	BETWEEN_ROUNDS,
+	PAUSED
 }
 
 var score = 0
@@ -12,6 +13,8 @@ const TIME_UNTIL_DESTROYED = 0.5
 @warning_ignore("unused_signal") signal snail_win(team: String)
 @warning_ignore("unused_signal") signal berry_win(team: String)
 @warning_ignore("unused_signal") signal score_berry(team: String)
+@warning_ignore("unused_signal") signal set_over(team: String)
+@warning_ignore("unused_signal") signal pause_game(player_id: int)
 
 func play_sound(player: AudioStreamPlayer2D, sound: AudioStream, volume_db: float = 0.0, random_offset: float = 0.0, offset: float = 0.0) -> void:
 	player.stream = sound

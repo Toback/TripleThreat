@@ -520,6 +520,33 @@ text = "Go!"
 horizontal_alignment = 1
 autowrap_mode = 2
 
+[node name="PauseMenu" type="CanvasLayer" parent="GameManager"]
+process_mode = 3
+offset = Vector2(-260, -20)
+transform = Transform2D(1, 0, 0, 1, -260, -20)
+
+[node name="FadeToBlackColorRect2" type="ColorRect" parent="GameManager/PauseMenu"]
+visible = false
+modulate = Color(1, 1, 1, 0.49803922)
+offset_left = -15.0
+offset_top = -17.999998
+offset_right = 78.418396
+offset_bottom = 75.47369
+scale = Vector2(24.962963, 14.25)
+color = Color(0, 0, 0, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="GameManager/PauseMenu"]
+offset_left = 260.0
+offset_top = 20.0
+offset_right = 1860.0
+offset_bottom = 1220.0
+
+[node name="Label" type="Label" parent="GameManager/PauseMenu/CenterContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_52xeq")
+theme_override_font_sizes/font_size = 200
+text = "Paused"
+
 [node name="Map" parent="." instance=ExtResource("14_bf5ui")]
 
 [node name="Camera2D" type="Camera2D" parent="."]

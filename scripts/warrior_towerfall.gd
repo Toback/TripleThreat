@@ -11,6 +11,7 @@ var bounce_speed: Vector2 = Vector2.ZERO
 var state: State
 var input_dir: Vector2
 var input_jump: bool
+var input_pause: bool
 var input_dash: bool
 var grounded: bool = false
 var walled: bool = false
@@ -71,14 +72,22 @@ func _ready() -> void:
 	state = idle_state
 	
 func _process(delta: float) -> void:
-	if Global.game_state != Global.GameState.PLAYING:
+	if Global.game_state == Global.GameState.BETWEEN_ROUNDS:
 		input_dir = Vector2.ZERO
 		input_jump = false
 		input_dash = false
-	else:
+	elif Global.game_state == Global.GameState.PAUSED:
+		input_dir = Vector2.ZERO
+		input_jump = false
+		input_dash = false
+		if player_input.wants_pause(PLAYER_ID):
+			Global.pause_game.emit(PLAYER_ID)
+	elif Global.game_state == Global.GameState.PLAYING:
 		input_dir = player_input.get_movement_direction(PLAYER_ID)
 		input_jump = player_input.wants_jump(PLAYER_ID)
 		input_dash = player_input.wants_dash(PLAYER_ID)
+		if player_input.wants_pause(PLAYER_ID):
+			Global.pause_game.emit(PLAYER_ID)
 	 
 	#hair.update_hair(global_position, current_facing_direction().x)
 	#print("warrior ",global_position)

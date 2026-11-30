@@ -43,3 +43,8 @@ func back_colliding_with_wall(body) -> int:
 	else:
 		return 0
 	
+func wants_pause(player_id: int) -> bool:
+	if not Input.get_joy_name(0) or not Input.get_joy_name(1):
+		return Input.is_action_just_pressed("pause")
+	else:
+		return MultiplayerInput.is_action_just_pressed(player_id, "pause")
