@@ -3,7 +3,6 @@ extends Node
 var current_round_number = 1
 var blue_team_score = 0
 var gold_team_score = 0
-var score
 var TIME_SCALE = 0.2
 var audio_stream: AudioStreamPlayer2D
 var audio_stream_2: AudioStreamPlayer2D
@@ -13,7 +12,9 @@ var audio_stream_2: AudioStreamPlayer2D
 @onready var current_round = $"../CurrentRound"
 @onready var score_label: Label = $ScoreLabel
 @onready var fade_to_black = $CanvasLayer/FadeToBlackColorRect
+@onready var fade_to_black_pause_menu = $PauseMenu/FadeToBlackColorRect2
 @onready var round_end_ui = $CanvasLayer/RoundEndUI
+@onready var pause_menu_ui = $PauseMenu/CenterContainer
 
 @onready var gold_win_bar = $CanvasLayer/RoundEndUI/GoldWinBar/ActualWins
 @onready var gold_win_icons = gold_win_bar.get_children()
@@ -32,16 +33,44 @@ var go_control_pos
 
 func _ready() -> void:
 	round_end_ui.visible = false
+	pause_menu_ui.visible = false
+	fade_to_black_pause_menu.visible = false
 	round_control_pos = round_control.position
 	go_control_pos = go_control.position
 	Global.snail_win.connect(round_win)
 	Global.berry_win.connect(round_win)
+	Global.pause_game.connect(handle_pause)
 	audio_stream = AudioStreamPlayer2D.new()
 	add_child(audio_stream)
 	audio_stream_2 = AudioStreamPlayer2D.new()
 	add_child(audio_stream_2)
-	#Engine.time_scale = 0.3
 	start_round()
+
+func handle_pause(player_id: int):
+	if Global.game_state == Global.GameState.PLAYING:
+		Global.game_state = Global.GameState.PAUSED
+		bring_up_pause_menu()
+	elif Global.game_state == Global.GameState.PAUSED:
+		close_pause_menu()
+		Global.game_state = Global.GameState.PLAYING
+		
+func bring_up_pause_menu():
+	pause_menu_ui.visible = true
+	fade_to_black_pause_menu.visible = true
+	
+	# Working fade in of the pause menu. Not using because face in takes time 
+	# which engine.time_scale = 0 doesn't work with	
+	#fade_to_black_pause_menu.color = Color.BLACK
+	#fade_to_black_pause_menu.modulate = Color(1, 1, 1, 0)
+	#var tween_darken = create_tween()
+	#tween_darken.tween_property(fade_to_black_pause_menu, "modulate:a", 0.5, 0.4 * TIME_SCALE)
+	#await get_tree().create_timer(0.4 * TIME_SCALE).timeout
+	Engine.time_scale = 0.0
+
+func close_pause_menu():
+	pause_menu_ui.visible = false
+	fade_to_black_pause_menu.visible = false
+	Engine.time_scale = 1.0
 
 func round_win(winning_team: String):
 	if winning_team == "Blue":
@@ -164,7 +193,8 @@ func end_round():
 			blue_win_icons[i].get_node("AnimatedSprite2D2").speed_scale = 1 / TIME_SCALE
 	Global.play_sound(audio_stream_2, round_win_increment, -14)
 	await get_tree().create_timer(1.75 * TIME_SCALE).timeout
-		
+	
+	
 	# Delete current round and instantiate new one
 	current_round.queue_free()
 	add_child(new_round)
