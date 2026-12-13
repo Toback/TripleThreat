@@ -541,11 +541,26 @@ offset_top = 20.0
 offset_right = 1860.0
 offset_bottom = 1220.0
 
-[node name="Label" type="Label" parent="GameManager/PauseMenu/CenterContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="GameManager/PauseMenu/CenterContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="GameManager/PauseMenu/CenterContainer/VBoxContainer"]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_52xeq")
 theme_override_font_sizes/font_size = 200
 text = "Paused"
+
+[node name="ResumeButton" type="Button" parent="GameManager/PauseMenu/CenterContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 50
+text = "  Resume  "
+
+[node name="ExitToMainMenuButton" type="Button" parent="GameManager/PauseMenu/CenterContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 50
+text = "  Exit to Main Menu "
 
 [node name="Map" parent="." instance=ExtResource("14_bf5ui")]
 
@@ -572,6 +587,9 @@ position = Vector2(141, -50)
 
 [node name="AwardHole4" parent="." groups=["Blue"] instance=ExtResource("7_l61hr")]
 position = Vector2(-140, -50)
+
+[connection signal="pressed" from="GameManager/PauseMenu/CenterContainer/VBoxContainer/ResumeButton" to="GameManager" method="_on_resume_button_pressed"]
+[connection signal="pressed" from="GameManager/PauseMenu/CenterContainer/VBoxContainer/ExitToMainMenuButton" to="GameManager" method="_on_exit_to_main_menu_button_pressed"]
 
 [editable path="CurrentRound"]
 [editable path="CurrentRound/warrior/WarriorTowerfall"]
