@@ -570,28 +570,17 @@ zoom = Vector2(5, 5)
 
 [node name="CurrentRound" parent="." instance=ExtResource("6_tqcwa")]
 
-[node name="Award" parent="." instance=ExtResource("8_ln8re")]
-position = Vector2(-59, 40)
+[node name="Award3" parent="CurrentRound" instance=ExtResource("8_ln8re")]
+position = Vector2(-59, 99)
 
-[node name="Award2" parent="." instance=ExtResource("8_ln8re")]
-position = Vector2(62, 40)
-
-[node name="AwardHole" parent="." groups=["Blue"] instance=ExtResource("7_l61hr")]
-position = Vector2(-26, -60)
-
-[node name="AwardHole2" parent="." groups=["Gold"] instance=ExtResource("7_l61hr")]
-position = Vector2(26, -60)
-
-[node name="AwardHole3" parent="." groups=["Gold"] instance=ExtResource("7_l61hr")]
-position = Vector2(141, -50)
-
-[node name="AwardHole4" parent="." groups=["Blue"] instance=ExtResource("7_l61hr")]
-position = Vector2(-140, -50)
+[node name="AwardHole5" parent="CurrentRound" groups=["Blue"] instance=ExtResource("7_l61hr")]
+position = Vector2(-129, 70)
 
 [connection signal="pressed" from="GameManager/PauseMenu/CenterContainer/VBoxContainer/ResumeButton" to="GameManager" method="_on_resume_button_pressed"]
 [connection signal="pressed" from="GameManager/PauseMenu/CenterContainer/VBoxContainer/ExitToMainMenuButton" to="GameManager" method="_on_exit_to_main_menu_button_pressed"]
 
 [editable path="CurrentRound"]
 [editable path="CurrentRound/warrior/WarriorTowerfall"]
-[editable path="Award"]
-[editable path="Award2"]
+[editable path="CurrentRound/Award"]
+[editable path="CurrentRound/Award2"]
+[editable path="CurrentRound/Award3"]
