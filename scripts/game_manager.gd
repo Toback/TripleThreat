@@ -2,7 +2,11 @@ extends Node
 
 var current_round_number = 1
 var blue_team_score = 0
+var blue_team_current_berries: int
+var blue_berries_needed_to_win: int
 var gold_team_score = 0
+var gold_team_current_berries: int
+var gold_berries_needed_to_win: int
 var TIME_SCALE = 0.2
 var player_id_of_pauser = -1
 var audio_stream: AudioStreamPlayer2D
@@ -39,6 +43,7 @@ func _ready() -> void:
 	go_control_pos = go_control.position
 	Global.snail_win.connect(round_win)
 	Global.berry_win.connect(round_win)
+	Global.score_berry.connect(handle_score_berry)
 	Global.pause_game.connect(handle_pause)
 	audio_stream = AudioStreamPlayer2D.new()
 	add_child(audio_stream)
@@ -75,6 +80,17 @@ func _on_resume_button_pressed() -> void:
 	var player_id: int = player_id_of_pauser
 	player_id_of_pauser = -1
 	handle_pause(player_id)
+	
+func handle_score_berry(team: String):
+	if team == "Gold":
+		gold_team_current_berries += 1
+	if team == "Blue":
+		blue_team_current_berries += 1
+	
+	if gold_team_current_berries == gold_berries_needed_to_win or\
+	   blue_team_current_berries == blue_berries_needed_to_win:
+		Global.berry_win.emit(team)
+	
 
 func round_win(winning_team: String):
 	if winning_team == "Blue":
@@ -111,6 +127,18 @@ func slam_label(label: Label):
 		.set_ease(Tween.EASE_OUT)
 
 func start_round():
+	# handle game state values
+	blue_team_current_berries = 0
+	gold_team_current_berries = 0
+	blue_berries_needed_to_win = 0
+	gold_berries_needed_to_win = 0
+	for node in get_tree().get_nodes_in_group("Blue"):
+		if node is AwardHole:
+			blue_berries_needed_to_win += 1
+			
+	for node in get_tree().get_nodes_in_group("Gold"):
+		if node is AwardHole:
+			gold_berries_needed_to_win += 1
 	# Set up UI to play again. Useful for 2nd round and onwards	
 	Engine.time_scale = 1.0
 	Global.play_sound(audio_stream, round_start_sound, -20)
@@ -197,6 +225,7 @@ func end_round():
 	
 	# Delete current round and instantiate new one
 	current_round.queue_free()
+	await current_round.tree_exited
 	add_child(new_round)
 	current_round = new_round
 	
