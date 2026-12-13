@@ -19,6 +19,7 @@ func _ready():
 	audio_stream = AudioStreamPlayer2D.new()
 	add_child(audio_stream)
 	audio_stream.bus = "Reverb"
+	Global.pause_game.connect(handle_pause)
 
 func _player_rides_snail(body):
 	if body.is_in_group("Player"):
@@ -58,6 +59,9 @@ func _snail_crossed_finish_line(area):
 	#fade_tween.tween_property(audio_stream, "volume_db", -80.0, 0.1)
 	#fade_tween.tween_callback(audio_stream.stop)
 
+func handle_pause(player_id: int):
+	audio_stream.stream_paused = true
+	
 func _physics_process(delta):
 	var blue_count = 0
 	var gold_count = 0
@@ -85,8 +89,11 @@ func _physics_process(delta):
 		direction = 0
 	
 	if moving:
-		if !audio_stream.playing:
-			Global.play_sound(audio_stream, disco_ball_sound, -18.0, 0.0, 0.0)
+		if Global.game_state == Global.GameState.PLAYING:
+			if audio_stream.stream_paused:
+				audio_stream.stream_paused = false
+			elif !audio_stream.playing:
+				Global.play_sound(audio_stream, disco_ball_sound, -18.0, 0.0, 0.0)
 	else:
 		if audio_stream.playing:
 			audio_stream.stop()

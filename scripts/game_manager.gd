@@ -4,6 +4,7 @@ var current_round_number = 1
 var blue_team_score = 0
 var gold_team_score = 0
 var TIME_SCALE = 0.2
+var player_id_of_pauser = -1
 var audio_stream: AudioStreamPlayer2D
 var audio_stream_2: AudioStreamPlayer2D
 @export var round_win_sound: AudioStream 
@@ -30,7 +31,6 @@ var audio_stream_2: AudioStreamPlayer2D
 var round_control_pos
 var go_control_pos
 
-
 func _ready() -> void:
 	round_end_ui.visible = false
 	pause_menu_ui.visible = false
@@ -49,28 +49,32 @@ func _ready() -> void:
 func handle_pause(player_id: int):
 	if Global.game_state == Global.GameState.PLAYING:
 		Global.game_state = Global.GameState.PAUSED
-		bring_up_pause_menu()
+		bring_up_pause_menu(player_id)
 	elif Global.game_state == Global.GameState.PAUSED:
 		close_pause_menu()
 		Global.game_state = Global.GameState.PLAYING
 		
-func bring_up_pause_menu():
+func bring_up_pause_menu(player_id: int):
 	pause_menu_ui.visible = true
 	fade_to_black_pause_menu.visible = true
-	
-	# Working fade in of the pause menu. Not using because face in takes time 
-	# which engine.time_scale = 0 doesn't work with	
-	#fade_to_black_pause_menu.color = Color.BLACK
-	#fade_to_black_pause_menu.modulate = Color(1, 1, 1, 0)
-	#var tween_darken = create_tween()
-	#tween_darken.tween_property(fade_to_black_pause_menu, "modulate:a", 0.5, 0.4 * TIME_SCALE)
-	#await get_tree().create_timer(0.4 * TIME_SCALE).timeout
+	$PauseMenu/CenterContainer/VBoxContainer/ResumeButton.grab_focus()
+	player_id_of_pauser = player_id
 	Engine.time_scale = 0.0
 
 func close_pause_menu():
 	pause_menu_ui.visible = false
 	fade_to_black_pause_menu.visible = false
 	Engine.time_scale = 1.0
+	
+func _on_exit_to_main_menu_button_pressed() -> void:
+	get_tree().change_scene_to_file(
+        "res://scenes/main_menu.tscn"
+	)
+	
+func _on_resume_button_pressed() -> void:
+	var player_id: int = player_id_of_pauser
+	player_id_of_pauser = -1
+	handle_pause(player_id)
 
 func round_win(winning_team: String):
 	if winning_team == "Blue":
@@ -83,10 +87,6 @@ func round_win(winning_team: String):
 	current_round_number += 1
 		
 	end_round()
-
-#func update_score_label():
-	#score_label.text = "Blue Team " + str(blue_team_score) + " \nGold Team " + str(gold_team_score)
-	
 	
 
 func slam_label(label: Label):
