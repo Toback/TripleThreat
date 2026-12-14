@@ -1,6 +1,6 @@
 extends Node
 
-var wins_needed: int = 5
+var wins_needed: int = 2
 var current_round_number: int = 1
 var blue_team_score: int = 0
 var blue_team_current_berries: int
