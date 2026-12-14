@@ -1,6 +1,7 @@
-[gd_scene load_steps=2 format=3 uid="uid://oc3fpq2b7s1t"]
+[gd_scene load_steps=3 format=3 uid="uid://oc3fpq2b7s1t"]
 
 [ext_resource type="Script" uid="uid://bfmf8ms3r63dl" path="res://scripts/game_end_screen.gd" id="1_vhxyv"]
+[ext_resource type="AudioStream" uid="uid://cf8yd37r2wabw" path="res://assets/sounds/FreeSound/game_end_sound.wav" id="2_5cwsn"]
 
 [node name="Control" type="Control"]
 layout_mode = 3
@@ -10,6 +11,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_vhxyv")
+game_end_sound = ExtResource("2_5cwsn")
 
 [node name="CenterContainer" type="CenterContainer" parent="."]
 layout_mode = 0

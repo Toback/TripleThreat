@@ -16,7 +16,7 @@ visible = false
 script = ExtResource("5_4mt0l")
 
 [node name="WarriorTowerfall" parent="warrior" instance=ExtResource("2_dkele")]
-position = Vector2(-95, -38)
+position = Vector2(-95, -40)
 
 [node name="AnimatedSprite2D" parent="warrior/WarriorTowerfall" index="2"]
 autoplay = "jump"

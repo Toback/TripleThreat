@@ -570,6 +570,9 @@ zoom = Vector2(5, 5)
 
 [node name="CurrentRound" parent="." instance=ExtResource("6_tqcwa")]
 
+[node name="AnimatedSprite2D" parent="CurrentRound/warrior/WarriorTowerfall" index="2"]
+autoplay = "idle"
+
 [node name="Award3" parent="CurrentRound" instance=ExtResource("8_ln8re")]
 position = Vector2(-59, 99)
 

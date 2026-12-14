@@ -88,7 +88,7 @@ func _process(delta: float) -> void:
 		input_dash = player_input.wants_dash(PLAYER_ID)
 		if player_input.wants_pause(PLAYER_ID):
 			Global.pause_game.emit(PLAYER_ID)
-	 
+	
 	#hair.update_hair(global_position, current_facing_direction().x)
 	#print("warrior ",global_position)
 	#_handle_be rry_sprite()
