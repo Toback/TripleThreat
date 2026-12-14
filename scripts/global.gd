@@ -6,8 +6,8 @@ enum GameState {
 	PAUSED
 }
 
-var score = 0
-var game_state = GameState.BETWEEN_ROUNDS
+var winning_team: String = "test"
+var game_state: GameState = GameState.BETWEEN_ROUNDS
 
 const TIME_UNTIL_DESTROYED = 0.5
 @warning_ignore("unused_signal") signal snail_win(team: String)

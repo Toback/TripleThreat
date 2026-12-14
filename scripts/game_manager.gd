@@ -1,14 +1,15 @@
 extends Node
 
-var current_round_number = 1
-var blue_team_score = 0
+var wins_needed: int = 5
+var current_round_number: int = 1
+var blue_team_score: int = 0
 var blue_team_current_berries: int
 var blue_berries_needed_to_win: int
-var gold_team_score = 0
+var gold_team_score: int = 0
 var gold_team_current_berries: int
 var gold_berries_needed_to_win: int
 var TIME_SCALE = 0.2
-var player_id_of_pauser = -1
+var player_id_of_pauser: int = -1
 var audio_stream: AudioStreamPlayer2D
 var audio_stream_2: AudioStreamPlayer2D
 @export var round_win_sound: AudioStream 
@@ -100,9 +101,15 @@ func round_win(winning_team: String):
 		print("game manager says gold wins")
 		gold_team_score += 1
 		
+	Global.winning_team = winning_team
 	current_round_number += 1
-		
+	
 	end_round()
+
+func game_end():
+	get_tree().change_scene_to_file(
+        "res://scenes/game_end_screen.tscn"
+	)
 	
 
 func slam_label(label: Label):
@@ -233,4 +240,8 @@ func end_round():
 	round_end_ui.visible = false
 	fade_to_black.modulate.a = 0.0
 	
-	start_round()
+	if gold_team_score == wins_needed or\
+	   blue_team_score == wins_needed:
+		game_end()
+	else:
+		start_round()
