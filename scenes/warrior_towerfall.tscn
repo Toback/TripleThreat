@@ -1,4 +1,4 @@
-[gd_scene load_steps=120 format=3 uid="uid://et6833aeepvd"]
+[gd_scene load_steps=123 format=3 uid="uid://et6833aeepvd"]
 
 [ext_resource type="Script" uid="uid://lcvjfaeyrru7" path="res://scripts/warrior_towerfall.gd" id="1_stw0o"]
 [ext_resource type="Texture2D" uid="uid://bgwy451r2s1e8" path="res://assets/sprites/BerryHoleFilled.png" id="2_stw0o"]
@@ -42,7 +42,10 @@
 [ext_resource type="Material" uid="uid://djwircw3ac42o" path="res://assets/materials/DashMaterial.tres" id="37_6yc7v"]
 [ext_resource type="Script" uid="uid://bgku1uv76kncj" path="res://scripts/state_ledge_grab.gd" id="37_irf6q"]
 [ext_resource type="AudioStream" uid="uid://wtrb08ujv00b" path="res://assets/sounds/FreeSound/grab_2.wav" id="39_mlcvi"]
+[ext_resource type="Script" uid="uid://cphe5cgb76dw0" path="res://scripts/state_collision_test.gd" id="40_dubwe"]
 [ext_resource type="Script" uid="uid://dpvjhfb1fthcv" path="res://scripts/light_wrap_duplicates.gd" id="40_mptwn"]
+[ext_resource type="Script" uid="uid://52cundcld6qt" path="res://scripts/state_dead.gd" id="41_juc5n"]
+[ext_resource type="AudioStream" uid="uid://btn1tq1oiw6o7" path="res://assets/sounds/bfxr/death_sound.wav" id="42_q6fkr"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_x06ey"]
 atlas = ExtResource("4_xaayg")
@@ -721,7 +724,7 @@ height = 40
 fill = 1
 fill_from = Vector2(0.5, 0.5)
 
-[node name="warriorTowerfall" type="CharacterBody2D" groups=["Blue", "Player"]]
+[node name="warriorTowerfall" type="CharacterBody2D" groups=["Player"]]
 light_mask = 8
 z_index = 5
 collision_layer = 6
@@ -890,6 +893,13 @@ wall_cling_sound = ExtResource("34_71uli")
 [node name="ledge_grab_state" type="Node" parent="states"]
 script = ExtResource("37_irf6q")
 ledge_grab_sound = ExtResource("39_mlcvi")
+
+[node name="collision_test_state" type="Node" parent="states"]
+script = ExtResource("40_dubwe")
+
+[node name="dead_state" type="Node" parent="states"]
+script = ExtResource("41_juc5n")
+death_sound = ExtResource("42_q6fkr")
 
 [node name="LightContainer" type="Node2D" parent="."]
 

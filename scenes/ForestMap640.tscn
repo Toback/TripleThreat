@@ -20,12 +20,12 @@ shader_parameter/frequency = 2.30000010925
 shader_parameter/phase_offset = 0.0
 shader_parameter/updates_per_second = 4.000000142499999
 
-[sub_resource type="Gradient" id="Gradient_6k6j1"]
+[sub_resource type="Gradient" id="Gradient_u5kmh"]
 offsets = PackedFloat32Array(1)
 colors = PackedColorArray(1, 1, 1, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_m335s"]
-gradient = SubResource("Gradient_6k6j1")
+gradient = SubResource("Gradient_u5kmh")
 width = 320
 height = 240
 fill = 2
@@ -112,7 +112,7 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2klcf"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_maecu"]
 texture = ExtResource("10_8rxwu")
 texture_region_size = Vector2i(10, 10)
 0:0/0 = 0
@@ -209,7 +209,7 @@ texture_region_size = Vector2i(10, 10)
 [sub_resource type="TileSet" id="TileSet_2lpho"]
 tile_size = Vector2i(10, 10)
 physics_layer_0/collision_layer = 1
-sources/1 = SubResource("TileSetAtlasSource_2klcf")
+sources/1 = SubResource("TileSetAtlasSource_maecu")
 
 [node name="Map" type="Node2D"]
 

@@ -9,7 +9,7 @@ func enter() -> void:
 	#print("bounce")
 	bounce_timer = BOUNCE_TIME
 	animated_sprite.play("bounce")
-	play_sound(bounce_sound, 10.0)
+	play_sound(bounce_sound, 5.0)
 	state_label.text = "bouncing"
 	
 func do(_delta: float) -> void:
