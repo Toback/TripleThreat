@@ -4,6 +4,7 @@ var coyote_timer: float
 var dash_coyote_timer: float
 var jump_buffer_timer: float
 var dash_cooldown_timer: float
+var iframe_duration_timer: float
 var freeVelocity: Vector2 = Vector2.ZERO
 var physics_frame: int = 0
 var is_interactable: bool = true
@@ -22,6 +23,7 @@ var award : Award = null
 @onready var wrap_bounds: ReferenceRect = get_tree().get_first_node_in_group("WrapBounds")
 
 @export var PLAYER_ID := 0 
+@export var COLLISION_TEST_DUMMY: bool 
 @export var COYOTO_TIME := 0.05 # Always let warriors start with a big jump in the air
 @export var BOUNCE_TIME := 0.5
 @export var WALL_JUMP_GRACE_TIME := 0.15
@@ -45,15 +47,17 @@ var audio_index: int = 0
 @onready var right_wall_check_for_leaving_jump: RayCast2D = $right_wall_check_for_leaving_jump
 @onready var right_wall_check_for_leaving_jump_top: RayCast2D = $right_wall_check_for_leaving_jump_top
 @onready var state_label: Label = $StateLabel
-@onready var bounce_state: BounceState        = $states/bounce_state 
-@onready var crouch_state: CrouchState        = $states/crouch_state
-@onready var dash_state: DashState            = $states/dash_state
-@onready var flap_state: FlapState            = $states/flap_state     
-@onready var idle_state: IdleState            = $states/idle_state 
-@onready var jump_state: JumpState            = $states/jump_state
-@onready var run_state: RunState              = $states/run_state
-@onready var wall_cling_state: WallClingState = $states/wall_cling_state
-@onready var ledge_grab_state: LedgeGrabState = $states/ledge_grab_state
+@onready var bounce_state: BounceState                = $states/bounce_state 
+@onready var crouch_state: CrouchState                = $states/crouch_state
+@onready var dash_state: DashState                    = $states/dash_state
+@onready var flap_state: FlapState                    = $states/flap_state     
+@onready var idle_state: IdleState                    = $states/idle_state 
+@onready var jump_state: JumpState                    = $states/jump_state
+@onready var run_state: RunState                      = $states/run_state
+@onready var wall_cling_state: WallClingState         = $states/wall_cling_state
+@onready var ledge_grab_state: LedgeGrabState         = $states/ledge_grab_state
+@onready var collision_test_state: CollisionTestState = $states/collision_test_state
+@onready var dead_state: DeadState                    = $states/dead_state
 @onready var player_input: InputComponent     = $input_component
 
 func _ready() -> void:
@@ -69,6 +73,9 @@ func _ready() -> void:
 	run_state.setup(self, animated_sprite, player_input, state_label, audio_streams)
 	wall_cling_state.setup(self, animated_sprite, player_input, state_label, audio_streams)
 	ledge_grab_state.setup(self, animated_sprite, player_input, state_label, audio_streams)
+	collision_test_state.setup(self, animated_sprite, player_input, state_label, audio_streams)
+	dead_state.setup(self, animated_sprite, player_input, state_label, audio_streams)
+	dead_state.respawn_location = global_position
 	state = idle_state
 	
 func _process(delta: float) -> void:
@@ -76,7 +83,7 @@ func _process(delta: float) -> void:
 		input_dir = Vector2.ZERO
 		input_jump = false
 		input_dash = false
-	elif Global.game_state == Global.GameState.PAUSED:
+	elif Global.game_state == Global.GameState.PAUSED or dead_state.death_timer > 0:
 		input_dir = Vector2.ZERO
 		input_jump = false
 		input_dash = false
@@ -116,6 +123,10 @@ func _process(delta: float) -> void:
 			if state != dash_state:
 				set_state(flap_state)
 	
+	if iframe_duration_timer == 0:
+		is_interactable = true
+		animated_sprite.self_modulate = Color.WHITE
+	
 	_select_state()
 
 	state.do(delta)
@@ -123,8 +134,12 @@ func _process(delta: float) -> void:
 func _select_state() -> void:	
 	state.is_complete = false
 	
-	if bounce_state.bounce_timer > 0:
+	if dead_state.death_timer > 0:
+		return
+	elif bounce_state.bounce_timer > 0:
 		set_state(bounce_state)
+	elif COLLISION_TEST_DUMMY:
+		set_state(collision_test_state)
 	elif dash_state.dash_timer > 0:
 		set_state(dash_state)
 	elif grounded:
@@ -189,6 +204,7 @@ func _handle_timers(delta: float) -> void:
 	dash_cooldown_timer = max(dash_cooldown_timer - delta, 0)
 	jump_buffer_timer = max(jump_buffer_timer - delta, 0)
 	wall_jump_grace_timer = max(wall_jump_grace_timer - delta, 0)
+	iframe_duration_timer = max(iframe_duration_timer - delta, 0)
 	
 #func _handle_berry_sprite() -> void:
 	#if has_berry:
@@ -211,6 +227,7 @@ func _physics_process(delta: float) -> void:
 	velocity = freeVelocity
 	
 	_face_input()
+	_extend_iframe_duration()
 	_wrap_character()
 	move_and_slide()
 	grounded = is_on_floor()
@@ -219,6 +236,16 @@ func _physics_process(delta: float) -> void:
 	if (grounded or state == wall_cling_state ) and dash_cooldown_timer == 0:
 		dash_state.can_dash = true
 
+func _extend_iframe_duration() -> void:
+	for body in $HitBox.get_overlapping_bodies():
+		if body == self:
+			continue
+		if body.is_in_group("Player") and !body.is_interactable and (
+			body.is_in_group("Blue") and is_in_group("Gold") or
+			body.is_in_group("Gold") and is_in_group("Blue")
+		):
+			body.iframe_duration_timer = max(body.iframe_duration_timer, body.dead_state.EXTEND_IFRAME_DURATION_TIME)
+			
 #func _wrap_character() -> void:
 	## Horizontal wrap
 	#if global_position.x < -wrap_bounds.size.x/2:
@@ -305,33 +332,36 @@ func _face_input() -> void:
 
 func _on_hit_box_body_entered(_body: Node2D) -> void:
 	# Ensures only 1 player resolves the collision	
-	if get_instance_id() < _body.get_instance_id():
+	if get_instance_id() < _body.get_instance_id() or _body == self:
 		return
-		
-	if _body.is_in_group("Player") and _body != self:
-		# Check height threshhold. If not met, then it's a bounce
-		if abs(abs(global_position.y) - abs(_body.global_position.y))  >= 4.0 and (
-			is_interactable and _body.is_interactable
-		):
-			_body.is_interactable = false
-			_body.platform_collider.set_deferred("disabled", true)
-			_body.animation_player.play("die")
-		else:	
-			var bounce_back = abs(abs(velocity)  + abs(_body.velocity)) * 0.25 
 			
-			if global_position.x > _body.global_position.x:
-				bounce_state.bounce_speed.x = bounce_back.x
-				_body.bounce_state.bounce_speed.x = -bounce_back.x
-			else:
-				bounce_state.bounce_speed.x = -bounce_back.x
-				_body.bounce_state.bounce_speed.x = bounce_back.x
-	
-			bounce_state.bounce_timer = BOUNCE_TIME
-			_body.bounce_state.bounce_timer = BOUNCE_TIME
-
-func respawn() -> void:
-	is_interactable = true
-	platform_collider.set_deferred("disabled", false)
+	# Check both players are alive
+	if is_interactable and _body.is_interactable:
+		# Check if it's a player and on the opposite team
+		if _body.is_in_group("Player") and\
+			(
+				_body.is_in_group("Blue") and is_in_group("Gold") or
+				_body.is_in_group("Gold") and is_in_group("Blue")
+			):
+			# Check height threshhold. If not met, then it's a bounce
+			if abs(abs(_body.global_position.y) - abs(global_position.y)) >=4:
+				# Someone is enough higher than someone else, then determine who dies.
+				if _body.global_position.y < global_position.y:
+					set_state(dead_state)
+				else:
+					_body.set_state(_body.dead_state)
+			else:	
+				var bounce_back = abs(abs(velocity)  + abs(_body.velocity)) * 0.25 
+				
+				if global_position.x > _body.global_position.x:
+					bounce_state.bounce_speed.x = bounce_back.x
+					_body.bounce_state.bounce_speed.x = -bounce_back.x
+				else:
+					bounce_state.bounce_speed.x = -bounce_back.x
+					_body.bounce_state.bounce_speed.x = bounce_back.x
+		
+				bounce_state.bounce_timer = BOUNCE_TIME
+				_body.bounce_state.bounce_timer = BOUNCE_TIME
 
 func current_facing_direction() -> Vector2:
 	if animated_sprite.flip_h:

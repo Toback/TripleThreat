@@ -1,0 +1,578 @@
+[gd_scene load_steps=34 format=3 uid="uid://b1u0cylcfa8vk"]
+
+[ext_resource type="Script" uid="uid://cl5g46p6vr4ao" path="res://scripts/game_manager.gd" id="1_tignw"]
+[ext_resource type="AudioStream" uid="uid://u5iom40d5t5a" path="res://assets/sounds/FreeSound/round_win.wav" id="2_2di3d"]
+[ext_resource type="AudioStream" uid="uid://byxqcjijpix7t" path="res://assets/sounds/FreeSound/round_win_increment.wav" id="3_fw8d0"]
+[ext_resource type="AudioStream" uid="uid://cda8kkff32ogi" path="res://assets/sounds/FreeSound/round_start.wav" id="4_7p2ko"]
+[ext_resource type="FontFile" uid="uid://6rxom0gy206u" path="res://assets/fonts/PixelOperator8-Bold.ttf" id="5_2gptd"]
+[ext_resource type="Texture2D" uid="uid://room8vvm4ftg" path="res://assets/sprites/BlankCoin.png" id="6_tg81a"]
+[ext_resource type="Texture2D" uid="uid://c543yb0ssfuu" path="res://assets/sprites/coin.png" id="7_ev8u0"]
+[ext_resource type="Texture2D" uid="uid://cpfouaxhcs7he" path="res://assets/sprites/RoundStartAnimation.png" id="8_jtndm"]
+[ext_resource type="PackedScene" uid="uid://06e4m5v4ad78" path="res://scenes/ForestMap640.tscn" id="9_s13t8"]
+[ext_resource type="PackedScene" uid="uid://dav7cyfjiq33p" path="res://scenes/collision_test_round.tscn" id="10_ixigb"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i64fm"]
+atlas = ExtResource("7_ev8u0")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_11l1o"]
+atlas = ExtResource("7_ev8u0")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d14el"]
+atlas = ExtResource("7_ev8u0")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1ikuy"]
+atlas = ExtResource("7_ev8u0")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wnlwo"]
+atlas = ExtResource("7_ev8u0")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jig8b"]
+atlas = ExtResource("7_ev8u0")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xmuha"]
+atlas = ExtResource("7_ev8u0")
+region = Rect2(96, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kfxoj"]
+atlas = ExtResource("7_ev8u0")
+region = Rect2(112, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jsmju"]
+atlas = ExtResource("7_ev8u0")
+region = Rect2(128, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s0mny"]
+atlas = ExtResource("7_ev8u0")
+region = Rect2(144, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7cc30"]
+atlas = ExtResource("7_ev8u0")
+region = Rect2(160, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rojmm"]
+atlas = ExtResource("7_ev8u0")
+region = Rect2(176, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_o0vlb"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i64fm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_11l1o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d14el")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1ikuy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wnlwo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jig8b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xmuha")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kfxoj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jsmju")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s0mny")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7cc30")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rojmm")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_msn60"]
+atlas = ExtResource("8_jtndm")
+region = Rect2(0, 0, 258, 258)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b1j7u"]
+atlas = ExtResource("8_jtndm")
+region = Rect2(258, 0, 258, 258)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1bhht"]
+atlas = ExtResource("8_jtndm")
+region = Rect2(516, 0, 258, 258)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1jwfb"]
+atlas = ExtResource("8_jtndm")
+region = Rect2(774, 0, 258, 258)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rkdk7"]
+atlas = ExtResource("8_jtndm")
+region = Rect2(1032, 0, 258, 258)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ofh56"]
+atlas = ExtResource("8_jtndm")
+region = Rect2(1290, 0, 258, 258)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8jfie"]
+atlas = ExtResource("8_jtndm")
+region = Rect2(1548, 0, 258, 258)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2tnu1"]
+atlas = ExtResource("8_jtndm")
+region = Rect2(1806, 0, 258, 258)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b57cp"]
+atlas = ExtResource("8_jtndm")
+region = Rect2(2064, 0, 258, 258)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_cpv2x"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_msn60")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b1j7u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1bhht")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1jwfb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rkdk7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ofh56")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8jfie")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2tnu1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b57cp")
+}],
+"loop": false,
+"name": &"default",
+"speed": 10.0
+}]
+
+[node name="MultiplayerArena" type="Node2D"]
+
+[node name="GameManager" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("1_tignw")
+round_win_sound = ExtResource("2_2di3d")
+round_win_increment = ExtResource("3_fw8d0")
+round_start_sound = ExtResource("4_7p2ko")
+
+[node name="ScoreLabel" type="Label" parent="GameManager"]
+process_mode = 3
+visible = false
+offset_left = 175.0
+offset_top = -73.0
+offset_right = 267.0
+offset_bottom = -50.0
+theme_override_colors/font_color = Color(0.0980392, 0.313726, 0.752941, 1)
+theme_override_fonts/font = ExtResource("5_2gptd")
+theme_override_font_sizes/font_size = 8
+text = "Blue Team 0
+Gold Team 0"
+horizontal_alignment = 1
+autowrap_mode = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="GameManager"]
+process_mode = 3
+offset = Vector2(-260, -20)
+transform = Transform2D(1, 0, 0, 1, -260, -20)
+
+[node name="FadeToBlackColorRect" type="ColorRect" parent="GameManager/CanvasLayer"]
+offset_left = -15.0
+offset_top = -17.999998
+offset_right = 78.418396
+offset_bottom = 75.47369
+scale = Vector2(24.962963, 14.25)
+color = Color(0, 0, 0, 0)
+
+[node name="RoundEndUI" type="Control" parent="GameManager/CanvasLayer"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="GoldWinBar" type="Control" parent="GameManager/CanvasLayer/RoundEndUI"]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="BlankSpots" type="HBoxContainer" parent="GameManager/CanvasLayer/RoundEndUI/GoldWinBar"]
+layout_mode = 0
+offset_left = 1049.0
+offset_top = 429.0
+offset_right = 1103.0
+offset_bottom = 469.0
+scale = Vector2(13.2823925, 3.3004081)
+theme_override_constants/separation = 1
+
+[node name="TextureRect" type="TextureRect" parent="GameManager/CanvasLayer/RoundEndUI/GoldWinBar/BlankSpots"]
+layout_mode = 2
+texture = ExtResource("6_tg81a")
+
+[node name="TextureRect2" type="TextureRect" parent="GameManager/CanvasLayer/RoundEndUI/GoldWinBar/BlankSpots"]
+layout_mode = 2
+texture = ExtResource("6_tg81a")
+
+[node name="TextureRect3" type="TextureRect" parent="GameManager/CanvasLayer/RoundEndUI/GoldWinBar/BlankSpots"]
+layout_mode = 2
+texture = ExtResource("6_tg81a")
+
+[node name="TextureRect4" type="TextureRect" parent="GameManager/CanvasLayer/RoundEndUI/GoldWinBar/BlankSpots"]
+layout_mode = 2
+texture = ExtResource("6_tg81a")
+
+[node name="TextureRect5" type="TextureRect" parent="GameManager/CanvasLayer/RoundEndUI/GoldWinBar/BlankSpots"]
+layout_mode = 2
+texture = ExtResource("6_tg81a")
+
+[node name="ActualWins" type="HBoxContainer" parent="GameManager/CanvasLayer/RoundEndUI/GoldWinBar"]
+layout_mode = 0
+offset_left = 1048.0
+offset_top = 429.0
+offset_right = 1092.0
+offset_bottom = 469.0
+scale = Vector2(13.2823925, 3.3004081)
+theme_override_constants/separation = 11
+
+[node name="Control" type="Control" parent="GameManager/CanvasLayer/RoundEndUI/GoldWinBar/ActualWins"]
+visible = false
+layout_mode = 2
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="GameManager/CanvasLayer/RoundEndUI/GoldWinBar/ActualWins/Control"]
+z_index = 1
+position = Vector2(5.0442734, 19.997543)
+scale = Vector2(0.9693285, 3.9010332)
+sprite_frames = SubResource("SpriteFrames_o0vlb")
+autoplay = "default"
+
+[node name="Control2" type="Control" parent="GameManager/CanvasLayer/RoundEndUI/GoldWinBar/ActualWins"]
+visible = false
+layout_mode = 2
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="GameManager/CanvasLayer/RoundEndUI/GoldWinBar/ActualWins/Control2"]
+z_index = 1
+position = Vector2(5.0442734, 19.997543)
+scale = Vector2(0.9693285, 3.9010332)
+sprite_frames = SubResource("SpriteFrames_o0vlb")
+autoplay = "default"
+
+[node name="Control3" type="Control" parent="GameManager/CanvasLayer/RoundEndUI/GoldWinBar/ActualWins"]
+visible = false
+layout_mode = 2
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="GameManager/CanvasLayer/RoundEndUI/GoldWinBar/ActualWins/Control3"]
+z_index = 1
+position = Vector2(5.0442734, 19.997543)
+scale = Vector2(0.9693285, 3.9010332)
+sprite_frames = SubResource("SpriteFrames_o0vlb")
+autoplay = "default"
+
+[node name="Control4" type="Control" parent="GameManager/CanvasLayer/RoundEndUI/GoldWinBar/ActualWins"]
+visible = false
+layout_mode = 2
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="GameManager/CanvasLayer/RoundEndUI/GoldWinBar/ActualWins/Control4"]
+z_index = 1
+position = Vector2(5.0442734, 19.997543)
+scale = Vector2(0.9693285, 3.9010332)
+sprite_frames = SubResource("SpriteFrames_o0vlb")
+autoplay = "default"
+
+[node name="Control5" type="Control" parent="GameManager/CanvasLayer/RoundEndUI/GoldWinBar/ActualWins"]
+visible = false
+layout_mode = 2
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="GameManager/CanvasLayer/RoundEndUI/GoldWinBar/ActualWins/Control5"]
+z_index = 1
+position = Vector2(5.0442734, 19.997543)
+scale = Vector2(0.9693285, 3.9010332)
+sprite_frames = SubResource("SpriteFrames_o0vlb")
+autoplay = "default"
+
+[node name="BlueWinBar" type="Control" parent="GameManager/CanvasLayer/RoundEndUI"]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="BlankSpots" type="HBoxContainer" parent="GameManager/CanvasLayer/RoundEndUI/BlueWinBar"]
+layout_mode = 0
+offset_left = 1049.0
+offset_top = 676.0
+offset_right = 1103.0
+offset_bottom = 716.0
+scale = Vector2(13.2823925, 3.3004081)
+theme_override_constants/separation = 1
+
+[node name="TextureRect" type="TextureRect" parent="GameManager/CanvasLayer/RoundEndUI/BlueWinBar/BlankSpots"]
+layout_mode = 2
+texture = ExtResource("6_tg81a")
+
+[node name="TextureRect2" type="TextureRect" parent="GameManager/CanvasLayer/RoundEndUI/BlueWinBar/BlankSpots"]
+layout_mode = 2
+texture = ExtResource("6_tg81a")
+
+[node name="TextureRect3" type="TextureRect" parent="GameManager/CanvasLayer/RoundEndUI/BlueWinBar/BlankSpots"]
+layout_mode = 2
+texture = ExtResource("6_tg81a")
+
+[node name="TextureRect4" type="TextureRect" parent="GameManager/CanvasLayer/RoundEndUI/BlueWinBar/BlankSpots"]
+layout_mode = 2
+texture = ExtResource("6_tg81a")
+
+[node name="TextureRect5" type="TextureRect" parent="GameManager/CanvasLayer/RoundEndUI/BlueWinBar/BlankSpots"]
+layout_mode = 2
+texture = ExtResource("6_tg81a")
+
+[node name="ActualWins" type="HBoxContainer" parent="GameManager/CanvasLayer/RoundEndUI/BlueWinBar"]
+layout_mode = 0
+offset_left = 1049.0
+offset_top = 676.0
+offset_right = 1093.0
+offset_bottom = 716.0
+scale = Vector2(13.2823925, 3.3004081)
+theme_override_constants/separation = 11
+
+[node name="Control" type="Control" parent="GameManager/CanvasLayer/RoundEndUI/BlueWinBar/ActualWins"]
+visible = false
+layout_mode = 2
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="GameManager/CanvasLayer/RoundEndUI/BlueWinBar/ActualWins/Control"]
+z_index = 1
+position = Vector2(5.0442734, 19.997543)
+scale = Vector2(0.9693285, 3.9010332)
+sprite_frames = SubResource("SpriteFrames_o0vlb")
+autoplay = "default"
+
+[node name="Control2" type="Control" parent="GameManager/CanvasLayer/RoundEndUI/BlueWinBar/ActualWins"]
+visible = false
+layout_mode = 2
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="GameManager/CanvasLayer/RoundEndUI/BlueWinBar/ActualWins/Control2"]
+z_index = 1
+position = Vector2(5.0442734, 19.997543)
+scale = Vector2(0.9693285, 3.9010332)
+sprite_frames = SubResource("SpriteFrames_o0vlb")
+autoplay = "default"
+
+[node name="Control3" type="Control" parent="GameManager/CanvasLayer/RoundEndUI/BlueWinBar/ActualWins"]
+visible = false
+layout_mode = 2
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="GameManager/CanvasLayer/RoundEndUI/BlueWinBar/ActualWins/Control3"]
+z_index = 1
+position = Vector2(5.0442734, 19.997543)
+scale = Vector2(0.9693285, 3.9010332)
+sprite_frames = SubResource("SpriteFrames_o0vlb")
+autoplay = "default"
+
+[node name="Control4" type="Control" parent="GameManager/CanvasLayer/RoundEndUI/BlueWinBar/ActualWins"]
+visible = false
+layout_mode = 2
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="GameManager/CanvasLayer/RoundEndUI/BlueWinBar/ActualWins/Control4"]
+z_index = 1
+position = Vector2(5.0442734, 19.997543)
+scale = Vector2(0.9693285, 3.9010332)
+sprite_frames = SubResource("SpriteFrames_o0vlb")
+autoplay = "default"
+
+[node name="Control5" type="Control" parent="GameManager/CanvasLayer/RoundEndUI/BlueWinBar/ActualWins"]
+visible = false
+layout_mode = 2
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="GameManager/CanvasLayer/RoundEndUI/BlueWinBar/ActualWins/Control5"]
+z_index = 1
+position = Vector2(5.0442734, 19.997543)
+scale = Vector2(0.9693285, 3.9010332)
+sprite_frames = SubResource("SpriteFrames_o0vlb")
+autoplay = "default"
+
+[node name="GoldTeamLabel" type="Label" parent="GameManager/CanvasLayer/RoundEndUI"]
+layout_mode = 0
+offset_left = 220.0
+offset_top = 455.0
+offset_right = 312.0
+offset_bottom = 478.0
+scale = Vector2(10.148692, 10.148692)
+theme_override_colors/font_color = Color(0.8129145, 0.57017386, 1.92523e-07, 1)
+theme_override_fonts/font = ExtResource("5_2gptd")
+theme_override_font_sizes/font_size = 8
+text = "Gold Team"
+horizontal_alignment = 1
+autowrap_mode = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="BlueTeamLabel" type="Label" parent="GameManager/CanvasLayer/RoundEndUI"]
+layout_mode = 0
+offset_left = 220.0
+offset_top = 699.0
+offset_right = 312.0
+offset_bottom = 722.0
+scale = Vector2(10.148692, 10.148692)
+theme_override_colors/font_color = Color(0.0980392, 0.313726, 0.752941, 1)
+theme_override_fonts/font = ExtResource("5_2gptd")
+theme_override_font_sizes/font_size = 8
+text = "Blue Team"
+horizontal_alignment = 1
+autowrap_mode = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="RoundStartUI" type="Control" parent="GameManager/CanvasLayer"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="GameManager/CanvasLayer/RoundStartUI"]
+z_index = 1
+position = Vector2(1090, 621)
+scale = Vector2(4.2924094, 4.2924094)
+sprite_frames = SubResource("SpriteFrames_cpv2x")
+autoplay = "default"
+
+[node name="RoundNumberControl" type="Control" parent="GameManager/CanvasLayer/RoundStartUI"]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="RoundLabel" type="Label" parent="GameManager/CanvasLayer/RoundStartUI/RoundNumberControl"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 10.1
+anchor_top = 15.9
+anchor_right = 10.1
+anchor_bottom = 15.9
+offset_left = 175.0
+offset_top = -136.0
+offset_right = 267.0
+offset_bottom = -113.0
+scale = Vector2(12.963367, 12.963367)
+theme_override_colors/font_color = Color(0.0980392, 0.313726, 0.752941, 1)
+theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("5_2gptd")
+theme_override_font_sizes/font_size = 8
+text = "Round 1"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="GoWordControl" type="Control" parent="GameManager/CanvasLayer/RoundStartUI"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GoLabel" type="Label" parent="GameManager/CanvasLayer/RoundStartUI/GoWordControl"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 1096.0
+offset_top = 664.0
+offset_right = 1097.0
+offset_bottom = 672.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(12.963367, 12.963367)
+theme_override_colors/font_color = Color(0.0980392, 0.313726, 0.752941, 1)
+theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("5_2gptd")
+theme_override_font_sizes/font_size = 8
+text = "Go!"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="PauseMenu" type="CanvasLayer" parent="GameManager"]
+process_mode = 3
+offset = Vector2(-260, -20)
+transform = Transform2D(1, 0, 0, 1, -260, -20)
+
+[node name="FadeToBlackColorRect2" type="ColorRect" parent="GameManager/PauseMenu"]
+visible = false
+modulate = Color(1, 1, 1, 0.49803922)
+offset_left = -15.0
+offset_top = -17.999998
+offset_right = 78.418396
+offset_bottom = 75.47369
+scale = Vector2(24.962963, 14.25)
+color = Color(0, 0, 0, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="GameManager/PauseMenu"]
+offset_left = 260.0
+offset_top = 20.0
+offset_right = 1860.0
+offset_bottom = 1220.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GameManager/PauseMenu/CenterContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="GameManager/PauseMenu/CenterContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_2gptd")
+theme_override_font_sizes/font_size = 200
+text = "Paused"
+
+[node name="ResumeButton" type="Button" parent="GameManager/PauseMenu/CenterContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 50
+text = "  Resume  "
+
+[node name="ExitToMainMenuButton" type="Button" parent="GameManager/PauseMenu/CenterContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 50
+text = "  Exit to Main Menu "
+
+[node name="Map" parent="." instance=ExtResource("9_s13t8")]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+scale = Vector2(0.5573248, 0.73255813)
+zoom = Vector2(5, 5)
+
+[node name="CurrentRound" parent="." instance=ExtResource("10_ixigb")]
+
+[connection signal="pressed" from="GameManager/PauseMenu/CenterContainer/VBoxContainer/ResumeButton" to="GameManager" method="_on_resume_button_pressed"]
+[connection signal="pressed" from="GameManager/PauseMenu/CenterContainer/VBoxContainer/ExitToMainMenuButton" to="GameManager" method="_on_exit_to_main_menu_button_pressed"]
+
+[editable path="CurrentRound"]
+[editable path="CurrentRound/warrior/WarriorTowerfall"]
+[editable path="CurrentRound/warrior/WarriorTowerfall2"]
+[editable path="CurrentRound/Award"]
+[editable path="CurrentRound/Award2"]
