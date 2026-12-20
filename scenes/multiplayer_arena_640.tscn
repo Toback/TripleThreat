@@ -1,4 +1,4 @@
-[gd_scene load_steps=36 format=3 uid="uid://dw7bvbdthyevw"]
+[gd_scene load_steps=37 format=3 uid="uid://dw7bvbdthyevw"]
 
 [ext_resource type="Script" uid="uid://cl5g46p6vr4ao" path="res://scripts/game_manager.gd" id="1_bf5ui"]
 [ext_resource type="FontFile" uid="uid://6rxom0gy206u" path="res://assets/fonts/PixelOperator8-Bold.ttf" id="2_52xeq"]
@@ -8,9 +8,10 @@
 [ext_resource type="AudioStream" uid="uid://cda8kkff32ogi" path="res://assets/sounds/FreeSound/round_start.wav" id="3_ikhe4"]
 [ext_resource type="Texture2D" uid="uid://c543yb0ssfuu" path="res://assets/sprites/coin.png" id="4_b7ge5"]
 [ext_resource type="Texture2D" uid="uid://cpfouaxhcs7he" path="res://assets/sprites/RoundStartAnimation.png" id="5_8f46h"]
-[ext_resource type="PackedScene" uid="uid://dmdfu66ebuujc" path="res://scenes/current_round.tscn" id="6_tqcwa"]
+[ext_resource type="PackedScene" uid="uid://dmdfu66ebuujc" path="res://scenes/map_forest_1.tscn" id="6_tqcwa"]
 [ext_resource type="PackedScene" uid="uid://fsjeby2uveer" path="res://scenes/award_hole.tscn" id="7_l61hr"]
 [ext_resource type="PackedScene" uid="uid://b55l5h8s7mb36" path="res://scenes/award.tscn" id="8_ln8re"]
+[ext_resource type="PackedScene" uid="uid://et6833aeepvd" path="res://scenes/warrior_towerfall.tscn" id="10_52xeq"]
 [ext_resource type="PackedScene" uid="uid://06e4m5v4ad78" path="res://scenes/ForestMap640.tscn" id="14_bf5ui"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_i64fm"]
@@ -178,12 +179,13 @@ animations = [{
 
 [node name="MultiplayerArena" type="Node2D"]
 
-[node name="GameManager" type="Node" parent="."]
+[node name="GameManager" type="Node" parent="." node_paths=PackedStringArray("current_round")]
 unique_name_in_owner = true
 script = ExtResource("1_bf5ui")
 round_win_sound = ExtResource("2_rgkvi")
 round_win_increment = ExtResource("3_0k0j2")
 round_start_sound = ExtResource("3_ikhe4")
+current_round = NodePath("../ForestMap1")
 
 [node name="ScoreLabel" type="Label" parent="GameManager"]
 process_mode = 3
@@ -562,25 +564,76 @@ size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 50
 text = "  Exit to Main Menu "
 
-[node name="Map" parent="." instance=ExtResource("14_bf5ui")]
+[node name="Players" type="Node" parent="."]
+
+[node name="WarriorTowerfall" parent="Players" groups=["Blue"] instance=ExtResource("10_52xeq")]
+position = Vector2(-109, 10)
+
+[node name="dash_state" parent="Players/WarriorTowerfall/states" index="1"]
+DASH_SPEED = 250.0
+CROUCH_DASH_SPEED = 250.0
+
+[node name="flap_state" parent="Players/WarriorTowerfall/states" index="2"]
+FLAP_HEIGHT = -20.0
+AIR_SPEED = 90.0
+MAX_AIR_ACCELERATION = 300.0
+
+[node name="jump_state" parent="Players/WarriorTowerfall/states" index="4"]
+JUMP_SPEED = -220.0
+AIR_SPEED = 90.0
+
+[node name="run_state" parent="Players/WarriorTowerfall/states" index="5"]
+RUN_SPEED = 110.0
+MAX_ACCELERATION = 500.0
+MAX_TURN_SPEED = 1000.0
+
+[node name="WarriorTowerfall2" parent="Players" groups=["Gold"] instance=ExtResource("10_52xeq")]
+position = Vector2(141, -53)
+up_direction = Vector2(-1, 0)
+PLAYER_ID = 1
+DUMMY_BOOL = true
+
+[node name="dash_state" parent="Players/WarriorTowerfall2/states" index="1"]
+DASH_SPEED = 250.0
+CROUCH_DASH_SPEED = 250.0
+
+[node name="flap_state" parent="Players/WarriorTowerfall2/states" index="2"]
+FLAP_HEIGHT = -20.0
+AIR_SPEED = 90.0
+MAX_AIR_ACCELERATION = 300.0
+
+[node name="jump_state" parent="Players/WarriorTowerfall2/states" index="4"]
+JUMP_SPEED = -220.0
+AIR_SPEED = 90.0
+
+[node name="run_state" parent="Players/WarriorTowerfall2/states" index="5"]
+RUN_SPEED = 110.0
+MAX_ACCELERATION = 500.0
+MAX_TURN_SPEED = 1000.0
+
+[node name="dummy_state" parent="Players/WarriorTowerfall2/states" index="9"]
+MOVEMENT_DIRECTION = Vector2(1, 1)
+
+[node name="ForestMapBackground" parent="." instance=ExtResource("14_bf5ui")]
 
 [node name="Camera2D" type="Camera2D" parent="."]
 scale = Vector2(0.5573248, 0.73255813)
 zoom = Vector2(5, 5)
 
-[node name="CurrentRound" parent="." instance=ExtResource("6_tqcwa")]
+[node name="ForestMap1" parent="." instance=ExtResource("6_tqcwa")]
 
-[node name="Award3" parent="CurrentRound" instance=ExtResource("8_ln8re")]
+[node name="Award3" parent="ForestMap1" instance=ExtResource("8_ln8re")]
 position = Vector2(-59, 99)
 
-[node name="AwardHole5" parent="CurrentRound" groups=["Blue"] instance=ExtResource("7_l61hr")]
+[node name="AwardHole5" parent="ForestMap1" groups=["Blue"] instance=ExtResource("7_l61hr")]
 position = Vector2(-129, 70)
 
 [connection signal="pressed" from="GameManager/PauseMenu/CenterContainer/VBoxContainer/ResumeButton" to="GameManager" method="_on_resume_button_pressed"]
 [connection signal="pressed" from="GameManager/PauseMenu/CenterContainer/VBoxContainer/ExitToMainMenuButton" to="GameManager" method="_on_exit_to_main_menu_button_pressed"]
 
-[editable path="CurrentRound"]
-[editable path="CurrentRound/warrior/WarriorTowerfall"]
-[editable path="CurrentRound/Award"]
-[editable path="CurrentRound/Award2"]
-[editable path="CurrentRound/Award3"]
+[editable path="Players/WarriorTowerfall"]
+[editable path="Players/WarriorTowerfall2"]
+[editable path="ForestMap1"]
+[editable path="ForestMap1/Award"]
+[editable path="ForestMap1/Award2"]
+[editable path="ForestMap1/Award3"]

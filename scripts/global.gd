@@ -15,6 +15,8 @@ const TIME_UNTIL_DESTROYED = 0.5
 @warning_ignore("unused_signal") signal score_berry(team: String)
 @warning_ignore("unused_signal") signal set_over(team: String)
 @warning_ignore("unused_signal") signal pause_game(player_id: int)
+@warning_ignore("unused_signal") signal round_start()
+
 
 func play_sound(player: AudioStreamPlayer2D, sound: AudioStream, volume_db: float = 0.0, random_offset: float = 0.0, offset: float = 0.0) -> void:
 	player.stream = sound

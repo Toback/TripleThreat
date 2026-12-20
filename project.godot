@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="TripleThreat"
-run/main_scene="uid://b1u0cylcfa8vk"
+run/main_scene="uid://dw7bvbdthyevw"
 config/features=PackedStringArray("4.5", "Forward Plus")
 config/icon="res://icon.svg"
 
@@ -99,6 +99,7 @@ pause={
 2d_render/layer_2="ForeGround"
 2d_render/layer_3="Platforms"
 2d_render/layer_4="Player"
+2d_physics/layer_1="Platforms"
 
 [rendering]
 

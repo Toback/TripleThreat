@@ -23,7 +23,7 @@ var award : Award = null
 @onready var wrap_bounds: ReferenceRect = get_tree().get_first_node_in_group("WrapBounds")
 
 @export var PLAYER_ID := 0 
-@export var COLLISION_TEST_DUMMY: bool 
+@export var DUMMY_BOOL: bool 
 @export var COYOTO_TIME := 0.05 # Always let warriors start with a big jump in the air
 @export var BOUNCE_TIME := 0.5
 @export var WALL_JUMP_GRACE_TIME := 0.15
@@ -56,11 +56,13 @@ var audio_index: int = 0
 @onready var run_state: RunState                      = $states/run_state
 @onready var wall_cling_state: WallClingState         = $states/wall_cling_state
 @onready var ledge_grab_state: LedgeGrabState         = $states/ledge_grab_state
-@onready var collision_test_state: CollisionTestState = $states/collision_test_state
+@onready var dummy_state: DummyState                  = $states/dummy_state
 @onready var dead_state: DeadState                    = $states/dead_state
 @onready var player_input: InputComponent     = $input_component
 
 func _ready() -> void:
+	Global.round_start.connect(prepare_player_for_new_round)
+	prepare_player_for_new_round()
 	for audio_stream in $AudioStreams.get_children():
 		audio_streams.append(audio_stream as AudioStreamPlayer2D)
 	
@@ -73,10 +75,13 @@ func _ready() -> void:
 	run_state.setup(self, animated_sprite, player_input, state_label, audio_streams)
 	wall_cling_state.setup(self, animated_sprite, player_input, state_label, audio_streams)
 	ledge_grab_state.setup(self, animated_sprite, player_input, state_label, audio_streams)
-	collision_test_state.setup(self, animated_sprite, player_input, state_label, audio_streams)
+	dummy_state.setup(self, animated_sprite, player_input, state_label, audio_streams)
 	dead_state.setup(self, animated_sprite, player_input, state_label, audio_streams)
-	dead_state.respawn_location = global_position
+	
 	state = idle_state
+	
+	if DUMMY_BOOL:
+		player_input = null
 	
 func _process(delta: float) -> void:
 	if Global.game_state == Global.GameState.BETWEEN_ROUNDS:
@@ -87,9 +92,9 @@ func _process(delta: float) -> void:
 		input_dir = Vector2.ZERO
 		input_jump = false
 		input_dash = false
-		if player_input.wants_pause(PLAYER_ID):
+		if !DUMMY_BOOL and player_input.wants_pause(PLAYER_ID):
 			Global.pause_game.emit(PLAYER_ID)
-	elif Global.game_state == Global.GameState.PLAYING:
+	elif !DUMMY_BOOL and Global.game_state == Global.GameState.PLAYING:
 		input_dir = player_input.get_movement_direction(PLAYER_ID)
 		input_jump = player_input.wants_jump(PLAYER_ID)
 		input_dash = player_input.wants_dash(PLAYER_ID)
@@ -130,7 +135,7 @@ func _process(delta: float) -> void:
 	_select_state()
 
 	state.do(delta)
-		
+	
 func _select_state() -> void:	
 	state.is_complete = false
 	
@@ -138,8 +143,8 @@ func _select_state() -> void:
 		return
 	elif bounce_state.bounce_timer > 0:
 		set_state(bounce_state)
-	elif COLLISION_TEST_DUMMY:
-		set_state(collision_test_state)
+	elif DUMMY_BOOL:
+		set_state(dummy_state)
 	elif dash_state.dash_timer > 0:
 		set_state(dash_state)
 	elif grounded:
@@ -347,9 +352,14 @@ func _on_hit_box_body_entered(_body: Node2D) -> void:
 			if abs(abs(_body.global_position.y) - abs(global_position.y)) >=4:
 				# Someone is enough higher than someone else, then determine who dies.
 				if _body.global_position.y < global_position.y:
-					set_state(dead_state)
+					kill_player(_body, self)
 				else:
-					_body.set_state(_body.dead_state)
+					kill_player(self, _body)
+			elif current_facing_direction() == _body.current_facing_direction():
+				if current_facing_direction() == Vector2.LEFT and _body.global_position.x < global_position.x :
+					kill_player(self, _body)
+				else:
+					kill_player(_body, self)
 			else:	
 				var bounce_back = abs(abs(velocity)  + abs(_body.velocity)) * 0.25 
 				
@@ -367,4 +377,21 @@ func current_facing_direction() -> Vector2:
 	if animated_sprite.flip_h:
 		return Vector2.LEFT
 	return Vector2.RIGHT
+	
+func kill_player(killer, victim) -> void:
+	if victim.has_berry and !killer.has_berry:
+		var temp_award: Award = victim.award
+		victim.has_berry = false
+		victim.award = null
+		temp_award.pick_up(killer) 
+	victim.set_state(victim.dead_state)
+	
+func prepare_player_for_new_round() -> void:
+	award = null
+	has_berry = false
+	if is_in_group("Blue"):
+		global_position = dead_state.set_respawn_location("Blue")
+	else:
+		global_position = dead_state.set_respawn_location("Gold")
+	
 	

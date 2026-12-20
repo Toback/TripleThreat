@@ -6,14 +6,18 @@ var IFRAME_DURATION_AFTER_RESPAWN_TIME: float = 1.2
 var EXTEND_IFRAME_DURATION_TIME: float = 0.5
 var death_timer: float = 0
 var this_death_effect: GPUParticles2D = null
-var death_effect: PackedScene = preload("res://scenes/player_death_effect.tscn")
+var death_effect: PackedScene = preload("res://scenes/death_particles.tscn")
 var death_location: Vector2
+
 @export var death_sound: AudioStream
+@export var gold_death_particles_gradient: Texture2D
+@export var blue_death_particles_gradient: Texture2D
 
 func enter() -> void:
 	#print("idle")
 	if body.has_berry:
 		animated_sprite.play("idle")
+		body.award.throw(Vector2.ZERO)
 	else:
 		animated_sprite.play("idle")
 	state_label.text = "dead"
@@ -28,6 +32,12 @@ func enter() -> void:
 	
 	if this_death_effect == null:
 		this_death_effect = death_effect.instantiate()
+		this_death_effect.process_material = this_death_effect.process_material.duplicate()
+		var material := this_death_effect.process_material
+		if body.is_in_group("Gold"):
+			material.color_ramp = gold_death_particles_gradient
+		else:
+			material.color_ramp = blue_death_particles_gradient
 		get_parent().add_child(this_death_effect)
 	
 	this_death_effect.global_position = body.global_position
@@ -43,6 +53,15 @@ func do(delta: float) -> void:
 
 func physics_do(_delta: float) -> void:
 	body.freeVelocity = Vector2.ZERO
+
+func set_respawn_location(_team: String)-> Vector2:
+	for node in get_tree().get_nodes_in_group("SpawnPoint"):
+		if node.is_in_group(_team):
+			respawn_location = node.global_position
+			return node.global_position
+	print("No spawn location found")
+	return Vector2.ZERO
+	
 
 func exit() -> void:
 	body.is_interactable = false

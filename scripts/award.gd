@@ -24,12 +24,9 @@ func _physics_process(delta: float) -> void:
 				global_position = holder.global_position + crouch_carry_offset
 			else:
 				global_position = holder.global_position + carry_offset	
-	
-	if is_held:
-		return
-
-	velocity.y += gravity * delta
-	move_and_slide()
+	else:
+		velocity.y += gravity * delta
+		move_and_slide()
 
 #func play_sound(sound: AudioStream, volume_db: float = 0.0, random_offset: float = 0.0, offset: float = 0.0) -> void:
 	#audio_stream.stream = sound
@@ -47,7 +44,6 @@ func pick_up(player: CharacterBody2D) -> void:
 	velocity = Vector2.ZERO
 
 	# Disable collisions while carried.
-	set_collision_layer_value(1, false)
 	set_collision_mask_value(1, false)
 
 	# Position the object above the ground.
@@ -56,12 +52,13 @@ func pick_up(player: CharacterBody2D) -> void:
 
 func throw(direction: Vector2) -> void:
 	is_held = false
+	holder.has_berry = false
+	holder.award = null
 	holder = null
 	active = true
 	Global.play_sound(audio_stream, throw_sound, -30.0)
 
 	# Re-enable collisions.
-	set_collision_layer_value(1, true)
 	set_collision_mask_value(1, true)
 
 	# Give the object an initial throwing velocity.
@@ -71,6 +68,5 @@ func throw(direction: Vector2) -> void:
 func _on_pick_up_area_2d_body_entered(body: Node2D) -> void:
 	# Check if the body has the function we want to call
 	if body.is_in_group("Player") and active:
-		print(body.has_berry, " ", body.award)
 		if body.has_berry==false and !is_instance_valid(body.award):
 			pick_up(body)

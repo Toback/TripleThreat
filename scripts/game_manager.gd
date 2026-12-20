@@ -15,7 +15,7 @@ var audio_stream_2: AudioStreamPlayer2D
 @export var round_win_sound: AudioStream 
 @export var round_win_increment: AudioStream
 @export var round_start_sound: AudioStream
-@onready var current_round = $"../CurrentRound"
+@export var current_round : Node
 @onready var score_label: Label = $ScoreLabel
 @onready var fade_to_black = $CanvasLayer/FadeToBlackColorRect
 @onready var fade_to_black_pause_menu = $PauseMenu/FadeToBlackColorRect2
@@ -94,17 +94,19 @@ func handle_score_berry(team: String):
 	
 
 func round_win(winning_team: String):
-	if winning_team == "Blue":
-		print("game manager says blue wins")
-		blue_team_score += 1
-	elif winning_team == "Gold":
-		print("game manager says gold wins")
-		gold_team_score += 1
+	if Global.game_state != Global.GameState.BETWEEN_ROUNDS:
+		Global.game_state = Global.GameState.BETWEEN_ROUNDS
+		if winning_team == "Blue":
+			print("game manager says blue wins")
+			blue_team_score += 1
+		elif winning_team == "Gold":
+			print("game manager says gold wins")
+			gold_team_score += 1
+			
+		Global.winning_team = winning_team
+		current_round_number += 1
 		
-	Global.winning_team = winning_team
-	current_round_number += 1
-	
-	end_round()
+		end_round()
 
 func game_end():
 	get_tree().change_scene_to_file(
@@ -134,6 +136,7 @@ func slam_label(label: Label):
 		.set_ease(Tween.EASE_OUT)
 
 func start_round():
+	Global.round_start.emit()
 	# handle game state values
 	blue_team_current_berries = 0
 	gold_team_current_berries = 0
@@ -196,13 +199,15 @@ func start_round():
 
 func end_round():
 	# Turn off player input
-	Global.game_state = Global.GameState.BETWEEN_ROUNDS
 	Engine.time_scale = TIME_SCALE
 	Global.play_sound(audio_stream, round_win_sound, -14)
 
 	# Load new Round immeditately
-	var new_round = preload("res://scenes/current_round.tscn").instantiate()
-	new_round.name = "CurrentRound"
+	#var new_round = preload("res://scenes/map_forest_1.tscn").instantiate()
+	#new_round.name = "CurrentRound"
+	var new_round = preload("res://scenes/map_collision_test.tscn").instantiate()
+	new_round.name = "CollisionTestRound"
+	
 
 	# Fade to dim
 	fade_to_black.color = Color.BLACK
@@ -233,7 +238,7 @@ func end_round():
 	# Delete current round and instantiate new one
 	current_round.queue_free()
 	await current_round.tree_exited
-	add_child(new_round)
+	get_parent().add_child(new_round)
 	current_round = new_round
 	
 	# Turn off score UI
