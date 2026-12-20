@@ -1,10 +1,19 @@
-[gd_scene load_steps=19 format=3 uid="uid://cdgnydkvvgixc"]
+[gd_scene load_steps=21 format=3 uid="uid://cdgnydkvvgixc"]
 
 [ext_resource type="Script" uid="uid://46oxnyjqm4v5" path="res://scripts/snail.gd" id="1_bpunw"]
 [ext_resource type="Texture2D" uid="uid://c2py04xnu43s3" path="res://assets/sprites/DiscoBall/DiscoBall-Idle.png" id="2_bpunw"]
 [ext_resource type="AudioStream" uid="uid://c10nfr4v8x72h" path="res://assets/sounds/FreeSound/disco_ball_woop_2.wav" id="2_efm2s"]
 [ext_resource type="Texture2D" uid="uid://cxirchsgru03j" path="res://assets/sprites/DiscoBall/DiscoBall-Moving.png" id="3_2jyvc"]
+[ext_resource type="Shader" uid="uid://cvk04c7yr1mxm" path="res://assets/materials/outline_shader.gdshader" id="3_7eb45"]
 [ext_resource type="PackedScene" uid="uid://ctsj3sudabjkf" path="res://scenes/killzone.tscn" id="3_efm2s"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_71wkd"]
+shader = ExtResource("3_7eb45")
+shader_parameter/blue_color = Color(0, 0.3, 1, 1)
+shader_parameter/gold_color = Color(1, 0.75, 0, 1)
+shader_parameter/color_sections = 1.0
+shader_parameter/rotation_speed = 2.0
+shader_parameter/outline_mode = 0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2jyvc"]
 atlas = ExtResource("2_bpunw")
@@ -100,6 +109,7 @@ script = ExtResource("1_bpunw")
 disco_ball_sound = ExtResource("2_efm2s")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+material = SubResource("ShaderMaterial_71wkd")
 position = Vector2(3, 5)
 sprite_frames = SubResource("SpriteFrames_efm2s")
 animation = &"moving"

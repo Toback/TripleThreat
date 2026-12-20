@@ -9,6 +9,12 @@ var direction = 1
 var player_near = false
 var audio_stream: AudioStreamPlayer2D
 var fade_tween: Tween
+enum OutlineMode {
+	NONE,
+	BLUE,
+	GOLD,
+	BOTH
+}
 
 func _ready():
 	sprite = $AnimatedSprite2D
@@ -59,6 +65,21 @@ func _snail_crossed_finish_line(area):
 	#fade_tween.tween_property(audio_stream, "volume_db", -80.0, 0.1)
 	#fade_tween.tween_callback(audio_stream.stop)
 
+func set_outline(blue_pushing: bool, gold_pushing: bool) -> void:
+	var mode: OutlineMode = OutlineMode.NONE
+	
+	if blue_pushing and gold_pushing:
+		mode = OutlineMode.BOTH
+	elif blue_pushing:
+		mode = OutlineMode.BLUE
+	elif gold_pushing:
+		mode = OutlineMode.GOLD
+	
+	var material := sprite.material as ShaderMaterial
+	
+	material.set_shader_parameter("outline_mode", mode)
+	material.set_shader_parameter("color_sections", 6.0)
+
 func handle_pause(player_id: int):
 	audio_stream.stream_paused = true
 	
@@ -75,15 +96,21 @@ func _physics_process(delta):
 
 	if blue_count > gold_count:
 		sprite.play("moving")
+		set_outline(true, false)
 		direction = -1
 		moving = true
 		#sprite.flip_h = true
 	elif gold_count > blue_count:
 		sprite.play("moving")
+		set_outline(false, true)
 		moving = true
 		direction = 1
 		#sprite.flip_h = false
 	else:
+		if gold_count > 0:
+			set_outline(true, true)
+		else:
+			set_outline(false, false)
 		sprite.play("idle")
 		moving = false
 		direction = 0
