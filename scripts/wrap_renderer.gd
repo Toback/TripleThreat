@@ -19,21 +19,20 @@ func _draw() -> void:
 	
 	# Get facing direction on anim correct	
 	scale.x = starting_scale.x * (-1.0 if sprite.flip_h else 1.0)
-
 	
 	var offset: Vector2 = -texture.get_size() / 2
 	offset += sprite.offset
 
 	# Horizontal ghosts
-	draw_texture(texture, offset + Vector2(wrap_bounds.size.x, 0))
-	draw_texture(texture, offset + Vector2(-wrap_bounds.size.x, 0))
+	draw_texture(texture, offset + Vector2(wrap_bounds.size.x, 0), sprite.self_modulate)
+	draw_texture(texture, offset + Vector2(-wrap_bounds.size.x, 0), sprite.self_modulate)
 	
 	# Vertical ghosts
-	draw_texture(texture, offset + Vector2(0, wrap_bounds.size.y))
-	draw_texture(texture, offset + Vector2(0, -wrap_bounds.size.y))
+	draw_texture(texture, offset + Vector2(0, wrap_bounds.size.y), sprite.self_modulate)
+	draw_texture(texture, offset + Vector2(0, -wrap_bounds.size.y), sprite.self_modulate)
 	
 	# Diagonal Ghosts
-	draw_texture(texture, offset + Vector2(wrap_bounds.size.x, wrap_bounds.size.y))
-	draw_texture(texture, offset + Vector2(-wrap_bounds.size.x, wrap_bounds.size.y))
-	draw_texture(texture, offset + Vector2(wrap_bounds.size.x, -wrap_bounds.size.y))
-	draw_texture(texture, offset + Vector2(-wrap_bounds.size.x, -wrap_bounds.size.y))
+	draw_texture(texture, offset + Vector2(wrap_bounds.size.x, wrap_bounds.size.y), sprite.self_modulate)
+	draw_texture(texture, offset + Vector2(-wrap_bounds.size.x, wrap_bounds.size.y), sprite.self_modulate)
+	draw_texture(texture, offset + Vector2(wrap_bounds.size.x, -wrap_bounds.size.y), sprite.self_modulate)
+	draw_texture(texture, offset + Vector2(-wrap_bounds.size.x, -wrap_bounds.size.y), sprite.self_modulate)

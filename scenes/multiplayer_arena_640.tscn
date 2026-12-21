@@ -612,7 +612,7 @@ MAX_ACCELERATION = 500.0
 MAX_TURN_SPEED = 1000.0
 
 [node name="dummy_state" parent="Players/WarriorTowerfall2/states" index="9"]
-MOVEMENT_DIRECTION = Vector2(1, 1)
+MOVEMENT_DIRECTION = Vector2(-1, 1)
 
 [node name="ForestMapBackground" parent="." instance=ExtResource("14_bf5ui")]
 
