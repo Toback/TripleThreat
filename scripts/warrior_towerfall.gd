@@ -127,7 +127,6 @@ func _process(delta: float) -> void:
 	else:
 		# If we aren't on the ground but received a jump input then flap
 		if input_jump and not has_berry:
-			flap_state.attempt_flap = true
 			valid_flap_bool = true
 
 	

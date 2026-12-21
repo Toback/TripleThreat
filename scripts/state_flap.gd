@@ -38,8 +38,6 @@ var sticking: bool = false
 var current_gravity: float
 var scrape_bumps: int
 
-var attempt_flap: bool
-
 var max_speed_change: float
 var input_x: float
 var input_hold_jump: bool
@@ -53,12 +51,11 @@ var touching_ceiling: bool = false
 
 
 func enter() -> void:
-	print("flap")
+	#print("flap")
 	animated_sprite.play("flap")
 	state_label.text = "flapping"
 	internal_velocity = body.freeVelocity
-	if attempt_flap:
-		attempt_flap = false
+	if body.valid_flap_bool:
 		_flap()
 	else:
 		# You fell off a platform to flap, so set your fall speed to 0 to start with
@@ -149,7 +146,6 @@ func exit() -> void:
 	scrape_bumps = 0
 	scrape = false
 	just_touched_ceiling = false
-	attempt_flap = false
 	if body.grounded:
 		play_sound(landing_sound, -20.0)
 
