@@ -66,6 +66,7 @@ func _dash() -> void:
 	
 
 func exit() -> void:
+	print("exiting")
 	dash_timer = 0.0
 	dashed_from_crouch = false
 	dashed_from_ground = false

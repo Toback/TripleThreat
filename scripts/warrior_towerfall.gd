@@ -19,12 +19,17 @@ var walled: bool = false
 var has_berry: bool = false
 var wall_jump_grace_timer: float = 0.0
 var award : Award = null
+var valid_jump_bool: bool = false
+var valid_flap_bool: bool = false
+var valid_dash_bool: bool = false
+var last_wrap_direction := Vector2i.ZERO
+var wrap_margin := 20.0
 
 @onready var wrap_bounds: ReferenceRect = get_tree().get_first_node_in_group("WrapBounds")
 
 @export var PLAYER_ID := 0 
 @export var DUMMY_BOOL: bool 
-@export var COYOTO_TIME := 0.05 # Always let warriors start with a big jump in the air
+@export var COYOTO_TIME := 0.07 # Always let warriors start with a big jump in the air
 @export var BOUNCE_TIME := 0.5
 @export var WALL_JUMP_GRACE_TIME := 0.15
 
@@ -101,9 +106,6 @@ func _process(delta: float) -> void:
 		if player_input.wants_pause(PLAYER_ID):
 			Global.pause_game.emit(PLAYER_ID)
 	
-	#hair.update_hair(global_position, current_facing_direction().x)
-	#print("warrior ",global_position)
-	#_handle_be rry_sprite()
 	_handle_timers(delta)
 	
 	if input_dash and dash_state.can_dash:
@@ -111,7 +113,7 @@ func _process(delta: float) -> void:
 			dash_state.dashed_from_ground = true
 		if state == crouch_state:
 			dash_state.dashed_from_crouch = true
-		set_state(dash_state)
+		valid_dash_bool = true
 
 	### Handle jump and flapping
 	# Check if we're allowed to jump by seeing if we're 
@@ -119,14 +121,15 @@ func _process(delta: float) -> void:
 	if grounded || coyote_timer > 0 || dash_coyote_timer > 0 || ((left_wall_cling_ray.is_colliding() or left_wall_cling_top_ray.is_colliding()) and not has_berry) || ((right_wall_cling_ray.is_colliding() or right_wall_cling_top_ray.is_colliding()) and not has_berry):
 		# Jump if the button was pressed or we registered a jump recently
 		if input_jump || jump_buffer_timer > 0: 
-			jump_state.attempt_jump = true
-			set_state(jump_state, true)
-	# If we aren't on the ground, then fly
+			# Only a valid jump if we didn't recently wall jump
+			if jump_state.wall_jump_duration_timer == 0:
+				valid_jump_bool = true
+
 	else:
+		# If we aren't on the ground but received a jump input then flap
 		if input_jump and not has_berry:
-			flap_state.attempt_flap = true
-			if state != dash_state:
-				set_state(flap_state)
+			valid_flap_bool = true
+
 	
 	if iframe_duration_timer == 0:
 		is_interactable = true
@@ -136,17 +139,32 @@ func _process(delta: float) -> void:
 
 	state.do(delta)
 	
+	valid_flap_bool = false
+	valid_jump_bool = false
+	valid_dash_bool = false
+	
 func _select_state() -> void:	
 	state.is_complete = false
 	
 	if dead_state.death_timer > 0:
-		return
+		set_state(dead_state)
 	elif bounce_state.bounce_timer > 0:
 		set_state(bounce_state)
 	elif DUMMY_BOOL:
 		set_state(dummy_state)
-	elif dash_state.dash_timer > 0:
+	elif valid_jump_bool:
+		# Overwrite the state, because if we're already jumping
+		# but we received a jump input that we're allowed to do
+		# then we must jump again. If it was false, we may already 
+		# be jumping when we receive a valid jump input, meaning we'd
+		# stay in jump, but we wouldn't get an impulse upward
+		set_state(jump_state, true)
+	elif dash_state.dash_timer > 0 or valid_dash_bool:
+		# Can never be valid to dash during a dash, so don't need
+		# to overwrite the state on valid dash input.
 		set_state(dash_state)
+	elif valid_flap_bool:
+		set_state(flap_state, true)
 	elif grounded:
 		if input_dir.y >= 0.5:
 			set_state(crouch_state)
@@ -154,7 +172,7 @@ func _select_state() -> void:
 			set_state(idle_state)
 		else:
 			set_state(run_state)
-	# Not liking how ledge grab feels at the moment. Leaving code for now
+	#Not liking how ledge grab feels at the moment. Leaving code for now
 	#elif (
 			#(
 				#(!left_wall_check_for_leaving_jump_top.is_colliding() and left_ledge_grab_ray.is_colliding() and input_dir.x < -0.5) or
@@ -179,16 +197,19 @@ func _select_state() -> void:
 				#print("Corner Detection Error")
 		#ledge_grab_state.corner_location = corner
 		#set_state(ledge_grab_state)
+	# If you're pressing into a wall
 	elif (
 			((left_wall_cling_ray.is_colliding() or left_wall_cling_top_ray.is_colliding())  and input_dir.x < -0.5) or
 			((right_wall_cling_ray.is_colliding() or right_wall_cling_top_ray.is_colliding()) and input_dir.x >  0.5)  
-		) and jump_state.wall_jump_duration_timer == 0 and not has_berry and velocity.y > 0 and !grounded:
+		) and jump_state.wall_jump_duration_timer == 0 and !has_berry and velocity.y > 0:	
 		set_state(wall_cling_state)
+	# Not grounded, not against a wall, must be in the air
+	# Should probably replace this with "freefalling" state or something
 	else:
-		if not jump_state.jumping:
-			set_state(flap_state)
-		else:
+		if jump_state.jumping:
 			set_state(jump_state)
+		else:
+			set_state(flap_state)
 
 func set_state(new_state : State, over_ride:bool = false) -> void:
 	if new_state != null and (state != new_state || over_ride):
@@ -210,20 +231,6 @@ func _handle_timers(delta: float) -> void:
 	jump_buffer_timer = max(jump_buffer_timer - delta, 0)
 	wall_jump_grace_timer = max(wall_jump_grace_timer - delta, 0)
 	iframe_duration_timer = max(iframe_duration_timer - delta, 0)
-	
-#func _handle_berry_sprite() -> void:
-	#if has_berry:
-		#berry_sprite.visible = true
-		#if current_facing_direction() == Vector2.LEFT:
-			#berry_sprite.flip_h = true
-			#berry_sprite.offset.x = 16 
-		#else:
-			#berry_sprite.flip_h = false
-			#berry_sprite.offset.x = -16
-	#else:
-		#berry_sprite.visible = false
-		
-
 
 func _physics_process(delta: float) -> void:	
 	physics_frame += 1
@@ -250,23 +257,8 @@ func _extend_iframe_duration() -> void:
 			body.is_in_group("Gold") and is_in_group("Blue")
 		):
 			body.iframe_duration_timer = max(body.iframe_duration_timer, body.dead_state.EXTEND_IFRAME_DURATION_TIME)
-			
-#func _wrap_character() -> void:
-	## Horizontal wrap
-	#if global_position.x < -wrap_bounds.size.x/2:
-		#global_position.x += wrap_bounds.size.x
-	#elif global_position.x > wrap_bounds.size.x/2:
-		#global_position.x -= wrap_bounds.size.x
-#
-	## Vertical wrap
-	#if global_position.y < -wrap_bounds.size.y/2:
-		#global_position.y += wrap_bounds.size.y
-	#elif global_position.y > wrap_bounds.size.y/2:
-		#global_position.y -= wrap_bounds.size.y
 		
-var last_wrap_direction := Vector2i.ZERO
-var wrap_margin := 20.0
-
+		
 
 func _wrap_character() -> void:
 	var half_width  = wrap_bounds.size.x / 2
@@ -355,11 +347,19 @@ func _on_hit_box_body_entered(_body: Node2D) -> void:
 					kill_player(_body, self)
 				else:
 					kill_player(self, _body)
+			# If two players collided and they're both facing the same way,
+			# then someone collided with someones back and a kill must happen.
 			elif current_facing_direction() == _body.current_facing_direction():
-				if current_facing_direction() == Vector2.LEFT and _body.global_position.x < global_position.x :
-					kill_player(self, _body)
+				if current_facing_direction() == Vector2.LEFT:
+					if _body.global_position.x < global_position.x:
+						kill_player(self, _body)
+					else:
+						kill_player(_body, self)
 				else:
-					kill_player(_body, self)
+					if _body.global_position.x > global_position.x:
+						kill_player(self, _body)
+					else:
+						kill_player(_body, self)
 			else:	
 				var bounce_back = abs(abs(velocity)  + abs(_body.velocity)) * 0.25 
 				

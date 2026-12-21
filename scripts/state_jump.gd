@@ -29,7 +29,7 @@ var jump_anim_started_bool : bool
 @export var MAX_AIR_TURN_SPEED := 1200.0
 @export var AIR_SPEED := 140.0 
 
-@export var WALL_JUMP_TIME := 0.2
+@export var WALL_JUMP_TIME := 0.3
 @export var JUMP_THEN_FACE_AWAY_JUMP_GRACE_TIME := 0.2
 
 @export var TERMINAL_DOWN_VELOCITY := 260.0
@@ -51,17 +51,16 @@ func enter() -> void:
 	if input.back_colliding_with_wall(body) != 0 and body.wall_jump_grace_timer:
 		jump_from_wall_backwards = true
 	
-	if attempt_jump:
-		body.grounded = false
-		if jump_from_wall_backwards:
-			_wall_jump(Vector2(-input.back_colliding_with_wall(body), 0))
-			play_sound(wall_jump_sound, 0.0, 0.0, 0.3)
-		elif jump_from_wall_upwards:
-			_wall_jump(Vector2.UP)
-			play_sound(wall_jump_sound, 0.0, 0.0, 0.3)
-		else:
-			_jump()
-			play_sound(jump_sound, 0.0)
+	body.grounded = false
+	if jump_from_wall_backwards:
+		_wall_jump(Vector2(-input.back_colliding_with_wall(body), 0))
+		play_sound(wall_jump_sound, 0.0, 0.0, 0.3)
+	elif jump_from_wall_upwards:
+		_wall_jump(Vector2.UP)
+		play_sound(wall_jump_sound, 0.0, 0.0, 0.3)
+	else:
+		_jump()
+		play_sound(jump_sound, 0.0)
 	
 func do(delta: float) -> void:	
 	_handle_animation()
