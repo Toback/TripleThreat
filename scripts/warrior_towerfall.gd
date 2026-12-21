@@ -124,10 +124,10 @@ func _process(delta: float) -> void:
 			# Only a valid jump if we didn't recently wall jump
 			if jump_state.wall_jump_duration_timer == 0:
 				valid_jump_bool = true
-
 	else:
 		# If we aren't on the ground but received a jump input then flap
 		if input_jump and not has_berry:
+			flap_state.attempt_flap = true
 			valid_flap_bool = true
 
 	
@@ -164,7 +164,7 @@ func _select_state() -> void:
 		# to overwrite the state on valid dash input.
 		set_state(dash_state)
 	elif valid_flap_bool:
-		set_state(flap_state, true)
+		set_state(flap_state)
 	elif grounded:
 		if input_dir.y >= 0.5:
 			set_state(crouch_state)
@@ -206,7 +206,7 @@ func _select_state() -> void:
 	# Not grounded, not against a wall, must be in the air
 	# Should probably replace this with "freefalling" state or something
 	else:
-		if jump_state.jumping:
+		if state == jump_state:
 			set_state(jump_state)
 		else:
 			set_state(flap_state)
@@ -245,8 +245,12 @@ func _physics_process(delta: float) -> void:
 	grounded = is_on_floor()
 	walled   = is_on_wall()
 	
-	if (grounded or state == wall_cling_state ) and dash_cooldown_timer == 0:
-		dash_state.can_dash = true
+	if dash_cooldown_timer == 0:
+		if dash_state.dashed_from_ground_into_ground:
+			dash_state.can_dash = true
+			dash_state.dashed_from_ground_into_ground = false
+		elif grounded or state == wall_cling_state:
+			dash_state.can_dash = true
 
 func _extend_iframe_duration() -> void:
 	for body in $HitBox.get_overlapping_bodies():

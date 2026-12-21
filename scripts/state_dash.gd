@@ -10,8 +10,9 @@ var dash_timer: float = 0.0
 var dash_coyote_timer: float = 0.0
 var dash_dir: Vector2 = Vector2.ZERO
 var can_dash: bool = true
-var dashed_from_ground: bool
-var dashed_from_crouch: bool
+var dashed_from_ground: bool = false
+var dashed_from_crouch: bool = false
+var dashed_from_ground_into_ground: bool = false
 @onready var dash_dust = %DashParticles
 
 #func current_facing_direction() -> Vector2:
@@ -28,8 +29,10 @@ func enter() -> void:
 	can_dash = false
 	if dash_dir == Vector2.ZERO:
 		dash_dir = body.current_facing_direction()
-	if dashed_from_ground:
+	if dashed_from_ground or dashed_from_crouch:
 		body.dash_coyote_timer = DASH_COYOTE_TIME
+		if dash_dir.y > 0.1:
+			dashed_from_ground_into_ground = true
 	animated_sprite.play("dash")
 	dash_dust.restart()
 	_dash()

@@ -53,7 +53,7 @@ var touching_ceiling: bool = false
 
 
 func enter() -> void:
-	#print("flap")
+	print("flap")
 	animated_sprite.play("flap")
 	state_label.text = "flapping"
 	internal_velocity = body.freeVelocity
@@ -107,7 +107,7 @@ func physics_do(delta: float) -> void:
 	# Clamp player's fall & rise speeds
 	internal_velocity.y = min(internal_velocity.y, TERMINAL_DOWN_VELOCITY)
 	internal_velocity.y = max(internal_velocity.y, TERMINAL_UP_VELOCITY)
-	
+	#print(internal_velocity.y)
 	if input_x != 0:
 		if(sign(input_x) != sign(internal_velocity.x) ):
 			max_speed_change = MAX_AIR_TURN_SPEED * delta

@@ -1,6 +1,5 @@
 class_name JumpState extends State
 
-var jumping: bool
 var jump_speed: float
 var input_x: float
 var input_jump: bool
@@ -44,7 +43,6 @@ func enter() -> void:
 	#else:
 		#animated_sprite.play("jump")
 	state_label.text = "jump"
-	jumping = true
 	pressed_jump_then_away_from_wall_timer = JUMP_THEN_FACE_AWAY_JUMP_GRACE_TIME
 	if (body.left_wall_cling_ray.is_colliding() or body.right_wall_cling_ray.is_colliding() or body.left_wall_cling_top_ray.is_colliding() or body.right_wall_cling_top_ray.is_colliding()) and !body.grounded: 
 		jump_from_wall_upwards = true
@@ -72,7 +70,7 @@ func do(delta: float) -> void:
 	#if body.velocity.y >= 0:
 		#animated_sprite.play("fall_loop")
 	
-	if body.grounded or (!body.grounded and !jumping):
+	if body.grounded:
 		is_complete = true
 
 func physics_do(delta: float) -> void:
@@ -120,7 +118,6 @@ func _wall_jump(direction) -> void:
 	body.freeVelocity.x = direction.x * AIR_SPEED*2
 
 func exit() -> void:
-	jumping = false
 	jump_from_wall_backwards = false
 	jump_from_wall_upwards = false
 	
