@@ -44,6 +44,7 @@ func _ready() -> void:
 	go_control_pos = go_control.position
 	Global.snail_win.connect(round_win)
 	Global.berry_win.connect(round_win)
+	Global.replay_finished.connect(end_round)
 	Global.score_berry.connect(handle_score_berry)
 	Global.pause_game.connect(handle_pause)
 	audio_stream = AudioStreamPlayer2D.new()
@@ -107,10 +108,9 @@ func round_win(winning_team: String):
 			
 		Global.winning_team = winning_team
 		current_round_number += 1
-		
-		end_round()
 
 func game_end():
+	Engine.time_scale = 1.0
 	get_tree().change_scene_to_file(
         "res://scenes/game_end_screen.tscn"
 	)

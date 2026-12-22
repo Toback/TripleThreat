@@ -104,7 +104,7 @@ size = Vector2(37, 37)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5b1ba"]
 size = Vector2(33, 33)
 
-[node name="DiscoBall" type="Node2D"]
+[node name="DiscoBall" type="Node2D" groups=["Replayable"]]
 script = ExtResource("1_bpunw")
 disco_ball_sound = ExtResource("2_efm2s")
 

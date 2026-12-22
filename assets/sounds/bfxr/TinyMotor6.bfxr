@@ -1,0 +1,18 @@
+{
+  "synth_type": "Machinr",
+  "version": "1.0.0",
+  "file_name": "TinyMotor6",
+  "params": {
+    "masterVolume": 0.5,
+    "seed": 0.8432596804827716,
+    "mechanism": 0,
+    "duration": 1.25,
+    "speed": 0.83,
+    "load": 0.18341002649074722,
+    "roughness": 0.032384447696980664,
+    "looseness": 0.1462151861717647,
+    "size": 0.24456147041493764,
+    "startTime": 0.07551240918636021,
+    "stopTime": 0.24
+  }
+}

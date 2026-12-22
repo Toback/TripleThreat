@@ -4,7 +4,7 @@ extends Node2D
 
 const SPEED = 20
 
-var sprite: AnimatedSprite2D
+var animated_sprite: AnimatedSprite2D
 var direction = 1
 var player_near = false
 var audio_stream: AudioStreamPlayer2D
@@ -17,11 +17,11 @@ enum OutlineMode {
 }
 
 func _ready():
-	sprite = $AnimatedSprite2D
+	animated_sprite = $AnimatedSprite2D
 	$OnSnailCheck.body_entered.connect(_player_rides_snail)
 	$OnSnailCheck.body_exited.connect(_player_leaves_snail)
 	$CrossFinishLineCheck.area_entered.connect(_snail_crossed_finish_line)
-	sprite.play("idle")
+	animated_sprite.play("idle")
 	audio_stream = AudioStreamPlayer2D.new()
 	add_child(audio_stream)
 	audio_stream.bus = "Reverb"
@@ -75,7 +75,7 @@ func set_outline(blue_pushing: bool, gold_pushing: bool) -> void:
 	elif gold_pushing:
 		mode = OutlineMode.GOLD
 	
-	var material := sprite.material as ShaderMaterial
+	var material := animated_sprite.material as ShaderMaterial
 	
 	material.set_shader_parameter("outline_mode", mode)
 	material.set_shader_parameter("color_sections", 6.0)
@@ -95,13 +95,13 @@ func _physics_process(delta):
 			gold_count += 1
 
 	if blue_count > gold_count:
-		sprite.play("moving")
+		animated_sprite.play("moving")
 		set_outline(true, false)
 		direction = -1
 		moving = true
 		#sprite.flip_h = true
 	elif gold_count > blue_count:
-		sprite.play("moving")
+		animated_sprite.play("moving")
 		set_outline(false, true)
 		moving = true
 		direction = 1
@@ -111,7 +111,7 @@ func _physics_process(delta):
 			set_outline(true, true)
 		else:
 			set_outline(false, false)
-		sprite.play("idle")
+		animated_sprite.play("idle")
 		moving = false
 		direction = 0
 	

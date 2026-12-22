@@ -3,9 +3,8 @@ var team: String
 var total_berries: int
 var scored_berries: int = 0
 
-@onready var unfilled: Sprite2D = $UnfilledSlot
-@onready var filled: Sprite2D = $FilledSlot
 @export var fill_sound: AudioStream
+@export var animated_sprite: AnimatedSprite2D
 
 
 ## Called when the node enters the scene tree for the first time.
@@ -30,8 +29,7 @@ var scored_berries: int = 0
 var audio_stream: AudioStreamPlayer2D
 
 func _ready() -> void:
-	filled.visible = false
-	unfilled.visible = true
+	animated_sprite.play("unfilled")
 	if is_in_group("Blue"):
 		team = "Blue"
 	elif is_in_group("Gold"):
@@ -40,10 +38,9 @@ func _ready() -> void:
 	add_child(audio_stream)
 
 func _on_body_entered(_body: Node2D) -> void:
-	if _body.is_in_group("Player") and _body.is_in_group(team) and unfilled.visible:
+	if _body.is_in_group("Player") and _body.is_in_group(team) and animated_sprite.animation == "unfilled":
 		if _body.has_berry:
-			filled.visible = true
-			unfilled.visible = false
+			animated_sprite.play("filled")
 			_body.has_berry = false
 			_body.award.visible = false
 			_body.award.active = false

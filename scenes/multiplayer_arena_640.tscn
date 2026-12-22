@@ -1,10 +1,11 @@
-[gd_scene load_steps=40 format=3 uid="uid://dw7bvbdthyevw"]
+[gd_scene load_steps=44 format=3 uid="uid://dw7bvbdthyevw"]
 
 [ext_resource type="Script" uid="uid://cl5g46p6vr4ao" path="res://scripts/game_manager.gd" id="1_bf5ui"]
 [ext_resource type="FontFile" uid="uid://6rxom0gy206u" path="res://assets/fonts/PixelOperator8-Bold.ttf" id="2_52xeq"]
 [ext_resource type="AudioStream" uid="uid://u5iom40d5t5a" path="res://assets/sounds/FreeSound/round_win.wav" id="2_rgkvi"]
 [ext_resource type="AudioStream" uid="uid://byxqcjijpix7t" path="res://assets/sounds/FreeSound/round_win_increment.wav" id="3_0k0j2"]
 [ext_resource type="Texture2D" uid="uid://room8vvm4ftg" path="res://assets/sprites/BlankCoin.png" id="3_626ke"]
+[ext_resource type="Shader" uid="uid://dt6ajynlbcvro" path="res://assets/materials/VHSRewindScreenEffect.gdshader" id="3_b7ge5"]
 [ext_resource type="AudioStream" uid="uid://cda8kkff32ogi" path="res://assets/sounds/FreeSound/round_start.wav" id="3_ikhe4"]
 [ext_resource type="Texture2D" uid="uid://c543yb0ssfuu" path="res://assets/sprites/coin.png" id="4_b7ge5"]
 [ext_resource type="Texture2D" uid="uid://cpfouaxhcs7he" path="res://assets/sprites/RoundStartAnimation.png" id="5_8f46h"]
@@ -15,11 +16,21 @@
 [ext_resource type="Shader" uid="uid://ct05yuwpcwsgg" path="res://assets/materials/wrap.gdshader" id="14_52xeq"]
 [ext_resource type="PackedScene" uid="uid://06e4m5v4ad78" path="res://scenes/ForestMap640.tscn" id="14_bf5ui"]
 [ext_resource type="Script" uid="uid://cobqk0ocprbmf" path="res://scripts/visual_wrap.gd" id="15_626ke"]
+[ext_resource type="Script" uid="uid://dueobh27l5p0r" path="res://scripts/replay_manager.gd" id="16_626ke"]
+[ext_resource type="AudioStream" uid="uid://bi77ftp6gtun2" path="res://assets/sounds/bfxr/vhs_sound_long.wav" id="18_8f46h"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_b7ge5"]
 shader = ExtResource("14_52xeq")
 shader_parameter/offset_x = 4.7499999933364734e-08
 shader_parameter/offset_y = 4.7499999933364734e-08
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8f46h"]
+shader = ExtResource("3_b7ge5")
+shader_parameter/distortion_strength = 0.008
+shader_parameter/chromatic_aberration = 0.003
+shader_parameter/noise_strength = 0.08
+shader_parameter/tracking_strength = 0.15
+shader_parameter/rewind_speed = 15.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_i64fm"]
 atlas = ExtResource("4_b7ge5")
@@ -186,9 +197,9 @@ animations = [{
 
 [node name="MultiplayerArena" type="Node2D"]
 
-[node name="VisualWrapEffect" type="CanvasLayer" parent="."]
+[node name="VisualEffects" type="CanvasLayer" parent="."]
 
-[node name="ColorRect" type="ColorRect" parent="VisualWrapEffect"]
+[node name="ScreenScroll" type="ColorRect" parent="VisualEffects"]
 material = SubResource("ShaderMaterial_b7ge5")
 anchors_preset = 15
 anchor_right = 1.0
@@ -197,8 +208,17 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("15_626ke")
-scroll_speed = 0.1
 scroll_direction = Vector2(1, 1)
+
+[node name="VHSRewind" type="ColorRect" parent="VisualEffects"]
+visible = false
+material = SubResource("ShaderMaterial_8f46h")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
 [node name="GameManager" type="Node" parent="." node_paths=PackedStringArray("current_round")]
 unique_name_in_owner = true
@@ -650,6 +670,11 @@ position = Vector2(-59, 99)
 
 [node name="AwardHole5" parent="ForestMap1" groups=["Blue"] instance=ExtResource("7_l61hr")]
 position = Vector2(-129, 70)
+
+[node name="ReplayManager" type="Node" parent="." node_paths=PackedStringArray("rewind_effect")]
+script = ExtResource("16_626ke")
+rewind_effect = NodePath("../VisualEffects/VHSRewind")
+vhs_sound = ExtResource("18_8f46h")
 
 [connection signal="pressed" from="GameManager/PauseMenu/CenterContainer/VBoxContainer/ResumeButton" to="GameManager" method="_on_resume_button_pressed"]
 [connection signal="pressed" from="GameManager/PauseMenu/CenterContainer/VBoxContainer/ExitToMainMenuButton" to="GameManager" method="_on_exit_to_main_menu_button_pressed"]
