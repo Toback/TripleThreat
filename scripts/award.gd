@@ -7,6 +7,7 @@ class_name Award extends CharacterBody2D
 @export var crouch_carry_offset: Vector2 = Vector2(0, -12)
 @export var pick_up_sound: AudioStream
 @export var throw_sound: AudioStream
+@export var animated_sprite: AnimatedSprite2D
 
 var is_held: bool = false
 var holder: CharacterBody2D = null

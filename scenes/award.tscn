@@ -42,12 +42,13 @@ size = Vector2(12, 1.9999995)
 radius = 5.0
 height = 26.0
 
-[node name="Award" type="CharacterBody2D"]
+[node name="Award" type="CharacterBody2D" node_paths=PackedStringArray("animated_sprite") groups=["Replayable"]]
 z_index = 1
 collision_layer = 0
 script = ExtResource("1_k8khj")
 pick_up_sound = ExtResource("2_w5xa4")
 throw_sound = ExtResource("3_4t5np")
+animated_sprite = NodePath("AnimatedSprite2D")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 position = Vector2(-1, -13.5)

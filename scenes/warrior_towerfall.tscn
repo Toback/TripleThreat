@@ -727,7 +727,7 @@ height = 40
 fill = 1
 fill_from = Vector2(0.5, 0.5)
 
-[node name="warriorTowerfall" type="CharacterBody2D" node_paths=PackedStringArray("Scarf") groups=["Player"]]
+[node name="warriorTowerfall" type="CharacterBody2D" node_paths=PackedStringArray("Scarf") groups=["Player", "Replayable"]]
 light_mask = 8
 z_index = 5
 collision_layer = 6
