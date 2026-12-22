@@ -39,6 +39,8 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("3_hstxw")
+scroll_speed = 0.1
+scroll_direction = Vector2(1, 1)
 
 [node name="UILayer" type="CanvasLayer" parent="."]
 layer = 2

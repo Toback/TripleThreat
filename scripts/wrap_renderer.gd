@@ -21,7 +21,8 @@ func _draw() -> void:
 	scale.x = starting_scale.x * (-1.0 if sprite.flip_h else 1.0)
 	
 	var offset: Vector2 = -texture.get_size() / 2
-	offset += sprite.offset
+	offset += sprite.offset + sprite.position
+
 
 	# Horizontal ghosts
 	draw_texture(texture, offset + Vector2(wrap_bounds.size.x, 0), sprite.self_modulate)

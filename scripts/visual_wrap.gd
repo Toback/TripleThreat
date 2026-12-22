@@ -1,9 +1,13 @@
 extends ColorRect
 
-@export var scroll_speed: float = 0.1
-@export var scroll_direction: Vector2 = Vector2(1.0, 1.0)
+@export var scroll_speed: float
+@export var scroll_direction: Vector2
+@export var initial_offset: Vector2
 
 var scroll_offset: Vector2 = Vector2.ZERO
+
+func _ready()->void:
+	scroll_offset = initial_offset
 
 func _process(delta: float) -> void:
 	scroll_offset += scroll_direction.normalized() * scroll_speed * delta
