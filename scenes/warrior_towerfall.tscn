@@ -1,4 +1,4 @@
-[gd_scene load_steps=125 format=3 uid="uid://et6833aeepvd"]
+[gd_scene load_steps=126 format=3 uid="uid://et6833aeepvd"]
 
 [ext_resource type="Script" uid="uid://lcvjfaeyrru7" path="res://scripts/warrior_towerfall.gd" id="1_stw0o"]
 [ext_resource type="Texture2D" uid="uid://bgwy451r2s1e8" path="res://assets/sprites/BerryHoleFilled.png" id="2_stw0o"]
@@ -48,6 +48,7 @@
 [ext_resource type="AudioStream" uid="uid://btn1tq1oiw6o7" path="res://assets/sounds/bfxr/death_sound.wav" id="42_q6fkr"]
 [ext_resource type="Texture2D" uid="uid://kgpgbjq4dyk3" path="res://assets/materials/gold_death_particles_gradient.tres" id="43_x66nc"]
 [ext_resource type="Texture2D" uid="uid://mj71tckrwv7u" path="res://assets/materials/blue_death_particles_gradient.tres" id="44_bta10"]
+[ext_resource type="Script" uid="uid://peuah36buena" path="res://scripts/scarf.gd" id="49_au6kq"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_x06ey"]
 atlas = ExtResource("4_xaayg")
@@ -726,11 +727,12 @@ height = 40
 fill = 1
 fill_from = Vector2(0.5, 0.5)
 
-[node name="warriorTowerfall" type="CharacterBody2D" groups=["Player"]]
+[node name="warriorTowerfall" type="CharacterBody2D" node_paths=PackedStringArray("Scarf") groups=["Player"]]
 light_mask = 8
 z_index = 5
 collision_layer = 6
 script = ExtResource("1_stw0o")
+Scarf = NodePath("Scarf")
 
 [node name="BerrySprite" type="Sprite2D" parent="."]
 visible = false
@@ -739,6 +741,7 @@ texture = ExtResource("2_stw0o")
 offset = Vector2(-16, 0)
 
 [node name="StateLabel" type="Label" parent="."]
+visible = false
 offset_left = -46.0
 offset_top = -31.0
 offset_right = 44.0
@@ -1122,6 +1125,16 @@ one_shot = true
 explosiveness = 0.25
 randomness = 0.15
 process_material = ExtResource("37_6yc7v")
+
+[node name="Scarf" type="Node2D" parent="." node_paths=PackedStringArray("neck", "dash_state")]
+visible = false
+script = ExtResource("49_au6kq")
+neck = NodePath("../ScarfAnchor")
+dash_state = NodePath("../states/dash_state")
+
+[node name="ScarfAnchor" type="Marker2D" parent="."]
+visible = false
+position = Vector2(-3, -9)
 
 [connection signal="animation_finished" from="AnimatedSprite2D" to="states/flap_state" method="_on_animated_sprite_animation_finished"]
 [connection signal="animation_finished" from="AnimatedSprite2D" to="states/jump_state" method="_on_animated_sprite_animation_finished"]

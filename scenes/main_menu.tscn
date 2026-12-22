@@ -1,40 +1,100 @@
-[gd_scene load_steps=2 format=3 uid="uid://dsesmpl3h50le"]
+[gd_scene load_steps=7 format=3 uid="uid://dsesmpl3h50le"]
 
 [ext_resource type="Script" uid="uid://cp5frk0fmiibe" path="res://scripts/main_menu.gd" id="1_l6cm7"]
+[ext_resource type="Shader" uid="uid://ct05yuwpcwsgg" path="res://assets/materials/wrap.gdshader" id="2_a8gd2"]
+[ext_resource type="Texture2D" uid="uid://6sage8g7kmo4" path="res://assets/sprites/BackgroundColors/Green.png" id="2_wu84c"]
+[ext_resource type="Script" uid="uid://cobqk0ocprbmf" path="res://scripts/visual_wrap.gd" id="3_hstxw"]
+[ext_resource type="FontFile" uid="uid://6rxom0gy206u" path="res://assets/fonts/PixelOperator8-Bold.ttf" id="5_8ln24"]
 
-[node name="Control" type="Control"]
-layout_mode = 3
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hstxw"]
+shader = ExtResource("2_a8gd2")
+shader_parameter/offset_x = 4.7499999933364734e-08
+shader_parameter/offset_y = 4.7499999933364734e-08
+
+[node name="Control" type="Node2D" node_paths=PackedStringArray("focus_button")]
+script = ExtResource("1_l6cm7")
+focus_button = NodePath("UILayer/Control/CenterContainer/VBoxContainer/PlayButton")
+
+[node name="Background" type="CanvasLayer" parent="."]
+layer = 0
+
+[node name="TextureRect" type="TextureRect" parent="Background"]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_l6cm7")
+scale = Vector2(3.1245837, 3.1245837)
+texture = ExtResource("2_wu84c")
+stretch_mode = 1
 
-[node name="CenterContainer" type="CenterContainer" parent="."]
+[node name="VisualWrapEffect" type="CanvasLayer" parent="."]
+
+[node name="ColorRect" type="ColorRect" parent="VisualWrapEffect"]
+material = SubResource("ShaderMaterial_hstxw")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("3_hstxw")
+
+[node name="UILayer" type="CanvasLayer" parent="."]
+layer = 2
+
+[node name="Control" type="Control" parent="UILayer"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="CenterContainer" type="CenterContainer" parent="UILayer/Control"]
 layout_mode = 0
 offset_right = 1600.0
 offset_bottom = 1200.0
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="UILayer/Control/CenterContainer"]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="CenterContainer/VBoxContainer"]
+[node name="RoundLabel" type="Label" parent="UILayer/Control/CenterContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.0980392, 0.313726, 0.752941, 1)
+theme_override_constants/outline_size = 50
+theme_override_fonts/font = ExtResource("5_8ln24")
+theme_override_font_sizes/font_size = 120
+text = "Triple Threat"
+horizontal_alignment = 1
+
+[node name="Label" type="Label" parent="UILayer/Control/CenterContainer/VBoxContainer"]
+visible = false
 layout_mode = 2
 theme_override_font_sizes/font_size = 180
 text = "Triple Threat"
 
-[node name="PlayButton" type="Button" parent="CenterContainer/VBoxContainer"]
+[node name="PlayButton" type="Button" parent="UILayer/Control/CenterContainer/VBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.8111278, 0.81112736, 0.8111274, 1)
+theme_override_colors/font_focus_color = Color(0.9063651, 0.6537126, 0.18719354, 1)
+theme_override_colors/font_pressed_color = Color(1, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0.9063651, 0.6537126, 0.18719354, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 0, 0, 1)
+theme_override_fonts/font = ExtResource("5_8ln24")
 theme_override_font_sizes/font_size = 50
 text = "  Play  "
 
-[node name="QuitButton" type="Button" parent="CenterContainer/VBoxContainer"]
+[node name="QuitButton" type="Button" parent="UILayer/Control/CenterContainer/VBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.8111278, 0.81112736, 0.8111274, 1)
+theme_override_colors/font_focus_color = Color(0.9063651, 0.6537126, 0.18719354, 1)
+theme_override_colors/font_pressed_color = Color(1, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0.9063651, 0.6537126, 0.18719354, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 0, 0, 1)
+theme_override_fonts/font = ExtResource("5_8ln24")
 theme_override_font_sizes/font_size = 50
 text = "  Quit  "
 
-[connection signal="pressed" from="CenterContainer/VBoxContainer/PlayButton" to="." method="_on_play_button_pressed"]
-[connection signal="pressed" from="CenterContainer/VBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]
+[connection signal="pressed" from="UILayer/Control/CenterContainer/VBoxContainer/PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="UILayer/Control/CenterContainer/VBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]

@@ -1,7 +1,9 @@
-extends Control
+extends Node2D
+
+@export var focus_button: Button
 
 func _ready() -> void:
-	$CenterContainer/VBoxContainer/PlayButton.grab_focus()
+	focus_button.grab_focus()
 
 func _on_play_button_pressed() -> void:
 	get_tree().change_scene_to_file(
