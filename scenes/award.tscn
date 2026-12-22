@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://b55l5h8s7mb36"]
+[gd_scene load_steps=13 format=3 uid="uid://b55l5h8s7mb36"]
 
 [ext_resource type="Script" uid="uid://7u7crtb21ky7" path="res://scripts/award.gd" id="1_k8khj"]
 [ext_resource type="Texture2D" uid="uid://brxocqj46dgaq" path="res://assets/sprites/Throwable/Star-Idle.png" id="2_k8khj"]
@@ -6,6 +6,7 @@
 [ext_resource type="AudioStream" uid="uid://d2kwswavlcsyc" path="res://assets/sounds/ChipTone/throw.wav" id="3_4t5np"]
 [ext_resource type="Texture2D" uid="uid://cjiyc32381ylu" path="res://assets/sprites/Throwable/Star2-Idle.png" id="3_aboc4"]
 [ext_resource type="AudioStream" uid="uid://sj6cap3iqb0a" path="res://assets/sounds/coin.wav" id="3_wcekv"]
+[ext_resource type="Script" uid="uid://bk5xh4pr8vuow" path="res://scripts/wrap_renderer.gd" id="7_iyrcm"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_aboc4"]
 atlas = ExtResource("2_k8khj")
@@ -68,5 +69,9 @@ collision_mask = 4
 [node name="PickupCollision" type="CollisionShape2D" parent="PickUpArea2D"]
 position = Vector2(0, -13)
 shape = SubResource("CapsuleShape2D_k8khj")
+
+[node name="WrapRenderer" type="Node2D" parent="." node_paths=PackedStringArray("sprite")]
+script = ExtResource("7_iyrcm")
+sprite = NodePath("../AnimatedSprite2D")
 
 [connection signal="body_entered" from="PickUpArea2D" to="." method="_on_pick_up_area_2d_body_entered"]

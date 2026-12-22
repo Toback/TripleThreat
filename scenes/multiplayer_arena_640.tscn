@@ -1,4 +1,4 @@
-[gd_scene load_steps=37 format=3 uid="uid://dw7bvbdthyevw"]
+[gd_scene load_steps=40 format=3 uid="uid://dw7bvbdthyevw"]
 
 [ext_resource type="Script" uid="uid://cl5g46p6vr4ao" path="res://scripts/game_manager.gd" id="1_bf5ui"]
 [ext_resource type="FontFile" uid="uid://6rxom0gy206u" path="res://assets/fonts/PixelOperator8-Bold.ttf" id="2_52xeq"]
@@ -12,7 +12,14 @@
 [ext_resource type="PackedScene" uid="uid://fsjeby2uveer" path="res://scenes/award_hole.tscn" id="7_l61hr"]
 [ext_resource type="PackedScene" uid="uid://b55l5h8s7mb36" path="res://scenes/award.tscn" id="8_ln8re"]
 [ext_resource type="PackedScene" uid="uid://et6833aeepvd" path="res://scenes/warrior_towerfall.tscn" id="10_52xeq"]
+[ext_resource type="Shader" uid="uid://ct05yuwpcwsgg" path="res://assets/materials/wrap.gdshader" id="14_52xeq"]
 [ext_resource type="PackedScene" uid="uid://06e4m5v4ad78" path="res://scenes/ForestMap640.tscn" id="14_bf5ui"]
+[ext_resource type="Script" uid="uid://cobqk0ocprbmf" path="res://scripts/visual_wrap.gd" id="15_626ke"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_b7ge5"]
+shader = ExtResource("14_52xeq")
+shader_parameter/offset_x = 4.7499999933364734e-08
+shader_parameter/offset_y = 4.7499999933364734e-08
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_i64fm"]
 atlas = ExtResource("4_b7ge5")
@@ -179,6 +186,20 @@ animations = [{
 
 [node name="MultiplayerArena" type="Node2D"]
 
+[node name="VisualWrapEffect" type="CanvasLayer" parent="."]
+
+[node name="ColorRect" type="ColorRect" parent="VisualWrapEffect"]
+material = SubResource("ShaderMaterial_b7ge5")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("15_626ke")
+scroll_speed = 0.1
+scroll_direction = Vector2(1, 1)
+
 [node name="GameManager" type="Node" parent="." node_paths=PackedStringArray("current_round")]
 unique_name_in_owner = true
 script = ExtResource("1_bf5ui")
@@ -205,6 +226,7 @@ metadata/_edit_use_anchors_ = true
 
 [node name="CanvasLayer" type="CanvasLayer" parent="GameManager"]
 process_mode = 3
+layer = 2
 offset = Vector2(-260, -20)
 transform = Transform2D(1, 0, 0, 1, -260, -20)
 
@@ -524,6 +546,7 @@ autowrap_mode = 2
 
 [node name="PauseMenu" type="CanvasLayer" parent="GameManager"]
 process_mode = 3
+layer = 2
 offset = Vector2(-260, -20)
 transform = Transform2D(1, 0, 0, 1, -260, -20)
 

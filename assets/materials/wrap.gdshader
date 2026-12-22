@@ -4,8 +4,8 @@ shader_type canvas_item;
 uniform sampler2D screen_texture : hint_screen_texture, repeat_enable, filter_nearest;
 
 // Controls how much the screen shifts horizontally (0.0 to 1.0)
-uniform float offset_x : hint_range(-1.0, 1.0) = 0.0;
-uniform float offset_y : hint_range(-1.0, 1.0) = 0.0;
+uniform float offset_x : hint_range(-1.0, 1.0);
+uniform float offset_y : hint_range(-1.0, 1.0);
 
 void fragment() {
     // Shift the X coordinate and use fract() to wrap values outside 0.0 - 1.0
