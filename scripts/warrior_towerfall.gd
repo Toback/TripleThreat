@@ -24,6 +24,7 @@ var valid_flap_bool: bool = false
 var valid_dash_bool: bool = false
 var last_wrap_direction := Vector2i.ZERO
 var wrap_margin := 20.0
+var jumped_from_wall: bool = false
 
 @onready var wrap_bounds: ReferenceRect = get_tree().get_first_node_in_group("WrapBounds")
 
@@ -32,6 +33,7 @@ var wrap_margin := 20.0
 @export var COYOTO_TIME := 0.07 # Always let warriors start with a big jump in the air
 @export var BOUNCE_TIME := 0.5
 @export var WALL_JUMP_GRACE_TIME := 0.15
+@export var Scarf: Node2D 
 
 var audio_index: int = 0
 @onready var audio_streams: Array[AudioStreamPlayer2D] = []
@@ -208,6 +210,11 @@ func _select_state() -> void:
 		if state == jump_state:
 			set_state(jump_state)
 		else:
+			# if we were previously in run state, then we just walked off the edge
+			# set our "y" velocity to 0 in this case. Otherwise, add onto it like normal
+			# because we came from a Dash or some other state.
+			if state == run_state:
+				flap_state.entered_from_run_state = true
 			set_state(flap_state)
 
 func set_state(new_state : State, over_ride:bool = false) -> void:
@@ -248,8 +255,15 @@ func _physics_process(delta: float) -> void:
 		if dash_state.dashed_from_ground_into_ground:
 			dash_state.can_dash = true
 			dash_state.dashed_from_ground_into_ground = false
+		if jumped_from_wall:
+			dash_state.can_dash = true
+			jumped_from_wall = false
 		elif grounded or state == wall_cling_state:
 			dash_state.can_dash = true
+			
+	if jump_state.wall_jump_duration_timer > 0:
+			jumped_from_wall = true
+	
 
 func _extend_iframe_duration() -> void:
 	for body in $HitBox.get_overlapping_bodies():
@@ -364,15 +378,18 @@ func _on_hit_box_body_entered(_body: Node2D) -> void:
 					else:
 						kill_player(_body, self)
 			else:	
-				var bounce_back = abs(abs(velocity)  + abs(_body.velocity)) * 0.25 
+				var bounce_back = abs(abs(velocity)  + abs(_body.velocity)) * 0.25
 				
-				if global_position.x > _body.global_position.x:
-					bounce_state.bounce_speed.x = bounce_back.x
-					_body.bounce_state.bounce_speed.x = -bounce_back.x
+				if velocity.x == 0:
+					bounce_state.bounce_speed.x = -current_facing_direction().x * bounce_back.x
 				else:
-					bounce_state.bounce_speed.x = -bounce_back.x
-					_body.bounce_state.bounce_speed.x = bounce_back.x
-		
+					bounce_state.bounce_speed.x = -sign(velocity.x) * bounce_back.x
+					
+				if _body.velocity.x == 0:
+					_body.bounce_state.bounce_speed.x = -_body.current_facing_direction().x * bounce_back.x
+				else:
+					_body.bounce_state.bounce_speed.x = -sign(_body.velocity.x) * bounce_back.x
+				
 				bounce_state.bounce_timer = BOUNCE_TIME
 				_body.bounce_state.bounce_timer = BOUNCE_TIME
 

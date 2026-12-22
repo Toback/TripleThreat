@@ -19,10 +19,8 @@ func do(_delta: float) -> void:
 	return
 
 func physics_do(delta: float) -> void:
-	body.freeVelocity.y += gravity() * delta
 	body.freeVelocity = bounce_speed
-	return
-#
+
 func exit() -> void:
 	bounce_timer = 0.0
 

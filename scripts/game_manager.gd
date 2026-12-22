@@ -73,6 +73,8 @@ func close_pause_menu():
 	Engine.time_scale = 1.0
 	
 func _on_exit_to_main_menu_button_pressed() -> void:
+	Engine.time_scale = 1.0
+	Global.game_state = Global.GameState.BETWEEN_ROUNDS
 	get_tree().change_scene_to_file(
         "res://scenes/main_menu.tscn"
 	)

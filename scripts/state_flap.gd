@@ -45,6 +45,7 @@ var input_pressed_jump: bool
 
 var internal_velocity: Vector2
 var just_touched_ceiling: bool = false
+var entered_from_run_state: bool = false
 var just_touched_ceiling_timer: float
 var velocity_before_touching_ceiling: float
 var touching_ceiling: bool = false
@@ -57,8 +58,9 @@ func enter() -> void:
 	internal_velocity = body.freeVelocity
 	if body.valid_flap_bool:
 		_flap()
-	else:
-		# You fell off a platform to flap, so set your fall speed to 0 to start with
+	# You fell off a platform to flap, so set your fall speed to 0 to start with
+	elif entered_from_run_state:
+		entered_from_run_state = false
 		internal_velocity.y = 0
 		
 	
