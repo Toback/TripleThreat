@@ -76,6 +76,7 @@ func record_frame() -> void:
 
 func start_replay(team: String) -> void:
 	if state == ReplayState.RECORDING:
+		
 		await get_tree().create_timer(0.1).timeout
 		
 		if frames.is_empty():

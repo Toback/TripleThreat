@@ -12,6 +12,7 @@ var TIME_SCALE = 0.2
 var player_id_of_pauser: int = -1
 var audio_stream: AudioStreamPlayer2D
 var audio_stream_2: AudioStreamPlayer2D
+@export var scroll_screen_effect: ScreenScrollEffect 
 @export var round_win_sound: AudioStream 
 @export var round_win_increment: AudioStream
 @export var round_start_sound: AudioStream
@@ -137,8 +138,20 @@ func slam_label(label: Label):
 		.set_trans(Tween.TRANS_QUAD)\
 		.set_ease(Tween.EASE_OUT)
 
+func set_random_screen_scroll_amount(x_options: int, y_options: int) -> void:
+	# splits screen space into x equal chunks and then randomly scrolls the 
+	# screen this fraction. So, if x_options = 2, then can either scroll 0 or 0.5,
+	# aka not at all or half the screen.
+	var scroll_x = randi_range(0, x_options-1)
+	var scroll_y = randi_range(0, y_options-1)
+	var x_offset: float = scroll_x / float(x_options)
+	var y_offset: float = scroll_y / float(y_options)
+	scroll_screen_effect.scroll_timed(Vector2(x_offset, y_offset), 2.0)
+
 func start_round():
 	Global.round_start.emit()
+	if current_round_number == 2:
+		scroll_screen_effect.scroll_timed(Vector2(0.5, 0), 2.0)
 	# handle game state values
 	blue_team_current_berries = 0
 	gold_team_current_berries = 0

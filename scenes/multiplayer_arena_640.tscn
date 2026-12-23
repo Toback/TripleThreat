@@ -1,4 +1,4 @@
-[gd_scene load_steps=44 format=3 uid="uid://dw7bvbdthyevw"]
+[gd_scene load_steps=44 format=4 uid="uid://dw7bvbdthyevw"]
 
 [ext_resource type="Script" uid="uid://cl5g46p6vr4ao" path="res://scripts/game_manager.gd" id="1_bf5ui"]
 [ext_resource type="FontFile" uid="uid://6rxom0gy206u" path="res://assets/fonts/PixelOperator8-Bold.ttf" id="2_52xeq"]
@@ -18,19 +18,6 @@
 [ext_resource type="Script" uid="uid://cobqk0ocprbmf" path="res://scripts/visual_wrap.gd" id="15_626ke"]
 [ext_resource type="Script" uid="uid://dueobh27l5p0r" path="res://scripts/replay_manager.gd" id="16_626ke"]
 [ext_resource type="AudioStream" uid="uid://bi77ftp6gtun2" path="res://assets/sounds/bfxr/vhs_sound_long.wav" id="18_8f46h"]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_b7ge5"]
-shader = ExtResource("14_52xeq")
-shader_parameter/offset_x = 4.7499999933364734e-08
-shader_parameter/offset_y = 4.7499999933364734e-08
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_8f46h"]
-shader = ExtResource("3_b7ge5")
-shader_parameter/distortion_strength = 0.008
-shader_parameter/chromatic_aberration = 0.003
-shader_parameter/noise_strength = 0.08
-shader_parameter/tracking_strength = 0.15
-shader_parameter/rewind_speed = 15.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_i64fm"]
 atlas = ExtResource("4_b7ge5")
@@ -195,34 +182,25 @@ animations = [{
 "speed": 10.0
 }]
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8f46h"]
+shader = ExtResource("3_b7ge5")
+shader_parameter/distortion_strength = 0.008
+shader_parameter/chromatic_aberration = 0.003
+shader_parameter/noise_strength = 0.08
+shader_parameter/tracking_strength = 0.15
+shader_parameter/rewind_speed = 15.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_b7ge5"]
+shader = ExtResource("14_52xeq")
+shader_parameter/offset_x = 4.7499999933364734e-08
+shader_parameter/offset_y = 4.7499999933364734e-08
+
 [node name="MultiplayerArena" type="Node2D"]
 
-[node name="VisualEffects" type="CanvasLayer" parent="."]
-
-[node name="ScreenScroll" type="ColorRect" parent="VisualEffects"]
-material = SubResource("ShaderMaterial_b7ge5")
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-script = ExtResource("15_626ke")
-scroll_direction = Vector2(1, 1)
-
-[node name="VHSRewind" type="ColorRect" parent="VisualEffects"]
-visible = false
-material = SubResource("ShaderMaterial_8f46h")
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-
-[node name="GameManager" type="Node" parent="." node_paths=PackedStringArray("current_round")]
+[node name="GameManager" type="Node" parent="." node_paths=PackedStringArray("scroll_screen_effect", "current_round")]
 unique_name_in_owner = true
 script = ExtResource("1_bf5ui")
+scroll_screen_effect = NodePath("../VisualEffects/ScreenScrollLayer/ScreenScroll")
 round_win_sound = ExtResource("2_rgkvi")
 round_win_increment = ExtResource("3_0k0j2")
 round_start_sound = ExtResource("3_ikhe4")
@@ -246,7 +224,7 @@ metadata/_edit_use_anchors_ = true
 
 [node name="CanvasLayer" type="CanvasLayer" parent="GameManager"]
 process_mode = 3
-layer = 2
+layer = 3
 offset = Vector2(-260, -20)
 transform = Transform2D(1, 0, 0, 1, -260, -20)
 
@@ -566,7 +544,7 @@ autowrap_mode = 2
 
 [node name="PauseMenu" type="CanvasLayer" parent="GameManager"]
 process_mode = 3
-layer = 2
+layer = 3
 offset = Vector2(-260, -20)
 transform = Transform2D(1, 0, 0, 1, -260, -20)
 
@@ -606,6 +584,33 @@ layout_mode = 2
 size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 50
 text = "  Exit to Main Menu "
+
+[node name="VisualEffects" type="Node" parent="."]
+
+[node name="RewindLayer" type="CanvasLayer" parent="VisualEffects"]
+layer = 2
+
+[node name="VHSRewind" type="ColorRect" parent="VisualEffects/RewindLayer"]
+visible = false
+material = SubResource("ShaderMaterial_8f46h")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ScreenScrollLayer" type="CanvasLayer" parent="VisualEffects"]
+
+[node name="ScreenScroll" type="ColorRect" parent="VisualEffects/ScreenScrollLayer"]
+material = SubResource("ShaderMaterial_b7ge5")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("15_626ke")
 
 [node name="Players" type="Node" parent="."]
 
@@ -665,6 +670,9 @@ zoom = Vector2(5, 5)
 
 [node name="ForestMap1" parent="." instance=ExtResource("6_tqcwa")]
 
+[node name="Platforms" parent="ForestMap1" index="9"]
+tile_map_data = PackedByteArray("AAD4/wUAAQAFAAQAAAAIAAUAAQAFAAQAAAAJAP3/AQAFAAQAAAALAPf/AQAFAAQAAAAHAPb/AQAFAAQAAAD5//b/AQAFAAQAAAD1//f/AQAFAAQAAADx/wgAAQAFAAQAAAD8//v/AQAFAAQAAAD6//v/AQAAAAQAAAD4//b/AQAAAAQAAAD0//f/AQAAAAQAAAAKAPf/AQAAAAQAAAAGAPb/AQAAAAQAAAD3/wUAAQAAAAQAAAD2//3/AQAAAAQAAAAHAAUAAQAAAAQAAAAOAAgAAQAAAAQAAAANAAMAAQAAAAQAAAAAAPb/AQAFAAEAAAAAAPf/AQAFAAIAAAAAAPj/AQAFAAMAAAD///b/AQAAAAEAAAD///f/AQAAAAIAAAD///j/AQAAAAMAAAAPAPb/AQAAAAMAAAAPAPf/AQAAAAEAAAAPAPj/AQAAAAIAAAAPAPn/AQAAAAMAAAAPAPr/AQAAAAIAAADw//b/AQAFAAEAAADw//f/AQAFAAEAAADw//j/AQAFAAIAAADw//n/AQAFAAMAAADw//r/AQAFAAEAAADy//z/AQAFAAQAAADy//v/AQAFAAAAAAANAPv/AQAAAAAAAAAOAPv/AQABAAAAAADx//v/AQABAAAAAADx//z/AQAEAAQAAAACAPT/AQABAAMAAAD7//T/AQAEAAMAAAD2//T/AQADAAQAAAD3//T/AQAEAAQAAAD9//X/AQADAAQAAAD+//X/AQAEAAQAAAD7//X/AQABAAQAAAD8//X/AQADAAQAAAD6//X/AQACAAQAAAAEAPX/AQACAAQAAAADAPX/AQABAAQAAAABAPX/AQACAAQAAAACAPX/AQADAAQAAAAFAPX/AQADAAQAAAAHAPX/AQAFAAEAAAALAPX/AQAFAAMAAAALAPb/AQAFAAEAAAALAPT/AQAFAAIAAAAKAPX/AQAAAAIAAAAKAPb/AQAAAAMAAAAIAPT/AQACAAQAAAAJAPT/AQADAAQAAAD1//X/AQAFAAIAAAD1//b/AQAFAAMAAAD0//X/AQAAAAMAAAD0//b/AQAAAAIAAAD0//T/AQAAAAEAAAD1//T/AQADAAMAAAANAPz/AQAAAAQAAAALAAEAAQAHAAIAAAAMAAEAAQAIAAIAAAAKAAEAAQAGAAIAAAANAAEAAQAAAAAAAAANAAIAAQAAAAEAAADz/wEAAQAIAAIAAAD0/wEAAQAIAAIAAAD1/wEAAQAJAAIAAADy/wEAAQAFAAAAAADy/wcAAQAIAAIAAADz/wcAAQAJAAIAAAD5/wQAAQAIAAIAAAD6/wQAAQAJAAIAAAAFAAQAAQAGAAIAAAAGAAQAAQAHAAIAAAAMAAcAAQAGAAIAAAANAAcAAQAHAAIAAAAFAPr/AQAFAAAAAAAFAPv/AQAFAAQAAAD6//r/AQAAAAAAAAADAPr/AQAAAAAAAAD8//r/AQAFAAAAAAAAAPn/AQAFAAQAAAD///n/AQAAAAQAAAD7//r/AQABAAAAAAAEAPr/AQABAAAAAAD7//v/AQABAAQAAAAEAPv/AQAEAAQAAAADAPv/AQAAAAQAAAD3//3/AQAFAAQAAAAIAP3/AQAAAAQAAAAJAPz/AQAFAAAAAAD3//z/AQAFAAAAAAD2//z/AQAAAAAAAAAIAPz/AQAAAAAAAAAHAAQAAQAAAAAAAAD3/wQAAQAAAAAAAAAIAAQAAQAFAAAAAAD4/wQAAQAFAAAAAAAEAAgAAQAFAAAAAAD8/wgAAQAFAAAAAAADAAgAAQAAAAAAAAD7/wgAAQAAAAAAAAD7/wkAAQAAAAIAAAAEAAkAAQAFAAIAAAD9/wkAAQABAAAAAAD+/wkAAQACAAAAAAD//wkAAQABAAAAAAAAAAkAAQACAAAAAAABAAkAAQADAAAAAAACAAkAAQAEAAAAAAAFAAoAAQABAAAAAAAGAAoAAQACAAAAAAAHAAoAAQADAAAAAAAIAAoAAQAEAAAAAAD3/woAAQABAAAAAAD4/woAAQACAAAAAAD5/woAAQADAAAAAAD6/woAAQAEAAAAAAD1/wsAAQADAAAAAAD2/wsAAQAEAAAAAAAJAAsAAQADAAAAAAAKAAsAAQAEAAAAAAALAAsAAQAFAAAAAAD0/wsAAQAAAAAAAAD3/wsAAQABAAEAAAD4/wsAAQACAAEAAAD+/woAAQAEAAMAAAD+/wsAAQAEAAMAAAD//woAAQABAAEAAAD//wsAAQABAAIAAAAAAAoAAQACAAEAAAAAAAsAAQACAAIAAAD6/wsAAQABAAMAAAD7/wsAAQADAAMAAAD8/wsAAQABAAEAAAD9/wsAAQABAAMAAAABAAsAAQABAAMAAAACAAsAAQACAAEAAAADAAsAAQADAAMAAAAEAAsAAQAEAAMAAAABAAoAAQABAAMAAAACAAoAAQACAAMAAAADAAoAAQADAAMAAAAEAAoAAQAEAAMAAAD7/woAAQABAAMAAAD8/woAAQAEAAMAAAD9/woAAQABAAMAAAAFAAsAAQABAAMAAAAGAAsAAQACAAMAAAAHAAsAAQAEAAMAAAAIAAsAAQABAAMAAAD8/wkAAQAEAAIAAAADAAkAAQAEAAEAAAD5/wsAAQABAAEAAAAOAPz/AQABAAQAAAAPAPz/AQACAAQAAAAPAPv/AQABAAMAAAAPAAEAAQAFAAAAAAAPAAIAAQABAAMAAAAOAAIAAQABAAMAAAAOAAEAAQAEAAAAAAAPAAMAAQABAAMAAAAPAAQAAQABAAMAAAAPAAUAAQAEAAMAAAAPAAYAAQABAAMAAAAPAAcAAQABAAMAAAAOAAQAAQAAAAIAAAAOAAUAAQAAAAMAAAAOAAYAAQAAAAEAAAAOAAMAAQAAAAEAAAAOAAcAAQAAAAMAAAAPAAgAAQABAAMAAAAPAAkAAQAAAAIAAADw/wkAAQAFAAEAAADw//v/AQABAAMAAADw//z/AQADAAQAAADw/wEAAQAAAAAAAADx/wEAAQABAAAAAADx/wIAAQABAAMAAADx/wMAAQABAAMAAADw/wMAAQADAAMAAADw/wQAAQABAAMAAADw/wIAAQABAAMAAADw/wUAAQABAAMAAADw/wYAAQABAAMAAADx/wQAAQAFAAEAAADx/wUAAQAFAAMAAADx/wYAAQAFAAIAAADy/wMAAQAFAAQAAADy/wIAAQAFAAIAAAD5//T/AQABAAMAAAD6//T/AQABAAMAAAD8//T/AQABAAMAAAD9//T/AQABAAMAAAD+//T/AQAEAAMAAAD///T/AQADAAMAAAAAAPT/AQABAAMAAAABAPT/AQAEAAMAAAADAPT/AQAEAAMAAAAEAPT/AQAEAAMAAAAFAPT/AQABAAMAAAAGAPT/AQABAAMAAAAHAPT/AQABAAMAAAAGAPX/AQABAAMAAAD5//X/AQABAAMAAAD4//X/AQAAAAMAAAD4//T/AQAEAAMAAADw/wcAAQAEAAMAAADw/wgAAQAEAAMAAADx/wcAAQAFAAIAAAD///X/AQAEAAMAAAAAAPX/AQAEAAMAAAAKAPT/AQADAAMAAAD9//v/AQAGAAIAAAACAPv/AQAJAAIAAAD///r/AQAHAAMAAAAAAPr/AQAHAAMAAAABAPr/AQAHAAMAAAD///v/AQAHAAIAAAAAAPv/AQAIAAIAAAABAPv/AQAHAAIAAAD9//r/AQAGAAMAAAACAPr/AQAGAAMAAAAPAPX/AQAAAAAAAADw//X/AQAFAAAAAAAQAAEAAQABAAMAAADv/wEAAQABAAMAAADv//z/AQABAAMAAAAQAPz/AQABAAMAAAALAAwAAQABAAMAAAD0/wwAAQABAAMAAAD0//P/AQABAAMAAAALAPP/AQABAAMAAAAQAPX/AQABAAMAAADv//X/AQABAAMAAADv/wkAAQABAAMAAAAQAAkAAQABAAMAAADs//X/AQAFAAAAAADt//X/AQABAAEAAADu//X/AQABAAEAAAARAPX/AQABAAEAAAASAPX/AQABAAEAAAATAPX/AQAFAAAAAAD0/w0AAQADAAQAAAD0/w8AAQADAAAAAAD0/w4AAQADAAQAAAD0//L/AQADAAAAAAD0//H/AQADAAAAAAD0//D/AQADAAQAAAD+//v/AQAHAAIAAAD+//r/AQAHAAIAAAA=")
+
 [node name="Award3" parent="ForestMap1" instance=ExtResource("8_ln8re")]
 position = Vector2(-59, 99)
 
@@ -673,7 +681,7 @@ position = Vector2(-129, 70)
 
 [node name="ReplayManager" type="Node" parent="." node_paths=PackedStringArray("rewind_effect")]
 script = ExtResource("16_626ke")
-rewind_effect = NodePath("../VisualEffects/VHSRewind")
+rewind_effect = NodePath("../VisualEffects/RewindLayer/VHSRewind")
 vhs_sound = ExtResource("18_8f46h")
 
 [connection signal="pressed" from="GameManager/PauseMenu/CenterContainer/VBoxContainer/ResumeButton" to="GameManager" method="_on_resume_button_pressed"]
