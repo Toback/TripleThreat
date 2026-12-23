@@ -69,7 +69,6 @@ var audio_index: int = 0
 
 func _ready() -> void:
 	Global.round_start.connect(prepare_player_for_new_round)
-	prepare_player_for_new_round()
 	for audio_stream in $AudioStreams.get_children():
 		audio_streams.append(audio_stream as AudioStreamPlayer2D)
 	
@@ -89,6 +88,7 @@ func _ready() -> void:
 	
 	if DUMMY_BOOL:
 		player_input = null
+	prepare_player_for_new_round()
 	
 func _process(delta: float) -> void:
 	if Global.game_state == Global.GameState.BETWEEN_ROUNDS:
@@ -409,9 +409,11 @@ func kill_player(killer, victim) -> void:
 func prepare_player_for_new_round() -> void:
 	award = null
 	has_berry = false
+	state = idle_state
 	if is_in_group("Blue"):
-		global_position = dead_state.set_respawn_location("Blue")
+		global_position = dead_state.move_to_spawn_location("Blue")
 	else:
-		global_position = dead_state.set_respawn_location("Gold")
+		global_position = dead_state.move_to_spawn_location("Gold")
+	animated_sprite.play("idle")
 	
 	

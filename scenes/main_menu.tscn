@@ -11,9 +11,10 @@ shader = ExtResource("2_a8gd2")
 shader_parameter/offset_x = 4.7499999933364734e-08
 shader_parameter/offset_y = 4.7499999933364734e-08
 
-[node name="Control" type="Node2D" node_paths=PackedStringArray("focus_button")]
+[node name="Control" type="Node2D" node_paths=PackedStringArray("focus_button", "scroll_screen_effect")]
 script = ExtResource("1_l6cm7")
 focus_button = NodePath("UILayer/Control/CenterContainer/VBoxContainer/PlayButton")
+scroll_screen_effect = NodePath("VisualWrapEffect/ScrollScreen")
 
 [node name="Background" type="CanvasLayer" parent="."]
 layer = 0
@@ -30,7 +31,7 @@ stretch_mode = 1
 
 [node name="VisualWrapEffect" type="CanvasLayer" parent="."]
 
-[node name="ColorRect" type="ColorRect" parent="VisualWrapEffect"]
+[node name="ScrollScreen" type="ColorRect" parent="VisualWrapEffect"]
 material = SubResource("ShaderMaterial_hstxw")
 anchors_preset = 15
 anchor_right = 1.0
@@ -39,8 +40,6 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("3_hstxw")
-scroll_speed = 0.1
-scroll_direction = Vector2(1, 1)
 
 [node name="UILayer" type="CanvasLayer" parent="."]
 layer = 2

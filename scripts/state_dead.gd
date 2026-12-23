@@ -26,9 +26,12 @@ func enter() -> void:
 	body.animated_sprite.self_modulate = Color.BLACK
 	body.is_interactable = false
 	body.platform_collider.set_deferred("disabled", true)
-	body.global_position = respawn_location
 	body.iframe_duration_timer = DEATH_DURATION + IFRAME_DURATION_AFTER_RESPAWN_TIME
 	death_timer = DEATH_DURATION
+	if body.is_in_group("Blue"):
+		move_to_spawn_location("Blue")
+	else:
+		move_to_spawn_location("Gold")
 	
 	if this_death_effect == null:
 		this_death_effect = death_effect.instantiate()
@@ -54,12 +57,15 @@ func do(delta: float) -> void:
 func physics_do(_delta: float) -> void:
 	body.freeVelocity = Vector2.ZERO
 
-func set_respawn_location(_team: String)-> Vector2:
+func move_to_spawn_location(_team: String)-> Vector2:
 	for node in get_tree().get_nodes_in_group("SpawnPoint"):
 		if node.is_in_group(_team):
-			respawn_location = node.global_position
+			body.global_position = node.global_position
+			if node.is_in_group("FaceLeft"):
+				body.animated_sprite.flip_h = true
+			else:
+				body.animated_sprite.flip_h = false
 			return node.global_position
-	print("No spawn location found")
 	return Vector2.ZERO
 	
 
