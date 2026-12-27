@@ -25,7 +25,7 @@ func enter() -> void:
 	dash_timer = DASH_TIME
 	dash_dir = Helpers.get_snapped_direction(input.get_movement_direction(body.PLAYER_ID))
 	body.dash_cooldown_timer = DASH_COOLDOWN
-	play_sound(dash_sound, 5.0)
+	AudioManager.play_sound(dash_sound, 5.0)
 	can_dash = false
 	if dash_dir == Vector2.ZERO:
 		dash_dir = body.current_facing_direction()

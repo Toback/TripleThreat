@@ -1,4 +1,4 @@
-[gd_scene load_steps=44 format=4 uid="uid://dw7bvbdthyevw"]
+[gd_scene load_steps=50 format=4 uid="uid://dw7bvbdthyevw"]
 
 [ext_resource type="Script" uid="uid://cl5g46p6vr4ao" path="res://scripts/game_manager.gd" id="1_bf5ui"]
 [ext_resource type="FontFile" uid="uid://6rxom0gy206u" path="res://assets/fonts/PixelOperator8-Bold.ttf" id="2_52xeq"]
@@ -12,12 +12,16 @@
 [ext_resource type="PackedScene" uid="uid://dmdfu66ebuujc" path="res://scenes/map_forest_1.tscn" id="6_tqcwa"]
 [ext_resource type="PackedScene" uid="uid://fsjeby2uveer" path="res://scenes/award_hole.tscn" id="7_l61hr"]
 [ext_resource type="PackedScene" uid="uid://b55l5h8s7mb36" path="res://scenes/award.tscn" id="8_ln8re"]
+[ext_resource type="Shader" uid="uid://cj1nxaef8e5jk" path="res://scenes/wavy_text.gdshader" id="9_a8ehj"]
 [ext_resource type="PackedScene" uid="uid://et6833aeepvd" path="res://scenes/warrior_towerfall.tscn" id="10_52xeq"]
 [ext_resource type="Shader" uid="uid://ct05yuwpcwsgg" path="res://assets/materials/wrap.gdshader" id="14_52xeq"]
 [ext_resource type="PackedScene" uid="uid://06e4m5v4ad78" path="res://scenes/ForestMap640.tscn" id="14_bf5ui"]
 [ext_resource type="Script" uid="uid://cobqk0ocprbmf" path="res://scripts/visual_wrap.gd" id="15_626ke"]
 [ext_resource type="Script" uid="uid://dueobh27l5p0r" path="res://scripts/replay_manager.gd" id="16_626ke"]
-[ext_resource type="AudioStream" uid="uid://bi77ftp6gtun2" path="res://assets/sounds/bfxr/vhs_sound_long.wav" id="18_8f46h"]
+[ext_resource type="AudioStream" uid="uid://bkbca2r6dfg2g" path="res://assets/sounds/bfxr/vhs_sound_super_long.wav" id="19_0nmx8"]
+[ext_resource type="AudioStream" uid="uid://c6q0osnd3lxl" path="res://assets/sounds/bfxr/tape_scrub.wav" id="19_82l2o"]
+[ext_resource type="AudioStream" uid="uid://djwe82rpdira6" path="res://assets/sounds/bfxr/vhs_stop_sound_2.wav" id="20_r8p2v"]
+[ext_resource type="AudioStream" uid="uid://dqhbywxj3apoq" path="res://assets/sounds/bfxr/vhs_start_rewind.wav" id="22_ao54k"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_i64fm"]
 atlas = ExtResource("4_b7ge5")
@@ -182,6 +186,16 @@ animations = [{
 "speed": 10.0
 }]
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_a8ehj"]
+shader = ExtResource("9_a8ehj")
+shader_parameter/text_color = Color(1, 1, 1, 1)
+shader_parameter/warp_frequency = 16.0730007634675
+shader_parameter/warp_amplitude = 14.6050006937375
+shader_parameter/warp_speed = 2.9600001406
+shader_parameter/pixel_size = 4.000000142499999
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_r8p2v"]
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_8f46h"]
 shader = ExtResource("3_b7ge5")
 shader_parameter/distortion_strength = 0.008
@@ -222,13 +236,13 @@ horizontal_alignment = 1
 autowrap_mode = 2
 metadata/_edit_use_anchors_ = true
 
-[node name="CanvasLayer" type="CanvasLayer" parent="GameManager"]
+[node name="BetweenRoundsUI" type="CanvasLayer" parent="GameManager"]
 process_mode = 3
 layer = 3
 offset = Vector2(-260, -20)
 transform = Transform2D(1, 0, 0, 1, -260, -20)
 
-[node name="FadeToBlackColorRect" type="ColorRect" parent="GameManager/CanvasLayer"]
+[node name="FadeToBlackColorRect" type="ColorRect" parent="GameManager/BetweenRoundsUI"]
 offset_left = -15.0
 offset_top = -17.999998
 offset_right = 78.418396
@@ -236,18 +250,18 @@ offset_bottom = 75.47369
 scale = Vector2(24.962963, 14.25)
 color = Color(0, 0, 0, 0)
 
-[node name="RoundEndUI" type="Control" parent="GameManager/CanvasLayer"]
+[node name="RoundEndUI" type="Control" parent="GameManager/BetweenRoundsUI"]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="GoldWinBar" type="Control" parent="GameManager/CanvasLayer/RoundEndUI"]
+[node name="GoldWinBar" type="Control" parent="GameManager/BetweenRoundsUI/RoundEndUI"]
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="BlankSpots" type="HBoxContainer" parent="GameManager/CanvasLayer/RoundEndUI/GoldWinBar"]
+[node name="BlankSpots" type="HBoxContainer" parent="GameManager/BetweenRoundsUI/RoundEndUI/GoldWinBar"]
 layout_mode = 0
 offset_left = 1049.0
 offset_top = 429.0
@@ -256,27 +270,27 @@ offset_bottom = 469.0
 scale = Vector2(13.2823925, 3.3004081)
 theme_override_constants/separation = 1
 
-[node name="TextureRect" type="TextureRect" parent="GameManager/CanvasLayer/RoundEndUI/GoldWinBar/BlankSpots"]
+[node name="TextureRect" type="TextureRect" parent="GameManager/BetweenRoundsUI/RoundEndUI/GoldWinBar/BlankSpots"]
 layout_mode = 2
 texture = ExtResource("3_626ke")
 
-[node name="TextureRect2" type="TextureRect" parent="GameManager/CanvasLayer/RoundEndUI/GoldWinBar/BlankSpots"]
+[node name="TextureRect2" type="TextureRect" parent="GameManager/BetweenRoundsUI/RoundEndUI/GoldWinBar/BlankSpots"]
 layout_mode = 2
 texture = ExtResource("3_626ke")
 
-[node name="TextureRect3" type="TextureRect" parent="GameManager/CanvasLayer/RoundEndUI/GoldWinBar/BlankSpots"]
+[node name="TextureRect3" type="TextureRect" parent="GameManager/BetweenRoundsUI/RoundEndUI/GoldWinBar/BlankSpots"]
 layout_mode = 2
 texture = ExtResource("3_626ke")
 
-[node name="TextureRect4" type="TextureRect" parent="GameManager/CanvasLayer/RoundEndUI/GoldWinBar/BlankSpots"]
+[node name="TextureRect4" type="TextureRect" parent="GameManager/BetweenRoundsUI/RoundEndUI/GoldWinBar/BlankSpots"]
 layout_mode = 2
 texture = ExtResource("3_626ke")
 
-[node name="TextureRect5" type="TextureRect" parent="GameManager/CanvasLayer/RoundEndUI/GoldWinBar/BlankSpots"]
+[node name="TextureRect5" type="TextureRect" parent="GameManager/BetweenRoundsUI/RoundEndUI/GoldWinBar/BlankSpots"]
 layout_mode = 2
 texture = ExtResource("3_626ke")
 
-[node name="ActualWins" type="HBoxContainer" parent="GameManager/CanvasLayer/RoundEndUI/GoldWinBar"]
+[node name="ActualWins" type="HBoxContainer" parent="GameManager/BetweenRoundsUI/RoundEndUI/GoldWinBar"]
 layout_mode = 0
 offset_left = 1048.0
 offset_top = 429.0
@@ -285,67 +299,67 @@ offset_bottom = 469.0
 scale = Vector2(13.2823925, 3.3004081)
 theme_override_constants/separation = 11
 
-[node name="Control" type="Control" parent="GameManager/CanvasLayer/RoundEndUI/GoldWinBar/ActualWins"]
+[node name="Control" type="Control" parent="GameManager/BetweenRoundsUI/RoundEndUI/GoldWinBar/ActualWins"]
 visible = false
 layout_mode = 2
 
-[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="GameManager/CanvasLayer/RoundEndUI/GoldWinBar/ActualWins/Control"]
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="GameManager/BetweenRoundsUI/RoundEndUI/GoldWinBar/ActualWins/Control"]
 z_index = 1
 position = Vector2(5.0442734, 19.997543)
 scale = Vector2(0.9693285, 3.9010332)
 sprite_frames = SubResource("SpriteFrames_o0vlb")
 autoplay = "default"
 
-[node name="Control2" type="Control" parent="GameManager/CanvasLayer/RoundEndUI/GoldWinBar/ActualWins"]
+[node name="Control2" type="Control" parent="GameManager/BetweenRoundsUI/RoundEndUI/GoldWinBar/ActualWins"]
 visible = false
 layout_mode = 2
 
-[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="GameManager/CanvasLayer/RoundEndUI/GoldWinBar/ActualWins/Control2"]
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="GameManager/BetweenRoundsUI/RoundEndUI/GoldWinBar/ActualWins/Control2"]
 z_index = 1
 position = Vector2(5.0442734, 19.997543)
 scale = Vector2(0.9693285, 3.9010332)
 sprite_frames = SubResource("SpriteFrames_o0vlb")
 autoplay = "default"
 
-[node name="Control3" type="Control" parent="GameManager/CanvasLayer/RoundEndUI/GoldWinBar/ActualWins"]
+[node name="Control3" type="Control" parent="GameManager/BetweenRoundsUI/RoundEndUI/GoldWinBar/ActualWins"]
 visible = false
 layout_mode = 2
 
-[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="GameManager/CanvasLayer/RoundEndUI/GoldWinBar/ActualWins/Control3"]
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="GameManager/BetweenRoundsUI/RoundEndUI/GoldWinBar/ActualWins/Control3"]
 z_index = 1
 position = Vector2(5.0442734, 19.997543)
 scale = Vector2(0.9693285, 3.9010332)
 sprite_frames = SubResource("SpriteFrames_o0vlb")
 autoplay = "default"
 
-[node name="Control4" type="Control" parent="GameManager/CanvasLayer/RoundEndUI/GoldWinBar/ActualWins"]
+[node name="Control4" type="Control" parent="GameManager/BetweenRoundsUI/RoundEndUI/GoldWinBar/ActualWins"]
 visible = false
 layout_mode = 2
 
-[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="GameManager/CanvasLayer/RoundEndUI/GoldWinBar/ActualWins/Control4"]
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="GameManager/BetweenRoundsUI/RoundEndUI/GoldWinBar/ActualWins/Control4"]
 z_index = 1
 position = Vector2(5.0442734, 19.997543)
 scale = Vector2(0.9693285, 3.9010332)
 sprite_frames = SubResource("SpriteFrames_o0vlb")
 autoplay = "default"
 
-[node name="Control5" type="Control" parent="GameManager/CanvasLayer/RoundEndUI/GoldWinBar/ActualWins"]
+[node name="Control5" type="Control" parent="GameManager/BetweenRoundsUI/RoundEndUI/GoldWinBar/ActualWins"]
 visible = false
 layout_mode = 2
 
-[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="GameManager/CanvasLayer/RoundEndUI/GoldWinBar/ActualWins/Control5"]
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="GameManager/BetweenRoundsUI/RoundEndUI/GoldWinBar/ActualWins/Control5"]
 z_index = 1
 position = Vector2(5.0442734, 19.997543)
 scale = Vector2(0.9693285, 3.9010332)
 sprite_frames = SubResource("SpriteFrames_o0vlb")
 autoplay = "default"
 
-[node name="BlueWinBar" type="Control" parent="GameManager/CanvasLayer/RoundEndUI"]
+[node name="BlueWinBar" type="Control" parent="GameManager/BetweenRoundsUI/RoundEndUI"]
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="BlankSpots" type="HBoxContainer" parent="GameManager/CanvasLayer/RoundEndUI/BlueWinBar"]
+[node name="BlankSpots" type="HBoxContainer" parent="GameManager/BetweenRoundsUI/RoundEndUI/BlueWinBar"]
 layout_mode = 0
 offset_left = 1049.0
 offset_top = 676.0
@@ -354,27 +368,27 @@ offset_bottom = 716.0
 scale = Vector2(13.2823925, 3.3004081)
 theme_override_constants/separation = 1
 
-[node name="TextureRect" type="TextureRect" parent="GameManager/CanvasLayer/RoundEndUI/BlueWinBar/BlankSpots"]
+[node name="TextureRect" type="TextureRect" parent="GameManager/BetweenRoundsUI/RoundEndUI/BlueWinBar/BlankSpots"]
 layout_mode = 2
 texture = ExtResource("3_626ke")
 
-[node name="TextureRect2" type="TextureRect" parent="GameManager/CanvasLayer/RoundEndUI/BlueWinBar/BlankSpots"]
+[node name="TextureRect2" type="TextureRect" parent="GameManager/BetweenRoundsUI/RoundEndUI/BlueWinBar/BlankSpots"]
 layout_mode = 2
 texture = ExtResource("3_626ke")
 
-[node name="TextureRect3" type="TextureRect" parent="GameManager/CanvasLayer/RoundEndUI/BlueWinBar/BlankSpots"]
+[node name="TextureRect3" type="TextureRect" parent="GameManager/BetweenRoundsUI/RoundEndUI/BlueWinBar/BlankSpots"]
 layout_mode = 2
 texture = ExtResource("3_626ke")
 
-[node name="TextureRect4" type="TextureRect" parent="GameManager/CanvasLayer/RoundEndUI/BlueWinBar/BlankSpots"]
+[node name="TextureRect4" type="TextureRect" parent="GameManager/BetweenRoundsUI/RoundEndUI/BlueWinBar/BlankSpots"]
 layout_mode = 2
 texture = ExtResource("3_626ke")
 
-[node name="TextureRect5" type="TextureRect" parent="GameManager/CanvasLayer/RoundEndUI/BlueWinBar/BlankSpots"]
+[node name="TextureRect5" type="TextureRect" parent="GameManager/BetweenRoundsUI/RoundEndUI/BlueWinBar/BlankSpots"]
 layout_mode = 2
 texture = ExtResource("3_626ke")
 
-[node name="ActualWins" type="HBoxContainer" parent="GameManager/CanvasLayer/RoundEndUI/BlueWinBar"]
+[node name="ActualWins" type="HBoxContainer" parent="GameManager/BetweenRoundsUI/RoundEndUI/BlueWinBar"]
 layout_mode = 0
 offset_left = 1049.0
 offset_top = 676.0
@@ -383,62 +397,62 @@ offset_bottom = 716.0
 scale = Vector2(13.2823925, 3.3004081)
 theme_override_constants/separation = 11
 
-[node name="Control" type="Control" parent="GameManager/CanvasLayer/RoundEndUI/BlueWinBar/ActualWins"]
+[node name="Control" type="Control" parent="GameManager/BetweenRoundsUI/RoundEndUI/BlueWinBar/ActualWins"]
 visible = false
 layout_mode = 2
 
-[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="GameManager/CanvasLayer/RoundEndUI/BlueWinBar/ActualWins/Control"]
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="GameManager/BetweenRoundsUI/RoundEndUI/BlueWinBar/ActualWins/Control"]
 z_index = 1
 position = Vector2(5.0442734, 19.997543)
 scale = Vector2(0.9693285, 3.9010332)
 sprite_frames = SubResource("SpriteFrames_o0vlb")
 autoplay = "default"
 
-[node name="Control2" type="Control" parent="GameManager/CanvasLayer/RoundEndUI/BlueWinBar/ActualWins"]
+[node name="Control2" type="Control" parent="GameManager/BetweenRoundsUI/RoundEndUI/BlueWinBar/ActualWins"]
 visible = false
 layout_mode = 2
 
-[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="GameManager/CanvasLayer/RoundEndUI/BlueWinBar/ActualWins/Control2"]
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="GameManager/BetweenRoundsUI/RoundEndUI/BlueWinBar/ActualWins/Control2"]
 z_index = 1
 position = Vector2(5.0442734, 19.997543)
 scale = Vector2(0.9693285, 3.9010332)
 sprite_frames = SubResource("SpriteFrames_o0vlb")
 autoplay = "default"
 
-[node name="Control3" type="Control" parent="GameManager/CanvasLayer/RoundEndUI/BlueWinBar/ActualWins"]
+[node name="Control3" type="Control" parent="GameManager/BetweenRoundsUI/RoundEndUI/BlueWinBar/ActualWins"]
 visible = false
 layout_mode = 2
 
-[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="GameManager/CanvasLayer/RoundEndUI/BlueWinBar/ActualWins/Control3"]
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="GameManager/BetweenRoundsUI/RoundEndUI/BlueWinBar/ActualWins/Control3"]
 z_index = 1
 position = Vector2(5.0442734, 19.997543)
 scale = Vector2(0.9693285, 3.9010332)
 sprite_frames = SubResource("SpriteFrames_o0vlb")
 autoplay = "default"
 
-[node name="Control4" type="Control" parent="GameManager/CanvasLayer/RoundEndUI/BlueWinBar/ActualWins"]
+[node name="Control4" type="Control" parent="GameManager/BetweenRoundsUI/RoundEndUI/BlueWinBar/ActualWins"]
 visible = false
 layout_mode = 2
 
-[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="GameManager/CanvasLayer/RoundEndUI/BlueWinBar/ActualWins/Control4"]
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="GameManager/BetweenRoundsUI/RoundEndUI/BlueWinBar/ActualWins/Control4"]
 z_index = 1
 position = Vector2(5.0442734, 19.997543)
 scale = Vector2(0.9693285, 3.9010332)
 sprite_frames = SubResource("SpriteFrames_o0vlb")
 autoplay = "default"
 
-[node name="Control5" type="Control" parent="GameManager/CanvasLayer/RoundEndUI/BlueWinBar/ActualWins"]
+[node name="Control5" type="Control" parent="GameManager/BetweenRoundsUI/RoundEndUI/BlueWinBar/ActualWins"]
 visible = false
 layout_mode = 2
 
-[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="GameManager/CanvasLayer/RoundEndUI/BlueWinBar/ActualWins/Control5"]
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="GameManager/BetweenRoundsUI/RoundEndUI/BlueWinBar/ActualWins/Control5"]
 z_index = 1
 position = Vector2(5.0442734, 19.997543)
 scale = Vector2(0.9693285, 3.9010332)
 sprite_frames = SubResource("SpriteFrames_o0vlb")
 autoplay = "default"
 
-[node name="GoldTeamLabel" type="Label" parent="GameManager/CanvasLayer/RoundEndUI"]
+[node name="GoldTeamLabel" type="Label" parent="GameManager/BetweenRoundsUI/RoundEndUI"]
 layout_mode = 0
 offset_left = 220.0
 offset_top = 455.0
@@ -453,7 +467,7 @@ horizontal_alignment = 1
 autowrap_mode = 2
 metadata/_edit_use_anchors_ = true
 
-[node name="BlueTeamLabel" type="Label" parent="GameManager/CanvasLayer/RoundEndUI"]
+[node name="BlueTeamLabel" type="Label" parent="GameManager/BetweenRoundsUI/RoundEndUI"]
 layout_mode = 0
 offset_left = 220.0
 offset_top = 699.0
@@ -468,25 +482,25 @@ horizontal_alignment = 1
 autowrap_mode = 2
 metadata/_edit_use_anchors_ = true
 
-[node name="RoundStartUI" type="Control" parent="GameManager/CanvasLayer"]
+[node name="RoundStartUI" type="Control" parent="GameManager/BetweenRoundsUI"]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="GameManager/CanvasLayer/RoundStartUI"]
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="GameManager/BetweenRoundsUI/RoundStartUI"]
 z_index = 1
 position = Vector2(1090, 621)
 scale = Vector2(4.2924094, 4.2924094)
 sprite_frames = SubResource("SpriteFrames_cpv2x")
 autoplay = "default"
 
-[node name="RoundNumberControl" type="Control" parent="GameManager/CanvasLayer/RoundStartUI"]
+[node name="RoundNumberControl" type="Control" parent="GameManager/BetweenRoundsUI/RoundStartUI"]
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="RoundLabel" type="Label" parent="GameManager/CanvasLayer/RoundStartUI/RoundNumberControl"]
+[node name="RoundLabel" type="Label" parent="GameManager/BetweenRoundsUI/RoundStartUI/RoundNumberControl"]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 10.1
@@ -506,7 +520,7 @@ text = "Round 1"
 horizontal_alignment = 1
 autowrap_mode = 2
 
-[node name="GoWordControl" type="Control" parent="GameManager/CanvasLayer/RoundStartUI"]
+[node name="GoWordControl" type="Control" parent="GameManager/BetweenRoundsUI/RoundStartUI"]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -520,7 +534,7 @@ offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="GoLabel" type="Label" parent="GameManager/CanvasLayer/RoundStartUI/GoWordControl"]
+[node name="GoLabel" type="Label" parent="GameManager/BetweenRoundsUI/RoundStartUI/GoWordControl"]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -584,6 +598,146 @@ layout_mode = 2
 size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 50
 text = "  Exit to Main Menu "
+
+[node name="RewindUI" type="CanvasLayer" parent="GameManager"]
+process_mode = 3
+layer = 3
+offset = Vector2(-260, -20)
+transform = Transform2D(1, 0, 0, 1, -260, -20)
+
+[node name="FadeToBlackColorRect2" type="ColorRect" parent="GameManager/RewindUI"]
+visible = false
+modulate = Color(1, 1, 1, 0.49803922)
+offset_left = -15.0
+offset_top = -17.999998
+offset_right = 78.418396
+offset_bottom = 75.47369
+scale = Vector2(24.962963, 14.25)
+color = Color(0, 0, 0, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="GameManager/RewindUI"]
+offset_left = 260.0
+offset_top = 20.0
+offset_right = 1860.0
+offset_bottom = 1220.0
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="GameManager/RewindUI/CenterContainer"]
+material = SubResource("ShaderMaterial_a8ehj")
+layout_mode = 2
+
+[node name="SubViewport" type="SubViewport" parent="GameManager/RewindUI/CenterContainer/SubViewportContainer"]
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(1090, 860)
+render_target_update_mode = 4
+
+[node name="BackWardCenterContainer" type="VBoxContainer" parent="GameManager/RewindUI/CenterContainer/SubViewportContainer/SubViewport"]
+offset_left = 213.0
+offset_top = 311.0
+offset_right = 850.0
+offset_bottom = 582.0
+
+[node name="Label" type="Label" parent="GameManager/RewindUI/CenterContainer/SubViewportContainer/SubViewport/BackWardCenterContainer"]
+material = SubResource("ShaderMaterial_r8p2v")
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_fonts/font = ExtResource("2_52xeq")
+theme_override_font_sizes/font_size = 50
+text = "            <="
+
+[node name="Label2" type="Label" parent="GameManager/RewindUI/CenterContainer/SubViewportContainer/SubViewport/BackWardCenterContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_52xeq")
+theme_override_font_sizes/font_size = 50
+text = "Instant Replay"
+
+[node name="Label3" type="Label" parent="GameManager/RewindUI/CenterContainer/SubViewportContainer/SubViewport/BackWardCenterContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_52xeq")
+theme_override_font_sizes/font_size = 50
+text = "Instant Replay"
+
+[node name="Label4" type="Label" parent="GameManager/RewindUI/CenterContainer/SubViewportContainer/SubViewport/BackWardCenterContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_52xeq")
+theme_override_font_sizes/font_size = 50
+text = "Instant Replay"
+
+[node name="Label5" type="Label" parent="GameManager/RewindUI/CenterContainer/SubViewportContainer/SubViewport/BackWardCenterContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_52xeq")
+theme_override_font_sizes/font_size = 50
+text = "            <="
+
+[node name="PressingPlayUI" type="CanvasLayer" parent="GameManager"]
+process_mode = 3
+layer = 3
+offset = Vector2(-260, -20)
+transform = Transform2D(1, 0, 0, 1, -260, -20)
+
+[node name="FadeToBlackColorRect2" type="ColorRect" parent="GameManager/PressingPlayUI"]
+visible = false
+modulate = Color(1, 1, 1, 0.49803922)
+offset_left = -15.0
+offset_top = -17.999998
+offset_right = 78.418396
+offset_bottom = 75.47369
+scale = Vector2(24.962963, 14.25)
+color = Color(0, 0, 0, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="GameManager/PressingPlayUI"]
+offset_left = 260.0
+offset_top = 20.0
+offset_right = 1860.0
+offset_bottom = 1220.0
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="GameManager/PressingPlayUI/CenterContainer"]
+material = SubResource("ShaderMaterial_a8ehj")
+layout_mode = 2
+
+[node name="SubViewport" type="SubViewport" parent="GameManager/PressingPlayUI/CenterContainer/SubViewportContainer"]
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(1090, 860)
+render_target_update_mode = 4
+
+[node name="ForwardsCenterContainer" type="VBoxContainer" parent="GameManager/PressingPlayUI/CenterContainer/SubViewportContainer/SubViewport"]
+offset_left = 213.0
+offset_top = 311.0
+offset_right = 850.0
+offset_bottom = 582.0
+
+[node name="Label" type="Label" parent="GameManager/PressingPlayUI/CenterContainer/SubViewportContainer/SubViewport/ForwardsCenterContainer"]
+material = SubResource("ShaderMaterial_r8p2v")
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_fonts/font = ExtResource("2_52xeq")
+theme_override_font_sizes/font_size = 50
+text = "            =>"
+
+[node name="Label2" type="Label" parent="GameManager/PressingPlayUI/CenterContainer/SubViewportContainer/SubViewport/ForwardsCenterContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_52xeq")
+theme_override_font_sizes/font_size = 50
+text = "            =>"
+
+[node name="Label3" type="Label" parent="GameManager/PressingPlayUI/CenterContainer/SubViewportContainer/SubViewport/ForwardsCenterContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_52xeq")
+theme_override_font_sizes/font_size = 50
+text = "      Playing"
+
+[node name="Label4" type="Label" parent="GameManager/PressingPlayUI/CenterContainer/SubViewportContainer/SubViewport/ForwardsCenterContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_52xeq")
+theme_override_font_sizes/font_size = 50
+text = "            =>"
+
+[node name="Label5" type="Label" parent="GameManager/PressingPlayUI/CenterContainer/SubViewportContainer/SubViewport/ForwardsCenterContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_52xeq")
+theme_override_font_sizes/font_size = 50
+text = "            =>"
 
 [node name="VisualEffects" type="Node" parent="."]
 
@@ -679,10 +833,15 @@ position = Vector2(-59, 99)
 [node name="AwardHole5" parent="ForestMap1" groups=["Blue"] instance=ExtResource("7_l61hr")]
 position = Vector2(-129, 70)
 
-[node name="ReplayManager" type="Node" parent="." node_paths=PackedStringArray("rewind_effect")]
+[node name="ReplayManager" type="Node" parent="." node_paths=PackedStringArray("rewind_effect", "rewind_ui", "pressing_play_ui")]
 script = ExtResource("16_626ke")
 rewind_effect = NodePath("../VisualEffects/RewindLayer/VHSRewind")
-vhs_sound = ExtResource("18_8f46h")
+vhs_sound = ExtResource("19_0nmx8")
+play_tape_sound = ExtResource("20_r8p2v")
+tape_scrub_sound = ExtResource("19_82l2o")
+start_rewind_sound = ExtResource("22_ao54k")
+rewind_ui = NodePath("../GameManager/RewindUI")
+pressing_play_ui = NodePath("../GameManager/PressingPlayUI")
 
 [connection signal="pressed" from="GameManager/PauseMenu/CenterContainer/VBoxContainer/ResumeButton" to="GameManager" method="_on_resume_button_pressed"]
 [connection signal="pressed" from="GameManager/PauseMenu/CenterContainer/VBoxContainer/ExitToMainMenuButton" to="GameManager" method="_on_exit_to_main_menu_button_pressed"]

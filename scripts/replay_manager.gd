@@ -8,21 +8,40 @@ enum ReplayState {
 }
 
 const RECORD_FPS := 60
-const RECORD_SECONDS := 4
+const RECORD_SECONDS := 4.2
 const MAX_FRAMES := RECORD_FPS * RECORD_SECONDS
 
-const REWIND_SPEED := 3.0
 
 var state := ReplayState.RECORDING
 
 var frames: Array[Dictionary] = []
 var replay_position: float = 0.0
+var replay_speed: float = 1.0
+var target_replay_speed: float = 1.0
+var speed_tween: Tween
+var rewind_slowdown_started := false
+
+const STARTING_SPEED := 0.25
+const NORMAL_SPEED := 1.0
+const STARTING_REWIND_SPEED := 0.0
+const REWIND_SPEED := -3.0
+const GLOAT_SPEED := 0.25
+
+const DURATION_TO_NORMAL_SPEED := 0.25
+const DURATION_TO_MAX_REWIND_SPEED := 0.7
+const DURATION_GLOAT_SPEED := 0.2
+const SPEEDUP_DURATION := 0.4
+
 
 var replay_objects: Array[Node2D] = []
 
 @export var rewind_effect: ColorRect 
 @export var vhs_sound: AudioStream
-@onready var audio_stream: AudioStreamPlayer2D
+@export var play_tape_sound: AudioStream
+@export var tape_scrub_sound: AudioStream
+@export var start_rewind_sound: AudioStream
+@export var rewind_ui: CanvasLayer
+@export var pressing_play_ui: CanvasLayer
 
 
 func _ready() -> void:
@@ -31,28 +50,25 @@ func _ready() -> void:
 	Global.round_start.connect(clear_replay)
 	determine_replayable_objects()
 	rewind_effect.visible = false
-	
-	audio_stream = AudioStreamPlayer2D.new()
-	add_child(audio_stream)
-	
-	#
-#func setup_vhs_audio() -> void:
-	#vhs_sound.loop_mode = AudioStreamWAV.LOOP_FORWARD
-	#
-	#vhs_sound.loop_begin = int(0.30 * vhs_sound.mix_rate)
-	#vhs_sound.loop_end = int(0.45 * vhs_sound.mix_rate)
-
+	rewind_ui.visible = false
+	pressing_play_ui.visible = false
 
 func clear_replay() -> void:
-	frames = []
-	determine_replayable_objects()
+	if speed_tween and speed_tween.is_running():
+		speed_tween.kill()
+		
 	state = ReplayState.RECORDING
+	replay_position = 0.0
+	replay_speed = STARTING_SPEED
+	frames.clear()
+	determine_replayable_objects()
 	
 func determine_replayable_objects() -> void:
+	replay_objects.clear()
 	for node in get_tree().get_nodes_in_group("Replayable"):
 		if node is Node2D:
 			replay_objects.append(node)
-
+			
 func record_frame() -> void:
 	var frame: Dictionary = {}
 
@@ -75,10 +91,9 @@ func record_frame() -> void:
 		frames.pop_front()
 
 func start_replay(team: String) -> void:
+	rewind_slowdown_started = false
+	await get_tree().create_timer(Global.AFTER_WINNING_GLOAT_TIME).timeout
 	if state == ReplayState.RECORDING:
-		
-		await get_tree().create_timer(0.1).timeout
-		
 		if frames.is_empty():
 			return
 			
@@ -87,9 +102,28 @@ func start_replay(team: String) -> void:
 				object.process_mode = Node.PROCESS_MODE_DISABLED
 				
 		rewind_effect.visible = true
+		rewind_ui.visible = true
 		replay_position = float(frames.size() - 1)
-		Global.play_sound(audio_stream, vhs_sound, -12.0, 0.0, 0.0)
+		# Stops looping sounds such as wall clings from happening during replay
+		# No stopping event exists except for this
+		AudioManager.stop_all_sounds()
+		AudioManager.play_sound(vhs_sound, -11.0, 0.0, 0.0)
+		AudioManager.play_sound(tape_scrub_sound, -14.0, 0.0, 0.0)
+		AudioManager.play_sound(start_rewind_sound, -10.0, 0.0, 0.0)
+		replay_speed = STARTING_REWIND_SPEED
+		tween_replay_speed(REWIND_SPEED, DURATION_TO_MAX_REWIND_SPEED)
 		state = ReplayState.REWINDING
+
+func tween_replay_speed(target_speed: float, duration: float) -> void:
+	if speed_tween and speed_tween.is_running():
+		speed_tween.kill()
+
+	speed_tween = create_tween()
+
+	speed_tween.set_trans(Tween.TRANS_QUINT)
+	speed_tween.set_ease(Tween.EASE_IN_OUT)
+
+	speed_tween.tween_property(self, "replay_speed", target_speed, duration)
 
 func apply_frame(frame_index: int) -> void:
 	if frames.is_empty():
@@ -121,28 +155,45 @@ func apply_frame(frame_index: int) -> void:
 		object.animated_sprite.flip_h = data["flip_h"]
 		object.visible = data["visible"]
 
+func advance_replay(delta: float) -> void:
+	replay_position += (replay_speed * delta * Engine.physics_ticks_per_second)
+	replay_position = clampf(replay_position,  0.0, float(frames.size() - 1))
+	apply_frame(int(replay_position))
+
 func _physics_process(delta: float) -> void:
 	match state:
 		ReplayState.RECORDING:
 			record_frame()
-
+		
 		ReplayState.REWINDING:
-			replay_position -= REWIND_SPEED
-			apply_frame(int(replay_position))
+			advance_replay(delta)
 
-			if replay_position <= 0:
-				replay_position = 0
+			if replay_position <= 60.0 and not rewind_slowdown_started:
+				rewind_slowdown_started = true
+				rewind_ui.visible = false
+				pressing_play_ui.visible = true
+				tween_replay_speed(-0.8,0.3)
+				AudioManager.play_sound(play_tape_sound, -11.0)
+
+			if replay_position <= 0.0:
+				replay_position = 0.0
+				
+				if speed_tween and speed_tween.is_running():
+					speed_tween.kill()
+					
+				replay_speed= 0.0
+				tween_replay_speed(NORMAL_SPEED, DURATION_TO_NORMAL_SPEED)
 				state = ReplayState.REPLAYING
 
+				pressing_play_ui.visible = false
+				rewind_effect.visible = false
+				
 		ReplayState.REPLAYING:
-			rewind_effect.visible = false
-			replay_position += 1.0
-			apply_frame(int(replay_position))
-
-			if replay_position >= frames.size() - 1:
-				for object in replay_objects:
-					if is_instance_valid(object):
-						object.process_mode = Node.PROCESS_MODE_INHERIT
-						
-				Global.replay_finished.emit()
+			advance_replay(delta)
+			if replay_position >= RECORD_FPS * (RECORD_SECONDS - Global.AFTER_WINNING_GLOAT_TIME):
 				state = ReplayState.FINISHED
+				Global.replay_finished.emit()
+				tween_replay_speed(GLOAT_SPEED,DURATION_GLOAT_SPEED)
+				
+		ReplayState.FINISHED:
+			advance_replay(delta)

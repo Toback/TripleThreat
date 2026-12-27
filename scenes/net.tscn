@@ -1,6 +1,9 @@
-[gd_scene load_steps=5 format=3 uid="uid://cqv3tfpemjv5v"]
+[gd_scene load_steps=8 format=3 uid="uid://cqv3tfpemjv5v"]
 
 [ext_resource type="Texture2D" uid="uid://3yh0ed8lbk0x" path="res://assets/sprites/DiscoBallNet/DiscoBallNet-Idle.png" id="1_es2g2"]
+[ext_resource type="Script" uid="uid://bloh8o6q5hs3" path="res://scripts/net.gd" id="1_i41qj"]
+[ext_resource type="Texture2D" uid="uid://c45seqdpywd4d" path="res://assets/materials/win_particles.tres" id="2_88u14"]
+[ext_resource type="AudioStream" uid="uid://cvu62hu8mns2b" path="res://assets/sounds/bfxr/victory_sound.wav" id="2_h6vps"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xwxio"]
 size = Vector2(2, 2)
@@ -23,6 +26,9 @@ animations = [{
 [node name="Net" type="Area2D" groups=["Net"]]
 collision_layer = 4
 collision_mask = 4
+script = ExtResource("1_i41qj")
+win_particles_gradient = ExtResource("2_88u14")
+win_sound = ExtResource("2_h6vps")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." groups=["Net"]]
 position = Vector2(-17, 0)

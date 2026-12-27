@@ -15,7 +15,7 @@ func enter() -> void:
 	else:
 		animated_sprite.play("run")
 	state_label.text = "run"
-	#play_sound(run_sound, 10.0, 0.3)
+	#AudioManager.play_sound(run_sound, 10.0, 0.3)
 	emit_dust()
 	
 func do(delta: float) -> void:	

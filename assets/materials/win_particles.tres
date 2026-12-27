@@ -1,0 +1,8 @@
+[gd_resource type="GradientTexture1D" load_steps=2 format=3 uid="uid://c45seqdpywd4d"]
+
+[sub_resource type="Gradient" id="Gradient_1jhu4"]
+offsets = PackedFloat32Array(0.10151515, 0.35757574, 0.6409091, 0.8454546)
+colors = PackedColorArray(0.4004818, 0.6529403, 0.8262204, 1, 0.74395907, 0.5897969, 0.23134789, 1, 0.82648164, 0.08620853, 0.5510828, 1, 1, 1, 1, 1)
+
+[resource]
+gradient = SubResource("Gradient_1jhu4")

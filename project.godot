@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 Global="*res://scripts/global.gd"
 MultiplayerInput="*res://addons/multiplayer_input/multiplayer_input.gd"
+AudioManager="*res://scripts/audio_manager.gd"
 
 [debug]
 
@@ -42,7 +43,7 @@ project/assembly_name="firstGame"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/multiplayer_input/plugin.cfg")
+enabled=PackedStringArray("res://addons/copy_scene_tree/plugin.cfg", "res://addons/multiplayer_input/plugin.cfg")
 
 [input]
 

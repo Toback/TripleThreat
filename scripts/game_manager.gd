@@ -8,7 +8,6 @@ var blue_berries_needed_to_win: int
 var gold_team_score: int = 0
 var gold_team_current_berries: int
 var gold_berries_needed_to_win: int
-var TIME_SCALE = 0.2
 var player_id_of_pauser: int = -1
 var audio_stream: AudioStreamPlayer2D
 var audio_stream_2: AudioStreamPlayer2D
@@ -18,22 +17,22 @@ var audio_stream_2: AudioStreamPlayer2D
 @export var round_start_sound: AudioStream
 @export var current_round : Node
 @onready var score_label: Label = $ScoreLabel
-@onready var fade_to_black = $CanvasLayer/FadeToBlackColorRect
+@onready var fade_to_black = $BetweenRoundsUI/FadeToBlackColorRect
 @onready var fade_to_black_pause_menu = $PauseMenu/FadeToBlackColorRect2
-@onready var round_end_ui = $CanvasLayer/RoundEndUI
+@onready var round_end_ui = $BetweenRoundsUI/RoundEndUI
 @onready var pause_menu_ui = $PauseMenu/CenterContainer
 
-@onready var gold_win_bar = $CanvasLayer/RoundEndUI/GoldWinBar/ActualWins
+@onready var gold_win_bar = $BetweenRoundsUI/RoundEndUI/GoldWinBar/ActualWins
 @onready var gold_win_icons = gold_win_bar.get_children()
 
-@onready var blue_win_bar = $CanvasLayer/RoundEndUI/BlueWinBar/ActualWins
+@onready var blue_win_bar = $BetweenRoundsUI/RoundEndUI/BlueWinBar/ActualWins
 @onready var blue_win_icons = blue_win_bar.get_children()
 
-@onready var round_label = $CanvasLayer/RoundStartUI/RoundNumberControl/RoundLabel
-@onready var round_control = $CanvasLayer/RoundStartUI/RoundNumberControl
-@onready var go_label = $CanvasLayer/RoundStartUI/GoWordControl/GoLabel
-@onready var go_control = $CanvasLayer/RoundStartUI/GoWordControl
-@onready var round_circle = $CanvasLayer/RoundStartUI/AnimatedSprite2D2
+@onready var round_label = $BetweenRoundsUI/RoundStartUI/RoundNumberControl/RoundLabel
+@onready var round_control = $BetweenRoundsUI/RoundStartUI/RoundNumberControl
+@onready var go_label = $BetweenRoundsUI/RoundStartUI/GoWordControl/GoLabel
+@onready var go_control = $BetweenRoundsUI/RoundStartUI/GoWordControl
+@onready var round_circle = $BetweenRoundsUI/RoundStartUI/AnimatedSprite2D2
 var round_control_pos
 var go_control_pos
 
@@ -99,6 +98,8 @@ func handle_score_berry(team: String):
 
 func round_win(winning_team: String):
 	if Global.game_state != Global.GameState.BETWEEN_ROUNDS:
+		await get_tree().create_timer(Global.AFTER_WINNING_GLOAT_TIME).timeout
+		
 		Global.game_state = Global.GameState.BETWEEN_ROUNDS
 		if winning_team == "Blue":
 			print("game manager says blue wins")
@@ -152,6 +153,7 @@ func start_round():
 	Global.round_start.emit()
 	if current_round_number == 2:
 		scroll_screen_effect.scroll_timed(Vector2(0.5, 0), 2.0)
+		#scroll_screen_effect.scroll_continuous(Vector2(0.5, 0.5), 0.2)
 	# handle game state values
 	blue_team_current_berries = 0
 	gold_team_current_berries = 0
@@ -166,7 +168,7 @@ func start_round():
 			gold_berries_needed_to_win += 1
 	# Set up UI to play again. Useful for 2nd round and onwards	
 	Engine.time_scale = 1.0
-	Global.play_sound(audio_stream, round_start_sound, -20)
+	AudioManager.play_sound(round_start_sound, -20)
 	round_label.text = "Round %s" % current_round_number	
 	go_label.modulate.a = 0.0
 	go_control.position = go_control_pos
@@ -214,8 +216,7 @@ func start_round():
 
 func end_round():
 	# Turn off player input
-	Engine.time_scale = TIME_SCALE
-	Global.play_sound(audio_stream, round_win_sound, -14)
+	AudioManager.play_sound(round_win_sound, -14)
 
 	# Load new Round immeditately
 	#var new_round = preload("res://scenes/map_forest_1.tscn").instantiate()
@@ -228,26 +229,26 @@ func end_round():
 	fade_to_black.color = Color.BLACK
 	fade_to_black.modulate = Color(1, 1, 1, 0)
 	var tween_darken = create_tween()
-	tween_darken.tween_property(fade_to_black, "modulate:a", 0.75, 0.4 * TIME_SCALE)
+	tween_darken.tween_property(fade_to_black, "modulate:a", 0.75, 0.4)
 	
 	# Display current score and wait a bit
 	round_end_ui.visible = true
 	round_end_ui.modulate.a = 0.0
 	var tween_show_ui = create_tween()
-	tween_show_ui.tween_property(round_end_ui, "modulate:a", 1.0, 0.4 * TIME_SCALE)
-	await get_tree().create_timer(1.1 * TIME_SCALE).timeout
+	tween_show_ui.tween_property(round_end_ui, "modulate:a", 1.0, 0.4)
+	await get_tree().create_timer(1.1).timeout
 	
 	#Update Score
 	for i in gold_win_icons.size():
 		if i < gold_team_score:
 			gold_win_icons[i].visible = true
-			gold_win_icons[i].get_node("AnimatedSprite2D2").speed_scale = 1 / TIME_SCALE
+			gold_win_icons[i].get_node("AnimatedSprite2D2").speed_scale = 1 
 	for i in blue_win_icons.size():
 		if i < blue_team_score:
 			blue_win_icons[i].visible = true
-			blue_win_icons[i].get_node("AnimatedSprite2D2").speed_scale = 1 / TIME_SCALE
-	Global.play_sound(audio_stream_2, round_win_increment, -14)
-	await get_tree().create_timer(1.75 * TIME_SCALE).timeout
+			blue_win_icons[i].get_node("AnimatedSprite2D2").speed_scale = 1 
+	AudioManager.play_sound(round_win_increment, -14)
+	await get_tree().create_timer(1.75 ).timeout
 	
 	
 	# Delete current round and instantiate new one

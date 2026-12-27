@@ -149,7 +149,7 @@ func exit() -> void:
 	scrape = false
 	just_touched_ceiling = false
 	if body.grounded:
-		play_sound(landing_sound, -20.0)
+		AudioManager.play_sound(landing_sound, -20.0)
 
 func gravity() -> float:
 	if scrape:

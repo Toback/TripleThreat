@@ -84,13 +84,14 @@ func _ready() -> void:
 	dummy_state.setup(self, animated_sprite, player_input, state_label, audio_streams)
 	dead_state.setup(self, animated_sprite, player_input, state_label, audio_streams)
 	
-	state = idle_state
+	set_state(idle_state)
 	
 	if DUMMY_BOOL:
 		player_input = null
 	prepare_player_for_new_round()
 	
 func _process(delta: float) -> void:
+	#print(process_mode, " ", Global.game_state)
 	if Global.game_state == Global.GameState.BETWEEN_ROUNDS:
 		input_dir = Vector2.ZERO
 		input_jump = false
@@ -407,13 +408,19 @@ func kill_player(killer, victim) -> void:
 	victim.set_state(victim.dead_state)
 	
 func prepare_player_for_new_round() -> void:
+	#print("preparing", process_mode, " ", Global.game_state)
 	award = null
 	has_berry = false
-	state = idle_state
+	set_state(idle_state)
+	animated_sprite.play("idle")
+	velocity = Vector2.ZERO
+	freeVelocity = Vector2.ZERO
+	process_mode = Node.PROCESS_MODE_INHERIT
 	if is_in_group("Blue"):
 		global_position = dead_state.move_to_spawn_location("Blue")
 	else:
 		global_position = dead_state.move_to_spawn_location("Gold")
-	animated_sprite.play("idle")
+	
+	
 	
 	

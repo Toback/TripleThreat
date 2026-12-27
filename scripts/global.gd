@@ -10,6 +10,7 @@ var winning_team: String = "test"
 var game_state: GameState = GameState.BETWEEN_ROUNDS
 
 const TIME_UNTIL_DESTROYED = 0.5
+const AFTER_WINNING_GLOAT_TIME = 1.2 
 @warning_ignore("unused_signal") signal snail_win(team: String)
 @warning_ignore("unused_signal") signal berry_win(team: String)
 @warning_ignore("unused_signal") signal score_berry(team: String)
