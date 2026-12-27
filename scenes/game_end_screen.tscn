@@ -1,9 +1,18 @@
-[gd_scene load_steps=3 format=3 uid="uid://oc3fpq2b7s1t"]
+[gd_scene load_steps=8 format=3 uid="uid://oc3fpq2b7s1t"]
 
 [ext_resource type="Script" uid="uid://bfmf8ms3r63dl" path="res://scripts/game_end_screen.gd" id="1_vhxyv"]
 [ext_resource type="AudioStream" uid="uid://cf8yd37r2wabw" path="res://assets/sounds/FreeSound/game_end_sound.wav" id="2_5cwsn"]
+[ext_resource type="Texture2D" uid="uid://c2pfwm52kjgls" path="res://assets/sprites/BackgroundColors/Purple.png" id="3_ftbgf"]
+[ext_resource type="Shader" uid="uid://ct05yuwpcwsgg" path="res://assets/materials/wrap.gdshader" id="4_chouc"]
+[ext_resource type="Script" uid="uid://cobqk0ocprbmf" path="res://scripts/visual_wrap.gd" id="5_amr3x"]
+[ext_resource type="FontFile" uid="uid://6rxom0gy206u" path="res://assets/fonts/PixelOperator8-Bold.ttf" id="6_chouc"]
 
-[node name="Control" type="Control"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8cxc1"]
+shader = ExtResource("4_chouc")
+shader_parameter/offset_x = 4.7499999933364734e-08
+shader_parameter/offset_y = 4.7499999933364734e-08
+
+[node name="Control" type="Control" node_paths=PackedStringArray("winning_team_label", "main_menu_button", "quit_button", "scroll_screen_effect")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -11,32 +20,89 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_vhxyv")
+winning_team_label = NodePath("UILayer/Control/CenterContainer/VBoxContainer/Label")
+main_menu_button = NodePath("UILayer/Control/CenterContainer/VBoxContainer/MainMenuButton")
+quit_button = NodePath("UILayer/Control/CenterContainer/VBoxContainer/QuitButton")
+scroll_screen_effect = NodePath("VisualWrapEffect/ScrollScreen")
+focus_color = Color(0.94657487, 0.5510094, 0.83000714, 1)
+unfocus_color = Color(0.8111278, 0.81112736, 0.8111274, 1)
 game_end_sound = ExtResource("2_5cwsn")
+winning_team_color_blue = Color(0.33333334, 1, 1, 1)
+winning_team_color_gold = Color(0.9356718, 0.72704214, 0.3494336, 1)
 
-[node name="CenterContainer" type="CenterContainer" parent="."]
+[node name="Background" type="CanvasLayer" parent="."]
+layer = 0
+
+[node name="TextureRect" type="TextureRect" parent="Background"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(3.1245837, 3.1245837)
+texture = ExtResource("3_ftbgf")
+stretch_mode = 1
+
+[node name="VisualWrapEffect" type="CanvasLayer" parent="."]
+
+[node name="ScrollScreen" type="ColorRect" parent="VisualWrapEffect"]
+material = SubResource("ShaderMaterial_8cxc1")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("5_amr3x")
+
+[node name="UILayer" type="CanvasLayer" parent="."]
+layer = 2
+
+[node name="Control" type="Control" parent="UILayer"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="CenterContainer" type="CenterContainer" parent="UILayer/Control"]
 layout_mode = 0
 offset_right = 1600.0
 offset_bottom = 1200.0
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="UILayer/Control/CenterContainer"]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="CenterContainer/VBoxContainer"]
+[node name="Label" type="Label" parent="UILayer/Control/CenterContainer/VBoxContainer"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 180
+theme_override_colors/font_color = Color(0.9356718, 0.72704214, 0.3494336, 1)
+theme_override_constants/outline_size = 40
+theme_override_fonts/font = ExtResource("6_chouc")
+theme_override_font_sizes/font_size = 100
 text = "Blue Team Wins!"
 
-[node name="MainMenuButton" type="Button" parent="CenterContainer/VBoxContainer"]
+[node name="MainMenuButton" type="Button" parent="UILayer/Control/CenterContainer/VBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.8111278, 0.81112736, 0.8111274, 1)
+theme_override_colors/font_focus_color = Color(0.94657487, 0.5510094, 0.83000714, 1)
+theme_override_colors/font_pressed_color = Color(1, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0.94657487, 0.5510094, 0.83000714, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 0, 0, 1)
+theme_override_fonts/font = ExtResource("6_chouc")
 theme_override_font_sizes/font_size = 50
 text = " Main Menu "
 
-[node name="QuitButton" type="Button" parent="CenterContainer/VBoxContainer"]
+[node name="QuitButton" type="Button" parent="UILayer/Control/CenterContainer/VBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.8111278, 0.81112736, 0.8111274, 1)
+theme_override_colors/font_focus_color = Color(0.94657487, 0.5510094, 0.83000714, 1)
+theme_override_colors/font_pressed_color = Color(1, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0.94657487, 0.5510094, 0.83000714, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 0, 0, 1)
+theme_override_fonts/font = ExtResource("6_chouc")
 theme_override_font_sizes/font_size = 50
-text = "  Quit  "
+text = "      Quit      "
 
-[connection signal="pressed" from="CenterContainer/VBoxContainer/MainMenuButton" to="." method="_on_main_menu_button_pressed"]
-[connection signal="pressed" from="CenterContainer/VBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]
+[connection signal="pressed" from="UILayer/Control/CenterContainer/VBoxContainer/MainMenuButton" to="." method="_on_main_menu_button_pressed"]
+[connection signal="pressed" from="UILayer/Control/CenterContainer/VBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]
