@@ -1093,6 +1093,7 @@ light_name = "DOWNRIGHT"
 
 [node name="RunParticle" type="GPUParticles2D" parent="."]
 unique_name_in_owner = true
+process_mode = 3
 z_index = -1
 position = Vector2(0, -4)
 emitting = false
@@ -1105,6 +1106,7 @@ process_material = ExtResource("36_71uli")
 
 [node name="RunParticle2" type="GPUParticles2D" parent="."]
 unique_name_in_owner = true
+process_mode = 3
 z_index = -1
 position = Vector2(0, -4)
 emitting = false
@@ -1117,6 +1119,7 @@ process_material = ExtResource("36_71uli")
 
 [node name="DashParticles" type="GPUParticles2D" parent="."]
 unique_name_in_owner = true
+process_mode = 3
 z_index = -1
 position = Vector2(0, -12)
 emitting = false

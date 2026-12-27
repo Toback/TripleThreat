@@ -409,13 +409,13 @@ func kill_player(killer, victim) -> void:
 	
 func prepare_player_for_new_round() -> void:
 	#print("preparing", process_mode, " ", Global.game_state)
-	award = null
-	has_berry = false
-	set_state(idle_state)
-	animated_sprite.play("idle")
+	process_mode = Node.PROCESS_MODE_INHERIT
 	velocity = Vector2.ZERO
 	freeVelocity = Vector2.ZERO
-	process_mode = Node.PROCESS_MODE_INHERIT
+	award = null
+	has_berry = false
+	animated_sprite.play("idle")
+	set_state(idle_state)
 	if is_in_group("Blue"):
 		global_position = dead_state.move_to_spawn_location("Blue")
 	else:

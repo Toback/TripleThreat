@@ -11,10 +11,13 @@ shader = ExtResource("2_a8gd2")
 shader_parameter/offset_x = 4.7499999933364734e-08
 shader_parameter/offset_y = 4.7499999933364734e-08
 
-[node name="Control" type="Node2D" node_paths=PackedStringArray("focus_button", "scroll_screen_effect")]
+[node name="Control" type="Node2D" node_paths=PackedStringArray("play_button", "quit_button", "scroll_screen_effect")]
 script = ExtResource("1_l6cm7")
-focus_button = NodePath("UILayer/Control/CenterContainer/VBoxContainer/PlayButton")
+play_button = NodePath("UILayer/Control/CenterContainer/VBoxContainer/PlayButton")
+quit_button = NodePath("UILayer/Control/CenterContainer/VBoxContainer/QuitButton")
 scroll_screen_effect = NodePath("VisualWrapEffect/ScrollScreen")
+focus_color = Color(0.94657487, 0.5510094, 0.83000714, 1)
+unfocus_color = Color(0.8111278, 0.81112736, 0.8111274, 1)
 
 [node name="Background" type="CanvasLayer" parent="."]
 layer = 0
@@ -77,9 +80,9 @@ text = "Triple Threat"
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_colors/font_color = Color(0.8111278, 0.81112736, 0.8111274, 1)
-theme_override_colors/font_focus_color = Color(0.9063651, 0.6537126, 0.18719354, 1)
+theme_override_colors/font_focus_color = Color(0.94657487, 0.5510094, 0.83000714, 1)
 theme_override_colors/font_pressed_color = Color(1, 0, 0, 1)
-theme_override_colors/font_hover_color = Color(0.9063651, 0.6537126, 0.18719354, 1)
+theme_override_colors/font_hover_color = Color(0.94657487, 0.5510094, 0.83000714, 1)
 theme_override_colors/font_hover_pressed_color = Color(1, 0, 0, 1)
 theme_override_fonts/font = ExtResource("5_8ln24")
 theme_override_font_sizes/font_size = 50
@@ -89,9 +92,9 @@ text = "  Play  "
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_colors/font_color = Color(0.8111278, 0.81112736, 0.8111274, 1)
-theme_override_colors/font_focus_color = Color(0.9063651, 0.6537126, 0.18719354, 1)
+theme_override_colors/font_focus_color = Color(0.94657487, 0.5510094, 0.83000714, 1)
 theme_override_colors/font_pressed_color = Color(1, 0, 0, 1)
-theme_override_colors/font_hover_color = Color(0.9063651, 0.6537126, 0.18719354, 1)
+theme_override_colors/font_hover_color = Color(0.94657487, 0.5510094, 0.83000714, 1)
 theme_override_colors/font_hover_pressed_color = Color(1, 0, 0, 1)
 theme_override_fonts/font = ExtResource("5_8ln24")
 theme_override_font_sizes/font_size = 50

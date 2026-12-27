@@ -69,6 +69,7 @@ func bring_up_pause_menu(player_id: int):
 	Engine.time_scale = 0.0
 
 func close_pause_menu():
+	get_viewport().gui_release_focus()
 	pause_menu_ui.visible = false
 	fade_to_black_pause_menu.visible = false
 	Engine.time_scale = 1.0
