@@ -1,4 +1,4 @@
-extends Node
+class_name ReplayManager extends Node
 
 enum ReplayState {
 	RECORDING,
@@ -34,6 +34,7 @@ const SPEEDUP_DURATION := 0.4
 
 
 var replay_objects: Array[Node2D] = []
+var pending_audio_events: Array[Dictionary] = []
 
 @export var rewind_effect: ColorRect 
 @export var vhs_sound: AudioStream
@@ -45,6 +46,7 @@ var replay_objects: Array[Node2D] = []
 
 
 func _ready() -> void:
+	AudioManager.register_replay_manager(self)
 	Global.snail_win.connect(start_replay)
 	Global.berry_win.connect(start_replay)
 	Global.round_start.connect(clear_replay)
@@ -61,6 +63,7 @@ func clear_replay() -> void:
 	replay_position = 0.0
 	replay_speed = STARTING_SPEED
 	frames.clear()
+	pending_audio_events.clear()
 	determine_replayable_objects()
 	
 func determine_replayable_objects() -> void:
@@ -84,11 +87,20 @@ func record_frame() -> void:
 			"flip_h": object.animated_sprite.flip_h,
 			"visible": object.visible
 		}
-		
+	
+	frame["audio_events"] = pending_audio_events.duplicate()
+	pending_audio_events.clear()
+	
 	frames.append(frame)
 		
 	if frames.size() > MAX_FRAMES:
 		frames.pop_front()
+
+func record_audio_event(event: Dictionary) -> void:
+	if state != ReplayState.RECORDING:
+		return
+		
+	pending_audio_events.append(event.duplicate())
 
 func start_replay(team: String) -> void:
 	rewind_slowdown_started = false
@@ -106,7 +118,7 @@ func start_replay(team: String) -> void:
 		replay_position = float(frames.size() - 1)
 		# Stops looping sounds such as wall clings from happening during replay
 		# No stopping event exists except for this
-		AudioManager.stop_all_sounds()
+		AudioManager.stop_all_non_background_sounds()
 		AudioManager.play_sound(vhs_sound, -11.0, 0.0, 0.0)
 		AudioManager.play_sound(tape_scrub_sound, -14.0, 0.0, 0.0)
 		AudioManager.play_sound(start_rewind_sound, -10.0, 0.0, 0.0)
@@ -156,9 +168,18 @@ func apply_frame(frame_index: int) -> void:
 		object.visible = data["visible"]
 
 func advance_replay(delta: float) -> void:
+	var previous_position := replay_position
 	replay_position += (replay_speed * delta * Engine.physics_ticks_per_second)
 	replay_position = clampf(replay_position,  0.0, float(frames.size() - 1))
 	apply_frame(int(replay_position))
+	
+	if state == ReplayState.REPLAYING or state == ReplayState.FINISHED:
+		var first_frame := int(previous_position) + 1
+		var last_frame := int(replay_position)
+		for i in range(first_frame, last_frame + 1):
+			for event in frames[i].get("audio_events", []):
+				AudioManager.play_replay_event(event)
+	
 
 func _physics_process(delta: float) -> void:
 	match state:
@@ -197,3 +218,6 @@ func _physics_process(delta: float) -> void:
 				
 		ReplayState.FINISHED:
 			advance_replay(delta)
+			
+func _exit_tree() -> void:
+	AudioManager.unregister_replay_manager(self)

@@ -9,13 +9,11 @@ var gold_team_score: int = 0
 var gold_team_current_berries: int
 var gold_berries_needed_to_win: int
 var player_id_of_pauser: int = -1
-var audio_stream: AudioStreamPlayer2D
-var audio_stream_2: AudioStreamPlayer2D
 @export var scroll_screen_effect: ScreenScrollEffect 
 @export var round_win_sound: AudioStream 
 @export var round_win_increment: AudioStream
 @export var round_start_sound: AudioStream
-@export var current_round : Node
+@export var current_round : Round
 @onready var score_label: Label = $ScoreLabel
 @onready var fade_to_black = $BetweenRoundsUI/FadeToBlackColorRect
 @onready var fade_to_black_pause_menu = $PauseMenu/FadeToBlackColorRect2
@@ -47,10 +45,7 @@ func _ready() -> void:
 	Global.replay_finished.connect(end_round)
 	Global.score_berry.connect(handle_score_berry)
 	Global.pause_game.connect(handle_pause)
-	audio_stream = AudioStreamPlayer2D.new()
-	add_child(audio_stream)
-	audio_stream_2 = AudioStreamPlayer2D.new()
-	add_child(audio_stream_2)
+	#AudioManager.play_background(current_round.background_music, -30.0)
 	start_round()
 
 func handle_pause(player_id: int):
@@ -114,6 +109,7 @@ func round_win(winning_team: String):
 
 func game_end():
 	Engine.time_scale = 1.0
+	Global.set_over.emit(Global.winning_team)
 	get_tree().change_scene_to_file(
         "res://scenes/game_end_screen.tscn"
 	)

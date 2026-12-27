@@ -849,6 +849,7 @@ position = Vector2(-59, 99)
 position = Vector2(-129, 70)
 
 [node name="ReplayManager" type="Node" parent="." node_paths=PackedStringArray("rewind_effect", "rewind_ui", "pressing_play_ui")]
+unique_name_in_owner = true
 script = ExtResource("16_626ke")
 rewind_effect = NodePath("../VisualEffects/RewindLayer/VHSRewind")
 vhs_sound = ExtResource("19_0nmx8")
