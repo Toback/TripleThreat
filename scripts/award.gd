@@ -12,11 +12,6 @@ class_name Award extends CharacterBody2D
 var is_held: bool = false
 var holder: CharacterBody2D = null
 var active: bool = true
-var audio_stream: AudioStreamPlayer2D
-
-func _ready() -> void:
-	audio_stream = AudioStreamPlayer2D.new()
-	add_child(audio_stream)
 	
 func _physics_process(delta: float) -> void:
 	if is_held:
@@ -38,7 +33,7 @@ func _physics_process(delta: float) -> void:
 func pick_up(player: CharacterBody2D) -> void:
 	is_held = true
 	holder = player
-	Global.play_sound(audio_stream, pick_up_sound, -30.0)
+	AudioManager.play_sound(pick_up_sound, -30.0)
 	player.has_berry = true
 	player.award = self
 	active = false
@@ -57,7 +52,7 @@ func throw(direction: Vector2) -> void:
 	holder.award = null
 	holder = null
 	active = true
-	Global.play_sound(audio_stream, throw_sound, -30.0)
+	AudioManager.play_sound(throw_sound, -30.0)
 
 	# Re-enable collisions.
 	set_collision_mask_value(1, true)

@@ -1,9 +1,11 @@
-[gd_scene load_steps=7 format=3 uid="uid://fsjeby2uveer"]
+[gd_scene load_steps=9 format=3 uid="uid://fsjeby2uveer"]
 
 [ext_resource type="Script" uid="uid://b7t57j101ri0m" path="res://scripts/award_hole.gd" id="1_1fkrf"]
+[ext_resource type="Texture2D" uid="uid://c45seqdpywd4d" path="res://assets/materials/win_particles.tres" id="2_hmmyi"]
 [ext_resource type="AudioStream" uid="uid://b4as0ve62q3k8" path="res://assets/sounds/ChipTone/fill_sound_2.wav" id="2_l4qxe"]
 [ext_resource type="Texture2D" uid="uid://dgnj8drs06ax6" path="res://assets/sprites/Throwable/Star2-Slot.png" id="2_srstx"]
 [ext_resource type="Texture2D" uid="uid://csydyf8f3e8j3" path="res://assets/sprites/Throwable/Star2-Filled.png" id="3_1fkrf"]
+[ext_resource type="AudioStream" uid="uid://cvu62hu8mns2b" path="res://assets/sounds/bfxr/victory_sound.wav" id="3_o55kv"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_l4qxe"]
 animations = [{
@@ -31,6 +33,9 @@ height = 27.0
 [node name="AwardHole" type="Area2D" node_paths=PackedStringArray("animated_sprite") groups=["Replayable"]]
 collision_mask = 2
 script = ExtResource("1_1fkrf")
+COUNTS_AS_A_WINNING_BERRY_TIMER = 0.25
+win_particles_gradient = ExtResource("2_hmmyi")
+win_sound = ExtResource("3_o55kv")
 fill_sound = ExtResource("2_l4qxe")
 animated_sprite = NodePath("AnimatedSprite2D")
 

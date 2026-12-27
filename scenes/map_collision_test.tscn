@@ -717,7 +717,7 @@ fill = 2
 
 [node name="SpawnPoints" type="Node" parent="."]
 
-[node name="GoldSpawnPoint" type="Marker2D" parent="SpawnPoints" groups=["Gold", "SpawnPoint"]]
+[node name="GoldSpawnPoint" type="Marker2D" parent="SpawnPoints" groups=["FaceLeft", "Gold", "SpawnPoint"]]
 unique_name_in_owner = true
 position = Vector2(119, 10)
 
@@ -728,7 +728,7 @@ animation = &"idle"
 autoplay = "idle"
 offset = Vector2(0, -10.5)
 
-[node name="BlueSpawnPoint" type="Marker2D" parent="SpawnPoints" groups=["Blue", "SpawnPoint"]]
+[node name="BlueSpawnPoint" type="Marker2D" parent="SpawnPoints" groups=["Blue", "FaceRight", "SpawnPoint"]]
 unique_name_in_owner = true
 position = Vector2(-118, 10)
 

@@ -12,6 +12,7 @@ var facing_direction: Vector2
 var corner_location: Vector2
 var ledge_snap_offset: Vector2 = Vector2(4,-12)
 var stored_velocity: Vector2
+var audio_player: AudioStreamPlayer2D
 @export var LEDGE_GRAB_DURATION := 0.1
 @export var UPWARDS_THRUST_DURATION := 0.06
 @export var ledge_grab_sound: AudioStream
@@ -35,7 +36,7 @@ func enter() -> void:
 	body.velocity = Vector2.ZERO
 	body.freeVelocity = Vector2.ZERO
 	print("climb start ", climb_start, " climb end ", climb_end)
-	play_sound(ledge_grab_sound, -25.0, 0.0, 0.5)
+	audio_player = AudioManager.play_loop(ledge_grab_sound, -25.0, 0.0, 0.5)
 	
 func do(delta: float) -> void:	
 	input_x = input.get_movement_direction(body.PLAYER_ID).x
@@ -59,7 +60,7 @@ func physics_do(delta: float) -> void:
 	body.freeVelocity.y += gravity() * delta
 
 func exit() -> void:
-	stop_sound()
+	AudioManager.stop_loop(audio_player)
 	#body.wall_jump_grace_timer = body.WALL_JUMP_GRACE_TIME
 	playing_animation = false
 	body.velocity = stored_velocity

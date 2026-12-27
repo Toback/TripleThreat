@@ -45,11 +45,11 @@ func enter() -> void:
 	
 	this_death_effect.global_position = body.global_position
 	this_death_effect.emitting = true
-	play_sound(death_sound, -20.0)
+	this_death_effect.global_position = Vector2(death_location.x, death_location.y-7)
+	AudioManager.play_sound(death_sound, -20.0)
 	
 	
 func do(delta: float) -> void:
-	this_death_effect.global_position = Vector2(death_location.x, death_location.y-7)
 	death_timer = max(death_timer - delta, 0)
 	if death_timer == 0:
 		exit()

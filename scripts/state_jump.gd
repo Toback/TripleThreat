@@ -52,13 +52,13 @@ func enter() -> void:
 	body.grounded = false
 	if jump_from_wall_backwards:
 		_wall_jump(Vector2(-input.back_colliding_with_wall(body), 0))
-		play_sound(wall_jump_sound, 0.0, 0.0, 0.3)
+		AudioManager.play_sound(wall_jump_sound, 0.0, 0.0, 0.3)
 	elif jump_from_wall_upwards:
 		_wall_jump(Vector2.UP)
-		play_sound(wall_jump_sound, 0.0, 0.0, 0.3)
+		AudioManager.play_sound(wall_jump_sound, 0.0, 0.0, 0.3)
 	else:
 		_jump()
-		play_sound(jump_sound, 0.0)
+		AudioManager.play_sound(jump_sound, 0.0)
 	
 func do(delta: float) -> void:	
 	_handle_animation()
@@ -127,7 +127,7 @@ func exit() -> void:
 	
 	wall_jump_duration_timer = 0
 	if body.grounded:
-		play_sound(landing_sound, -20.0)
+		AudioManager.play_sound(landing_sound, -20.0)
 	
 	
 func gravity() -> float:

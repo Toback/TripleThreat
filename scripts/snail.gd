@@ -22,9 +22,9 @@ func _ready():
 	$OnSnailCheck.body_exited.connect(_player_leaves_snail)
 	$CrossFinishLineCheck.area_entered.connect(_snail_crossed_finish_line)
 	animated_sprite.play("idle")
-	audio_stream = AudioStreamPlayer2D.new()
-	add_child(audio_stream)
-	audio_stream.bus = "Reverb"
+	#audio_stream = AudioStreamPlayer2D.new()
+	#add_child(audio_stream)
+	#audio_stream.bus = "Reverb"
 	Global.pause_game.connect(handle_pause)
 
 func _player_rides_snail(body):
@@ -41,30 +41,12 @@ func _player_leaves_snail(body):
 		player_near = false
 		
 func _snail_crossed_finish_line(area):
-	if area.is_in_group("Net"):
+	if area.is_in_group("Net") and Global.game_state == Global.GameState.PLAYING:
 		if area.is_in_group("Blue"):
 			Global.snail_win.emit("Blue")
 		elif area.is_in_group("Gold"):
 			Global.snail_win.emit("Gold")
 	
-#func start_moving_sound():
-	#if fade_tween:
-		#fade_tween.kill()
-		#fade_tween = null
-#
-	#audio_stream.volume_db = -18.0
-#
-	#if !audio_stream.playing:
-		#Global.play_sound(audio_stream, disco_ball_sound, -18.0, 0.0, 0.0)
-		
-#func stop_moving_sound():
-	#if fade_tween:
-		#fade_tween.kill()
-#
-	#fade_tween = create_tween()
-	#fade_tween.tween_property(audio_stream, "volume_db", -80.0, 0.1)
-	#fade_tween.tween_callback(audio_stream.stop)
-
 func set_outline(blue_pushing: bool, gold_pushing: bool) -> void:
 	var mode: OutlineMode = OutlineMode.NONE
 	
@@ -81,7 +63,8 @@ func set_outline(blue_pushing: bool, gold_pushing: bool) -> void:
 	material.set_shader_parameter("color_sections", 6.0)
 
 func handle_pause(player_id: int):
-	audio_stream.stream_paused = true
+	AudioManager.pause_loop(audio_stream)
+	#audio_stream.stream_paused = true
 	
 func _physics_process(delta):
 	var blue_count = 0
@@ -115,14 +98,21 @@ func _physics_process(delta):
 		moving = false
 		direction = 0
 	
-	if moving:
-		if Global.game_state == Global.GameState.PLAYING:
-			if audio_stream.stream_paused:
-				audio_stream.stream_paused = false
-			elif !audio_stream.playing:
-				Global.play_sound(audio_stream, disco_ball_sound, -18.0, 0.0, 0.0)
+	if moving and Global.game_state == Global.GameState.PLAYING:
+		if audio_stream == null:
+			audio_stream = AudioManager.play_loop(disco_ball_sound, -18.0, 0.0, 0.0, AudioManager.Bus.REVERB)
+		else:
+			if !audio_stream.playing:
+				AudioManager.stop_loop(audio_stream)
+				audio_stream = null
 	else:
-		if audio_stream.playing:
-			audio_stream.stop()
+		if audio_stream != null:
+			AudioManager.stop_loop(audio_stream)
+			audio_stream = null
 	
 	position.x += direction * SPEED * delta
+
+func _exit_tree() -> void:
+	if audio_stream != null:
+		AudioManager.stop_loop(audio_stream)
+		audio_stream = null
