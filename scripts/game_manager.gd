@@ -221,7 +221,6 @@ func end_round():
 	var new_round = preload("res://scenes/map_collision_test.tscn").instantiate()
 	new_round.name = "CollisionTestRound"
 	
-
 	# Fade to dim
 	fade_to_black.color = Color.BLACK
 	fade_to_black.modulate = Color(1, 1, 1, 0)
@@ -249,8 +248,9 @@ func end_round():
 	
 	
 	# Delete current round and instantiate new one
-	current_round.queue_free()
-	await current_round.tree_exited
+	if current_round != null:
+		current_round.queue_free()
+		await current_round.tree_exited
 	get_parent().add_child(new_round)
 	current_round = new_round
 	

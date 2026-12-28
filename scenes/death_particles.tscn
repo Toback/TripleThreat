@@ -16,6 +16,7 @@ scale_max = 1.3
 color_ramp = ExtResource("1_j5v76")
 
 [node name="DeathParticles" type="GPUParticles2D"]
+process_mode = 3
 z_index = 5
 emitting = false
 amount = 150

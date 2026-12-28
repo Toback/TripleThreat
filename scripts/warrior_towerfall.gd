@@ -65,7 +65,7 @@ var audio_index: int = 0
 @onready var ledge_grab_state: LedgeGrabState         = $states/ledge_grab_state
 @onready var dummy_state: DummyState                  = $states/dummy_state
 @onready var dead_state: DeadState                    = $states/dead_state
-@onready var player_input: InputComponent     = $input_component
+@onready var player_input: InputComponent             = $input_component
 
 func _ready() -> void:
 	Global.round_start.connect(prepare_player_for_new_round)
@@ -420,7 +420,3 @@ func prepare_player_for_new_round() -> void:
 		global_position = dead_state.move_to_spawn_location("Blue")
 	else:
 		global_position = dead_state.move_to_spawn_location("Gold")
-	
-	
-	
-	

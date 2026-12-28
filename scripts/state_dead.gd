@@ -12,6 +12,7 @@ var death_location: Vector2
 @export var death_sound: AudioStream
 @export var gold_death_particles_gradient: Texture2D
 @export var blue_death_particles_gradient: Texture2D
+@export var specific_spawn_point: Marker2D
 
 func enter() -> void:
 	#print("idle")
@@ -58,15 +59,26 @@ func physics_do(_delta: float) -> void:
 	body.freeVelocity = Vector2.ZERO
 
 func move_to_spawn_location(_team: String)-> Vector2:
-	for node in get_tree().get_nodes_in_group("SpawnPoint"):
-		if node.is_in_group(_team):
-			body.global_position = node.global_position
-			if node.is_in_group("FaceLeft"):
-				body.animated_sprite.flip_h = true
-			else:
-				body.animated_sprite.flip_h = false
-			return node.global_position
-	return Vector2.ZERO
+	var spawn_point: Marker2D
+	
+	if specific_spawn_point != null:
+		spawn_point = specific_spawn_point
+	else:
+		for node in get_tree().get_nodes_in_group("SpawnPoint"):
+			if node.is_in_group(_team):
+				spawn_point = node
+	
+	if spawn_point == null:
+		print("Error, no spawn points found")
+		return Vector2.ZERO
+			
+	body.global_position = spawn_point.global_position
+	if spawn_point.is_in_group("FaceLeft"):
+		body.animated_sprite.flip_h = true
+	else:
+		body.animated_sprite.flip_h = false
+		
+	return spawn_point.global_position
 	
 
 func exit() -> void:

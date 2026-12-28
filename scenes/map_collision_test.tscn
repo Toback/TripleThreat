@@ -714,8 +714,9 @@ width = 320
 height = 240
 fill = 2
 
-[node name="CollisionTestRound" type="Node"]
+[node name="CollisionTestRound" type="Node2D" node_paths=PackedStringArray("animated_sprite")]
 script = ExtResource("1_a0lsb")
+animated_sprite = NodePath("SpawnPoints/GoldSpawnPoint/AnimatedSprite2D")
 
 [node name="SpawnPoints" type="Node" parent="."]
 

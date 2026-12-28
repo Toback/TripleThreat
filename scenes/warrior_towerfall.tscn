@@ -855,6 +855,7 @@ position = Vector2(0, 25)
 shape = SubResource("CapsuleShape2D_6pwxe")
 
 [node name="input_component" type="Node" parent="."]
+unique_name_in_owner = true
 script = ExtResource("7_rcyuf")
 
 [node name="states" type="Node" parent="."]

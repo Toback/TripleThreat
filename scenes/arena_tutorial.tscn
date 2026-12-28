@@ -1,0 +1,930 @@
+[gd_scene load_steps=50 format=3 uid="uid://d36r6mujfob1f"]
+
+[ext_resource type="Script" uid="uid://bkpn3qm87cv35" path="res://scripts/game_manager_tutorial.gd" id="1_b0l24"]
+[ext_resource type="AudioStream" uid="uid://u5iom40d5t5a" path="res://assets/sounds/FreeSound/round_win.wav" id="2_bwsgo"]
+[ext_resource type="AudioStream" uid="uid://byxqcjijpix7t" path="res://assets/sounds/FreeSound/round_win_increment.wav" id="3_f54b1"]
+[ext_resource type="AudioStream" uid="uid://cda8kkff32ogi" path="res://assets/sounds/FreeSound/round_start.wav" id="4_i1t76"]
+[ext_resource type="FontFile" uid="uid://6rxom0gy206u" path="res://assets/fonts/PixelOperator8-Bold.ttf" id="5_18ju4"]
+[ext_resource type="Texture2D" uid="uid://room8vvm4ftg" path="res://assets/sprites/BlankCoin.png" id="6_ar2tv"]
+[ext_resource type="Texture2D" uid="uid://c543yb0ssfuu" path="res://assets/sprites/coin.png" id="7_vkm5j"]
+[ext_resource type="Texture2D" uid="uid://cpfouaxhcs7he" path="res://assets/sprites/RoundStartAnimation.png" id="8_xp6f3"]
+[ext_resource type="Shader" uid="uid://cj1nxaef8e5jk" path="res://scenes/wavy_text.gdshader" id="9_rml1k"]
+[ext_resource type="Script" uid="uid://ck6sgls1ox82x" path="res://scripts/tween_movement.gd" id="10_8pcd1"]
+[ext_resource type="Shader" uid="uid://dt6ajynlbcvro" path="res://assets/materials/VHSRewindScreenEffect.gdshader" id="10_xgwa1"]
+[ext_resource type="PackedScene" uid="uid://cgkanxew8dff3" path="res://scenes/background_tutorial.tscn" id="11_b0l24"]
+[ext_resource type="Shader" uid="uid://ct05yuwpcwsgg" path="res://assets/materials/wrap.gdshader" id="11_fdut8"]
+[ext_resource type="Script" uid="uid://cobqk0ocprbmf" path="res://scripts/visual_wrap.gd" id="12_l1aqu"]
+[ext_resource type="PackedScene" uid="uid://et6833aeepvd" path="res://scenes/warrior_towerfall.tscn" id="13_x4sae"]
+[ext_resource type="Script" uid="uid://dkf6lge31nokc" path="res://scripts/tween_Node2d_movement.gd" id="14_attq7"]
+[ext_resource type="PackedScene" uid="uid://dwgkptaxlm3yo" path="res://scenes/round_tutorial.tscn" id="15_e5ykt"]
+[ext_resource type="Script" uid="uid://dueobh27l5p0r" path="res://scripts/replay_manager.gd" id="18_l3h3w"]
+[ext_resource type="AudioStream" uid="uid://bkbca2r6dfg2g" path="res://assets/sounds/bfxr/vhs_sound_super_long.wav" id="19_iv05h"]
+[ext_resource type="AudioStream" uid="uid://djwe82rpdira6" path="res://assets/sounds/bfxr/vhs_stop_sound_2.wav" id="20_17vvs"]
+[ext_resource type="AudioStream" uid="uid://c6q0osnd3lxl" path="res://assets/sounds/bfxr/tape_scrub.wav" id="21_g635r"]
+[ext_resource type="AudioStream" uid="uid://dqhbywxj3apoq" path="res://assets/sounds/bfxr/vhs_start_rewind.wav" id="22_7aa0x"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i64fm"]
+atlas = ExtResource("7_vkm5j")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_11l1o"]
+atlas = ExtResource("7_vkm5j")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d14el"]
+atlas = ExtResource("7_vkm5j")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1ikuy"]
+atlas = ExtResource("7_vkm5j")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wnlwo"]
+atlas = ExtResource("7_vkm5j")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jig8b"]
+atlas = ExtResource("7_vkm5j")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xmuha"]
+atlas = ExtResource("7_vkm5j")
+region = Rect2(96, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kfxoj"]
+atlas = ExtResource("7_vkm5j")
+region = Rect2(112, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jsmju"]
+atlas = ExtResource("7_vkm5j")
+region = Rect2(128, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s0mny"]
+atlas = ExtResource("7_vkm5j")
+region = Rect2(144, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7cc30"]
+atlas = ExtResource("7_vkm5j")
+region = Rect2(160, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rojmm"]
+atlas = ExtResource("7_vkm5j")
+region = Rect2(176, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_o0vlb"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i64fm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_11l1o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d14el")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1ikuy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wnlwo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jig8b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xmuha")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kfxoj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jsmju")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s0mny")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7cc30")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rojmm")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_msn60"]
+atlas = ExtResource("8_xp6f3")
+region = Rect2(0, 0, 258, 258)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b1j7u"]
+atlas = ExtResource("8_xp6f3")
+region = Rect2(258, 0, 258, 258)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1bhht"]
+atlas = ExtResource("8_xp6f3")
+region = Rect2(516, 0, 258, 258)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1jwfb"]
+atlas = ExtResource("8_xp6f3")
+region = Rect2(774, 0, 258, 258)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rkdk7"]
+atlas = ExtResource("8_xp6f3")
+region = Rect2(1032, 0, 258, 258)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ofh56"]
+atlas = ExtResource("8_xp6f3")
+region = Rect2(1290, 0, 258, 258)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8jfie"]
+atlas = ExtResource("8_xp6f3")
+region = Rect2(1548, 0, 258, 258)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2tnu1"]
+atlas = ExtResource("8_xp6f3")
+region = Rect2(1806, 0, 258, 258)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b57cp"]
+atlas = ExtResource("8_xp6f3")
+region = Rect2(2064, 0, 258, 258)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_cpv2x"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_msn60")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b1j7u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1bhht")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1jwfb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rkdk7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ofh56")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8jfie")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2tnu1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b57cp")
+}],
+"loop": false,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_a8ehj"]
+shader = ExtResource("9_rml1k")
+shader_parameter/text_color = Color(1, 1, 1, 1)
+shader_parameter/warp_frequency = 16.0730007634675
+shader_parameter/warp_amplitude = 14.6050006937375
+shader_parameter/warp_speed = 2.9600001406
+shader_parameter/pixel_size = 4.000000142499999
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_r8p2v"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8f46h"]
+shader = ExtResource("10_xgwa1")
+shader_parameter/distortion_strength = 0.008
+shader_parameter/chromatic_aberration = 0.003
+shader_parameter/noise_strength = 0.08
+shader_parameter/tracking_strength = 0.15
+shader_parameter/rewind_speed = 15.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_b7ge5"]
+shader = ExtResource("11_fdut8")
+shader_parameter/offset_x = 4.7499999933364734e-08
+shader_parameter/offset_y = 4.7499999933364734e-08
+
+[node name="TutorialArena" type="Node2D"]
+
+[node name="GameManager" type="Node" parent="." node_paths=PackedStringArray("players_collection", "current_round", "berry_round", "berry_win_explanation", "snail_win_explanation")]
+unique_name_in_owner = true
+script = ExtResource("1_b0l24")
+round_win_sound = ExtResource("2_bwsgo")
+round_win_increment = ExtResource("3_f54b1")
+round_start_sound = ExtResource("4_i1t76")
+players_collection = NodePath("../Players")
+current_round = NodePath("../TutorialRound")
+berry_round = NodePath("../TutorialRound")
+berry_win_explanation = NodePath("BerryWinExplanation")
+snail_win_explanation = NodePath("SnailWinExplanation")
+
+[node name="ScoreLabel" type="Label" parent="GameManager"]
+process_mode = 3
+visible = false
+offset_left = 175.0
+offset_top = -73.0
+offset_right = 267.0
+offset_bottom = -50.0
+theme_override_colors/font_color = Color(0.0980392, 0.313726, 0.752941, 1)
+theme_override_fonts/font = ExtResource("5_18ju4")
+theme_override_font_sizes/font_size = 8
+text = "Blue Team 0
+Gold Team 0"
+horizontal_alignment = 1
+autowrap_mode = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="BetweenRoundsUI" type="CanvasLayer" parent="GameManager"]
+process_mode = 3
+layer = 3
+offset = Vector2(-260, -20)
+transform = Transform2D(1, 0, 0, 1, -260, -20)
+
+[node name="FadeToBlackColorRect" type="ColorRect" parent="GameManager/BetweenRoundsUI"]
+offset_left = -15.0
+offset_top = -17.999998
+offset_right = 78.418396
+offset_bottom = 75.47369
+scale = Vector2(24.962963, 14.25)
+color = Color(0, 0, 0, 0)
+
+[node name="RoundEndUI" type="Control" parent="GameManager/BetweenRoundsUI"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="GoldWinBar" type="Control" parent="GameManager/BetweenRoundsUI/RoundEndUI"]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="BlankSpots" type="HBoxContainer" parent="GameManager/BetweenRoundsUI/RoundEndUI/GoldWinBar"]
+layout_mode = 0
+offset_left = 1049.0
+offset_top = 429.0
+offset_right = 1103.0
+offset_bottom = 469.0
+scale = Vector2(13.2823925, 3.3004081)
+theme_override_constants/separation = 1
+
+[node name="TextureRect" type="TextureRect" parent="GameManager/BetweenRoundsUI/RoundEndUI/GoldWinBar/BlankSpots"]
+layout_mode = 2
+texture = ExtResource("6_ar2tv")
+
+[node name="TextureRect2" type="TextureRect" parent="GameManager/BetweenRoundsUI/RoundEndUI/GoldWinBar/BlankSpots"]
+layout_mode = 2
+texture = ExtResource("6_ar2tv")
+
+[node name="TextureRect3" type="TextureRect" parent="GameManager/BetweenRoundsUI/RoundEndUI/GoldWinBar/BlankSpots"]
+layout_mode = 2
+texture = ExtResource("6_ar2tv")
+
+[node name="TextureRect4" type="TextureRect" parent="GameManager/BetweenRoundsUI/RoundEndUI/GoldWinBar/BlankSpots"]
+layout_mode = 2
+texture = ExtResource("6_ar2tv")
+
+[node name="TextureRect5" type="TextureRect" parent="GameManager/BetweenRoundsUI/RoundEndUI/GoldWinBar/BlankSpots"]
+layout_mode = 2
+texture = ExtResource("6_ar2tv")
+
+[node name="ActualWins" type="HBoxContainer" parent="GameManager/BetweenRoundsUI/RoundEndUI/GoldWinBar"]
+layout_mode = 0
+offset_left = 1048.0
+offset_top = 429.0
+offset_right = 1092.0
+offset_bottom = 469.0
+scale = Vector2(13.2823925, 3.3004081)
+theme_override_constants/separation = 11
+
+[node name="Control" type="Control" parent="GameManager/BetweenRoundsUI/RoundEndUI/GoldWinBar/ActualWins"]
+visible = false
+layout_mode = 2
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="GameManager/BetweenRoundsUI/RoundEndUI/GoldWinBar/ActualWins/Control"]
+z_index = 1
+position = Vector2(5.0442734, 19.997543)
+scale = Vector2(0.9693285, 3.9010332)
+sprite_frames = SubResource("SpriteFrames_o0vlb")
+autoplay = "default"
+
+[node name="Control2" type="Control" parent="GameManager/BetweenRoundsUI/RoundEndUI/GoldWinBar/ActualWins"]
+visible = false
+layout_mode = 2
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="GameManager/BetweenRoundsUI/RoundEndUI/GoldWinBar/ActualWins/Control2"]
+z_index = 1
+position = Vector2(5.0442734, 19.997543)
+scale = Vector2(0.9693285, 3.9010332)
+sprite_frames = SubResource("SpriteFrames_o0vlb")
+autoplay = "default"
+
+[node name="Control3" type="Control" parent="GameManager/BetweenRoundsUI/RoundEndUI/GoldWinBar/ActualWins"]
+visible = false
+layout_mode = 2
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="GameManager/BetweenRoundsUI/RoundEndUI/GoldWinBar/ActualWins/Control3"]
+z_index = 1
+position = Vector2(5.0442734, 19.997543)
+scale = Vector2(0.9693285, 3.9010332)
+sprite_frames = SubResource("SpriteFrames_o0vlb")
+autoplay = "default"
+
+[node name="Control4" type="Control" parent="GameManager/BetweenRoundsUI/RoundEndUI/GoldWinBar/ActualWins"]
+visible = false
+layout_mode = 2
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="GameManager/BetweenRoundsUI/RoundEndUI/GoldWinBar/ActualWins/Control4"]
+z_index = 1
+position = Vector2(5.0442734, 19.997543)
+scale = Vector2(0.9693285, 3.9010332)
+sprite_frames = SubResource("SpriteFrames_o0vlb")
+autoplay = "default"
+
+[node name="Control5" type="Control" parent="GameManager/BetweenRoundsUI/RoundEndUI/GoldWinBar/ActualWins"]
+visible = false
+layout_mode = 2
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="GameManager/BetweenRoundsUI/RoundEndUI/GoldWinBar/ActualWins/Control5"]
+z_index = 1
+position = Vector2(5.0442734, 19.997543)
+scale = Vector2(0.9693285, 3.9010332)
+sprite_frames = SubResource("SpriteFrames_o0vlb")
+autoplay = "default"
+
+[node name="BlueWinBar" type="Control" parent="GameManager/BetweenRoundsUI/RoundEndUI"]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="BlankSpots" type="HBoxContainer" parent="GameManager/BetweenRoundsUI/RoundEndUI/BlueWinBar"]
+layout_mode = 0
+offset_left = 1049.0
+offset_top = 676.0
+offset_right = 1103.0
+offset_bottom = 716.0
+scale = Vector2(13.2823925, 3.3004081)
+theme_override_constants/separation = 1
+
+[node name="TextureRect" type="TextureRect" parent="GameManager/BetweenRoundsUI/RoundEndUI/BlueWinBar/BlankSpots"]
+layout_mode = 2
+texture = ExtResource("6_ar2tv")
+
+[node name="TextureRect2" type="TextureRect" parent="GameManager/BetweenRoundsUI/RoundEndUI/BlueWinBar/BlankSpots"]
+layout_mode = 2
+texture = ExtResource("6_ar2tv")
+
+[node name="TextureRect3" type="TextureRect" parent="GameManager/BetweenRoundsUI/RoundEndUI/BlueWinBar/BlankSpots"]
+layout_mode = 2
+texture = ExtResource("6_ar2tv")
+
+[node name="TextureRect4" type="TextureRect" parent="GameManager/BetweenRoundsUI/RoundEndUI/BlueWinBar/BlankSpots"]
+layout_mode = 2
+texture = ExtResource("6_ar2tv")
+
+[node name="TextureRect5" type="TextureRect" parent="GameManager/BetweenRoundsUI/RoundEndUI/BlueWinBar/BlankSpots"]
+layout_mode = 2
+texture = ExtResource("6_ar2tv")
+
+[node name="ActualWins" type="HBoxContainer" parent="GameManager/BetweenRoundsUI/RoundEndUI/BlueWinBar"]
+layout_mode = 0
+offset_left = 1049.0
+offset_top = 676.0
+offset_right = 1093.0
+offset_bottom = 716.0
+scale = Vector2(13.2823925, 3.3004081)
+theme_override_constants/separation = 11
+
+[node name="Control" type="Control" parent="GameManager/BetweenRoundsUI/RoundEndUI/BlueWinBar/ActualWins"]
+visible = false
+layout_mode = 2
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="GameManager/BetweenRoundsUI/RoundEndUI/BlueWinBar/ActualWins/Control"]
+z_index = 1
+position = Vector2(5.0442734, 19.997543)
+scale = Vector2(0.9693285, 3.9010332)
+sprite_frames = SubResource("SpriteFrames_o0vlb")
+autoplay = "default"
+
+[node name="Control2" type="Control" parent="GameManager/BetweenRoundsUI/RoundEndUI/BlueWinBar/ActualWins"]
+visible = false
+layout_mode = 2
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="GameManager/BetweenRoundsUI/RoundEndUI/BlueWinBar/ActualWins/Control2"]
+z_index = 1
+position = Vector2(5.0442734, 19.997543)
+scale = Vector2(0.9693285, 3.9010332)
+sprite_frames = SubResource("SpriteFrames_o0vlb")
+autoplay = "default"
+
+[node name="Control3" type="Control" parent="GameManager/BetweenRoundsUI/RoundEndUI/BlueWinBar/ActualWins"]
+visible = false
+layout_mode = 2
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="GameManager/BetweenRoundsUI/RoundEndUI/BlueWinBar/ActualWins/Control3"]
+z_index = 1
+position = Vector2(5.0442734, 19.997543)
+scale = Vector2(0.9693285, 3.9010332)
+sprite_frames = SubResource("SpriteFrames_o0vlb")
+autoplay = "default"
+
+[node name="Control4" type="Control" parent="GameManager/BetweenRoundsUI/RoundEndUI/BlueWinBar/ActualWins"]
+visible = false
+layout_mode = 2
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="GameManager/BetweenRoundsUI/RoundEndUI/BlueWinBar/ActualWins/Control4"]
+z_index = 1
+position = Vector2(5.0442734, 19.997543)
+scale = Vector2(0.9693285, 3.9010332)
+sprite_frames = SubResource("SpriteFrames_o0vlb")
+autoplay = "default"
+
+[node name="Control5" type="Control" parent="GameManager/BetweenRoundsUI/RoundEndUI/BlueWinBar/ActualWins"]
+visible = false
+layout_mode = 2
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="GameManager/BetweenRoundsUI/RoundEndUI/BlueWinBar/ActualWins/Control5"]
+z_index = 1
+position = Vector2(5.0442734, 19.997543)
+scale = Vector2(0.9693285, 3.9010332)
+sprite_frames = SubResource("SpriteFrames_o0vlb")
+autoplay = "default"
+
+[node name="GoldTeamLabel" type="Label" parent="GameManager/BetweenRoundsUI/RoundEndUI"]
+layout_mode = 0
+offset_left = 220.0
+offset_top = 455.0
+offset_right = 312.0
+offset_bottom = 478.0
+scale = Vector2(10.148692, 10.148692)
+theme_override_colors/font_color = Color(0.8129145, 0.57017386, 1.92523e-07, 1)
+theme_override_fonts/font = ExtResource("5_18ju4")
+theme_override_font_sizes/font_size = 8
+text = "Gold Team"
+horizontal_alignment = 1
+autowrap_mode = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="BlueTeamLabel" type="Label" parent="GameManager/BetweenRoundsUI/RoundEndUI"]
+layout_mode = 0
+offset_left = 220.0
+offset_top = 699.0
+offset_right = 312.0
+offset_bottom = 722.0
+scale = Vector2(10.148692, 10.148692)
+theme_override_colors/font_color = Color(0.0980392, 0.313726, 0.752941, 1)
+theme_override_fonts/font = ExtResource("5_18ju4")
+theme_override_font_sizes/font_size = 8
+text = "Blue Team"
+horizontal_alignment = 1
+autowrap_mode = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="RoundStartUI" type="Control" parent="GameManager/BetweenRoundsUI"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="GameManager/BetweenRoundsUI/RoundStartUI"]
+z_index = 1
+position = Vector2(1090, 621)
+scale = Vector2(4.2924094, 4.2924094)
+sprite_frames = SubResource("SpriteFrames_cpv2x")
+autoplay = "default"
+
+[node name="RoundNumberControl" type="Control" parent="GameManager/BetweenRoundsUI/RoundStartUI"]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="RoundLabel" type="Label" parent="GameManager/BetweenRoundsUI/RoundStartUI/RoundNumberControl"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 10.1
+anchor_top = 15.9
+anchor_right = 10.1
+anchor_bottom = 15.9
+offset_left = 175.0
+offset_top = -136.0
+offset_right = 267.0
+offset_bottom = -113.0
+scale = Vector2(12.963367, 12.963367)
+theme_override_colors/font_color = Color(0.0980392, 0.313726, 0.752941, 1)
+theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("5_18ju4")
+theme_override_font_sizes/font_size = 8
+text = "Round 1"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="GoWordControl" type="Control" parent="GameManager/BetweenRoundsUI/RoundStartUI"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GoLabel" type="Label" parent="GameManager/BetweenRoundsUI/RoundStartUI/GoWordControl"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 1096.0
+offset_top = 664.0
+offset_right = 1097.0
+offset_bottom = 672.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(12.963367, 12.963367)
+theme_override_colors/font_color = Color(0.0980392, 0.313726, 0.752941, 1)
+theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("5_18ju4")
+theme_override_font_sizes/font_size = 8
+text = "Go!"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="PauseMenu" type="CanvasLayer" parent="GameManager"]
+process_mode = 3
+layer = 3
+offset = Vector2(-260, -20)
+transform = Transform2D(1, 0, 0, 1, -260, -20)
+
+[node name="FadeToBlackColorRect2" type="ColorRect" parent="GameManager/PauseMenu"]
+visible = false
+modulate = Color(1, 1, 1, 0.49803922)
+offset_left = -15.0
+offset_top = -17.999998
+offset_right = 78.418396
+offset_bottom = 75.47369
+scale = Vector2(24.962963, 14.25)
+color = Color(0, 0, 0, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="GameManager/PauseMenu"]
+offset_left = 260.0
+offset_top = 20.0
+offset_right = 1860.0
+offset_bottom = 1220.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GameManager/PauseMenu/CenterContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="GameManager/PauseMenu/CenterContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/outline_size = 50
+theme_override_fonts/font = ExtResource("5_18ju4")
+theme_override_font_sizes/font_size = 180
+text = "Paused"
+
+[node name="ResumeButton" type="Button" parent="GameManager/PauseMenu/CenterContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.8111278, 0.81112736, 0.8111274, 1)
+theme_override_colors/font_focus_color = Color(0.94657487, 0.5510094, 0.83000714, 1)
+theme_override_colors/font_pressed_color = Color(1, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0.94657487, 0.5510094, 0.83000714, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 0, 0, 1)
+theme_override_fonts/font = ExtResource("5_18ju4")
+theme_override_font_sizes/font_size = 50
+text = "   Resume   "
+
+[node name="ExitToMainMenuButton" type="Button" parent="GameManager/PauseMenu/CenterContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.8111278, 0.81112736, 0.8111274, 1)
+theme_override_colors/font_focus_color = Color(0.94657487, 0.5510094, 0.83000714, 1)
+theme_override_colors/font_pressed_color = Color(1, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0.94657487, 0.5510094, 0.83000714, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 0, 0, 1)
+theme_override_fonts/font = ExtResource("5_18ju4")
+theme_override_font_sizes/font_size = 50
+text = "Main Menu "
+
+[node name="RewindText" type="CanvasLayer" parent="GameManager"]
+process_mode = 3
+layer = 3
+visible = false
+offset = Vector2(-260, -20)
+transform = Transform2D(1, 0, 0, 1, -260, -20)
+
+[node name="FadeToBlackColorRect2" type="ColorRect" parent="GameManager/RewindText"]
+visible = false
+modulate = Color(1, 1, 1, 0.49803922)
+offset_left = -15.0
+offset_top = -17.999998
+offset_right = 78.418396
+offset_bottom = 75.47369
+scale = Vector2(24.962963, 14.25)
+color = Color(0, 0, 0, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="GameManager/RewindText"]
+offset_left = 260.0
+offset_top = 20.0
+offset_right = 1860.0
+offset_bottom = 1220.0
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="GameManager/RewindText/CenterContainer"]
+material = SubResource("ShaderMaterial_a8ehj")
+layout_mode = 2
+
+[node name="SubViewport" type="SubViewport" parent="GameManager/RewindText/CenterContainer/SubViewportContainer"]
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(1090, 860)
+render_target_update_mode = 0
+
+[node name="BackWardCenterContainer" type="VBoxContainer" parent="GameManager/RewindText/CenterContainer/SubViewportContainer/SubViewport"]
+offset_left = 213.0
+offset_top = 311.0
+offset_right = 850.0
+offset_bottom = 582.0
+
+[node name="Label" type="Label" parent="GameManager/RewindText/CenterContainer/SubViewportContainer/SubViewport/BackWardCenterContainer"]
+material = SubResource("ShaderMaterial_r8p2v")
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_fonts/font = ExtResource("5_18ju4")
+theme_override_font_sizes/font_size = 50
+text = "            <="
+
+[node name="Label2" type="Label" parent="GameManager/RewindText/CenterContainer/SubViewportContainer/SubViewport/BackWardCenterContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_18ju4")
+theme_override_font_sizes/font_size = 50
+text = "Instant Replay"
+
+[node name="Label3" type="Label" parent="GameManager/RewindText/CenterContainer/SubViewportContainer/SubViewport/BackWardCenterContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_18ju4")
+theme_override_font_sizes/font_size = 50
+text = "Instant Replay"
+
+[node name="Label4" type="Label" parent="GameManager/RewindText/CenterContainer/SubViewportContainer/SubViewport/BackWardCenterContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_18ju4")
+theme_override_font_sizes/font_size = 50
+text = "Instant Replay"
+
+[node name="Label5" type="Label" parent="GameManager/RewindText/CenterContainer/SubViewportContainer/SubViewport/BackWardCenterContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_18ju4")
+theme_override_font_sizes/font_size = 50
+text = "            <="
+
+[node name="BerryWinExplanation" type="CanvasLayer" parent="GameManager"]
+process_mode = 3
+layer = 3
+visible = false
+offset = Vector2(-310, -400)
+transform = Transform2D(1, 0, 0, 1, -310, -400)
+script = ExtResource("10_8pcd1")
+
+[node name="FadeToBlackColorRect2" type="ColorRect" parent="GameManager/BerryWinExplanation"]
+visible = false
+modulate = Color(1, 1, 1, 0.49803922)
+offset_left = -15.0
+offset_top = -17.999998
+offset_right = 78.418396
+offset_bottom = 75.47369
+scale = Vector2(24.962963, 14.25)
+color = Color(0, 0, 0, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="GameManager/BerryWinExplanation"]
+offset_left = 260.0
+offset_top = 20.0
+offset_right = 1860.0
+offset_bottom = 1220.0
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="GameManager/BerryWinExplanation/CenterContainer"]
+material = SubResource("ShaderMaterial_a8ehj")
+layout_mode = 2
+
+[node name="SubViewport" type="SubViewport" parent="GameManager/BerryWinExplanation/CenterContainer/SubViewportContainer"]
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(1090, 860)
+render_target_update_mode = 0
+
+[node name="ForwardsCenterContainer" type="VBoxContainer" parent="GameManager/BerryWinExplanation/CenterContainer/SubViewportContainer/SubViewport"]
+offset_left = 213.0
+offset_top = 311.0
+offset_right = 850.0
+offset_bottom = 582.0
+
+[node name="Label" type="Label" parent="GameManager/BerryWinExplanation/CenterContainer/SubViewportContainer/SubViewport/ForwardsCenterContainer"]
+material = SubResource("ShaderMaterial_r8p2v")
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_fonts/font = ExtResource("5_18ju4")
+theme_override_font_sizes/font_size = 50
+text = "Gather all awards 
+         to win!"
+
+[node name="SnailWinExplanation" type="CanvasLayer" parent="GameManager"]
+process_mode = 3
+layer = 3
+offset = Vector2(-310, 800)
+transform = Transform2D(1, 0, 0, 1, -310, 800)
+script = ExtResource("10_8pcd1")
+
+[node name="FadeToBlackColorRect2" type="ColorRect" parent="GameManager/SnailWinExplanation"]
+visible = false
+modulate = Color(1, 1, 1, 0.49803922)
+offset_left = -15.0
+offset_top = -17.999998
+offset_right = 78.418396
+offset_bottom = 75.47369
+scale = Vector2(24.962963, 14.25)
+color = Color(0, 0, 0, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="GameManager/SnailWinExplanation"]
+offset_left = 260.0
+offset_top = 20.0
+offset_right = 1860.0
+offset_bottom = 1220.0
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="GameManager/SnailWinExplanation/CenterContainer"]
+material = SubResource("ShaderMaterial_a8ehj")
+layout_mode = 2
+
+[node name="SubViewport" type="SubViewport" parent="GameManager/SnailWinExplanation/CenterContainer/SubViewportContainer"]
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(1090, 860)
+render_target_update_mode = 4
+
+[node name="ForwardsCenterContainer" type="VBoxContainer" parent="GameManager/SnailWinExplanation/CenterContainer/SubViewportContainer/SubViewport"]
+offset_left = 213.0
+offset_top = 311.0
+offset_right = 850.0
+offset_bottom = 582.0
+
+[node name="Label" type="Label" parent="GameManager/SnailWinExplanation/CenterContainer/SubViewportContainer/SubViewport/ForwardsCenterContainer"]
+material = SubResource("ShaderMaterial_r8p2v")
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_fonts/font = ExtResource("5_18ju4")
+theme_override_font_sizes/font_size = 50
+text = "Dance the Disco
+    to Victory"
+
+[node name="VisualEffects" type="Node" parent="."]
+
+[node name="RewindLayer" type="CanvasLayer" parent="VisualEffects"]
+layer = 2
+
+[node name="VHSRewind" type="ColorRect" parent="VisualEffects/RewindLayer"]
+visible = false
+material = SubResource("ShaderMaterial_8f46h")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ScreenScrollLayer" type="CanvasLayer" parent="VisualEffects"]
+
+[node name="ScreenScroll" type="ColorRect" parent="VisualEffects/ScreenScrollLayer"]
+material = SubResource("ShaderMaterial_b7ge5")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("12_l1aqu")
+
+[node name="Players" type="Node2D" parent="."]
+script = ExtResource("14_attq7")
+
+[node name="WarriorTowerfall_Berry" parent="Players" groups=["Blue"] instance=ExtResource("13_x4sae")]
+position = Vector2(-129, 20)
+
+[node name="dash_state" parent="Players/WarriorTowerfall_Berry/states" index="1"]
+DASH_SPEED = 250.0
+CROUCH_DASH_SPEED = 250.0
+DASH_TIME = null
+DASH_COOLDOWN = null
+DASH_COYOTE_TIME = null
+DEFAULT_GRAVITY = null
+
+[node name="flap_state" parent="Players/WarriorTowerfall_Berry/states" index="2"]
+FLAP_HEIGHT = -20.0
+AIR_SPEED = 90.0
+MAX_AIR_ACCELERATION = 300.0
+
+[node name="jump_state" parent="Players/WarriorTowerfall_Berry/states" index="4"]
+JUMP_SPEED = -220.0
+AIR_SPEED = 90.0
+
+[node name="run_state" parent="Players/WarriorTowerfall_Berry/states" index="5"]
+RUN_SPEED = 110.0
+MAX_ACCELERATION = 500.0
+MAX_TURN_SPEED = 1000.0
+
+[node name="dead_state" parent="Players/WarriorTowerfall_Berry/states" index="10" node_paths=PackedStringArray("specific_spawn_point")]
+specific_spawn_point = NodePath("../../../../TutorialRound/SpawnPoints/BlueBerrySpawnPoint")
+
+[node name="WarriorTowerfall2" parent="Players" groups=["Gold"] instance=ExtResource("13_x4sae")]
+position = Vector2(123, 22)
+up_direction = Vector2(-1, 0)
+PLAYER_ID = 1
+DUMMY_BOOL = true
+
+[node name="dash_state" parent="Players/WarriorTowerfall2/states" index="1"]
+DASH_SPEED = 250.0
+CROUCH_DASH_SPEED = 250.0
+DASH_TIME = null
+DASH_COOLDOWN = null
+DASH_COYOTE_TIME = null
+DEFAULT_GRAVITY = null
+
+[node name="flap_state" parent="Players/WarriorTowerfall2/states" index="2"]
+FLAP_HEIGHT = -20.0
+AIR_SPEED = 90.0
+MAX_AIR_ACCELERATION = 300.0
+
+[node name="jump_state" parent="Players/WarriorTowerfall2/states" index="4"]
+JUMP_SPEED = -220.0
+AIR_SPEED = 90.0
+
+[node name="run_state" parent="Players/WarriorTowerfall2/states" index="5"]
+RUN_SPEED = 110.0
+MAX_ACCELERATION = 500.0
+MAX_TURN_SPEED = 1000.0
+
+[node name="dummy_state" parent="Players/WarriorTowerfall2/states" index="9"]
+MOVEMENT_DIRECTION = Vector2(-1, 1)
+
+[node name="WarriorTowerfall_Snail" parent="Players" groups=["Blue"] instance=ExtResource("13_x4sae")]
+position = Vector2(-129, 270)
+DUMMY_BOOL = true
+
+[node name="dash_state" parent="Players/WarriorTowerfall_Snail/states" index="1"]
+DASH_SPEED = 250.0
+CROUCH_DASH_SPEED = 250.0
+DASH_TIME = null
+DASH_COOLDOWN = null
+DASH_COYOTE_TIME = null
+DEFAULT_GRAVITY = null
+
+[node name="flap_state" parent="Players/WarriorTowerfall_Snail/states" index="2"]
+FLAP_HEIGHT = -20.0
+AIR_SPEED = 90.0
+MAX_AIR_ACCELERATION = 300.0
+
+[node name="jump_state" parent="Players/WarriorTowerfall_Snail/states" index="4"]
+JUMP_SPEED = -220.0
+AIR_SPEED = 90.0
+
+[node name="run_state" parent="Players/WarriorTowerfall_Snail/states" index="5"]
+RUN_SPEED = 110.0
+MAX_ACCELERATION = 500.0
+MAX_TURN_SPEED = 1000.0
+
+[node name="dead_state" parent="Players/WarriorTowerfall_Snail/states" index="10" node_paths=PackedStringArray("specific_spawn_point")]
+specific_spawn_point = NodePath("../../../../TutorialRound/SpawnPoints/BlueSnailSpawnPoint2")
+
+[node name="TutorialBackground" parent="." instance=ExtResource("11_b0l24")]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+scale = Vector2(0.5573248, 0.73255813)
+zoom = Vector2(5, 5)
+
+[node name="TutorialRound" parent="." instance=ExtResource("15_e5ykt")]
+
+[node name="ReplayManager" type="Node" parent="." node_paths=PackedStringArray("rewind_effect", "rewind_ui", "pressing_play_ui")]
+unique_name_in_owner = true
+script = ExtResource("18_l3h3w")
+rewind_effect = NodePath("../VisualEffects/RewindLayer/VHSRewind")
+vhs_sound = ExtResource("19_iv05h")
+play_tape_sound = ExtResource("20_17vvs")
+tape_scrub_sound = ExtResource("21_g635r")
+start_rewind_sound = ExtResource("22_7aa0x")
+rewind_ui = NodePath("../GameManager/RewindText")
+pressing_play_ui = NodePath("../GameManager/BerryWinExplanation")
+
+[connection signal="pressed" from="GameManager/PauseMenu/CenterContainer/VBoxContainer/ResumeButton" to="GameManager" method="_on_resume_button_pressed"]
+[connection signal="pressed" from="GameManager/PauseMenu/CenterContainer/VBoxContainer/ExitToMainMenuButton" to="GameManager" method="_on_exit_to_main_menu_button_pressed"]
+
+[editable path="Players/WarriorTowerfall_Berry"]
+[editable path="Players/WarriorTowerfall2"]
+[editable path="Players/WarriorTowerfall_Snail"]
+[editable path="TutorialRound"]
+[editable path="TutorialRound/Award"]
