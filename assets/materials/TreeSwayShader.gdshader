@@ -8,9 +8,12 @@ uniform float phase_offset = 0.0;
 
 uniform float updates_per_second : hint_range(1.0, 60.0) = 12.0;
 
+// Controlled by ReplayManager as well as a global shader variable
+global uniform float replay_time;
+
 void vertex() {
 	// Make the animation update in discrete steps
-	float t = floor(TIME * updates_per_second) / updates_per_second;
+	float t = floor(replay_time * updates_per_second) / updates_per_second;
 
 	// Slightly more movement toward the top of the leaves
 	float weight = mix(1.0, 1.3, 1.0 - UV.y);

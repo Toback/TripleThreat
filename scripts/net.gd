@@ -18,13 +18,13 @@ func snail_win_explosion(_team: String)->void:
 	if _team == team:
 		this_win_explosion = win_explosion.instantiate()
 		this_win_explosion.process_material = this_win_explosion.process_material.duplicate()
-		var material := this_win_explosion.process_material
-		material.color_ramp = win_particles_gradient
+		var this_material := this_win_explosion.process_material
+		this_material.color_ramp = win_particles_gradient
 		get_parent().add_child(this_win_explosion)
 		
 		this_win_explosion.global_position = global_position
 		this_win_explosion.emitting = true
-		AudioManager.play_sound(win_sound, -10.0)
+		AudioManager.play_sound(win_sound, -10.0, 0, 0, AudioManager.Bus.MASTER, false)
 		this_win_explosion.global_position = Vector2(global_position.x, global_position.y-10)
 	
 		await get_tree().create_timer(1.0).timeout

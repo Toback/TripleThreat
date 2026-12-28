@@ -13,7 +13,7 @@ var can_dash: bool = true
 var dashed_from_ground: bool = false
 var dashed_from_crouch: bool = false
 var dashed_from_ground_into_ground: bool = false
-@onready var dash_dust = %DashParticles
+@onready var dash_dust: GPUParticles2D = %DashParticles
 
 #func current_facing_direction() -> Vector2:
 	#if animated_sprite.flip_h:
@@ -35,6 +35,8 @@ func enter() -> void:
 			dashed_from_ground_into_ground = true
 	animated_sprite.play("dash")
 	dash_dust.restart()
+	if is_instance_valid(AudioManager.replay_manager):
+		AudioManager.replay_manager.record_particle_event(dash_dust)
 	_dash()
 	state_label.text = "dashing"
 

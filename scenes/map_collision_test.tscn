@@ -1,5 +1,6 @@
-[gd_scene load_steps=94 format=4 uid="uid://dav7cyfjiq33p"]
+[gd_scene load_steps=95 format=4 uid="uid://dav7cyfjiq33p"]
 
+[ext_resource type="Script" uid="uid://dkuovkosvi5cc" path="res://scripts/round.gd" id="1_a0lsb"]
 [ext_resource type="Texture2D" uid="uid://rl42llgjyuwr" path="res://assets/sprites/CharacterAnim/MainCharacter-Bounce.png" id="1_tep4v"]
 [ext_resource type="Texture2D" uid="uid://dpf1j2hlv4rg3" path="res://assets/sprites/CharacterAnim/MainCharacter-Crouch.png" id="2_a0lsb"]
 [ext_resource type="Texture2D" uid="uid://b26rqkftsfci3" path="res://assets/sprites/CharacterAnim/MainCharacter-Dash.png" id="3_f62yx"]
@@ -714,6 +715,7 @@ height = 240
 fill = 2
 
 [node name="CollisionTestRound" type="Node"]
+script = ExtResource("1_a0lsb")
 
 [node name="SpawnPoints" type="Node" parent="."]
 

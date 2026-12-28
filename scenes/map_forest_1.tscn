@@ -1,7 +1,9 @@
-[gd_scene load_steps=94 format=4 uid="uid://dmdfu66ebuujc"]
+[gd_scene load_steps=96 format=4 uid="uid://dmdfu66ebuujc"]
 
+[ext_resource type="Script" uid="uid://dkuovkosvi5cc" path="res://scripts/round.gd" id="1_fh677"]
 [ext_resource type="Texture2D" uid="uid://rl42llgjyuwr" path="res://assets/sprites/CharacterAnim/MainCharacter-Bounce.png" id="1_laodh"]
 [ext_resource type="PackedScene" uid="uid://cqv3tfpemjv5v" path="res://scenes/net.tscn" id="1_ncpjl"]
+[ext_resource type="AudioStream" uid="uid://cdgb0d84g21uc" path="res://assets/music/time_for_adventure.mp3" id="2_0le16"]
 [ext_resource type="Texture2D" uid="uid://dpf1j2hlv4rg3" path="res://assets/sprites/CharacterAnim/MainCharacter-Crouch.png" id="2_fh677"]
 [ext_resource type="Texture2D" uid="uid://b26rqkftsfci3" path="res://assets/sprites/CharacterAnim/MainCharacter-Dash.png" id="3_0le16"]
 [ext_resource type="PackedScene" uid="uid://cdgnydkvvgixc" path="res://scenes/disco_ball.tscn" id="4_dkele"]
@@ -714,6 +716,8 @@ height = 240
 fill = 2
 
 [node name="ForestMap1" type="Node"]
+script = ExtResource("1_fh677")
+background_music = ExtResource("2_0le16")
 
 [node name="SpawnPoints" type="Node" parent="."]
 

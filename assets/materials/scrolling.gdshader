@@ -8,13 +8,16 @@ uniform float wind_speed : hint_range(0.0, 5.0) = 0.8;
 uniform float wind_frequency : hint_range(0.0, 10.0) = 3.0;
 uniform float phase_offset = 0.0;
 
+// Controlled by ReplayManager as well as a global shader variable
+global uniform float replay_time;
+
 void fragment() {
-	vec2 offset = scroll_direction * scroll_speed * 0.001 * TIME;
+	vec2 offset = scroll_direction * scroll_speed * 0.001 * replay_time;
 
 	vec2 wind_direction = vec2(-scroll_direction.y, scroll_direction.x);
 
 	float wind = sin(
-		TIME * wind_speed +
+		replay_time * wind_speed +
 		UV.y * wind_frequency +
 		phase_offset
 	);

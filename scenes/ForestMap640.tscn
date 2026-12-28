@@ -12,7 +12,7 @@
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_sq6bu"]
 shader = ExtResource("2_maecu")
-shader_parameter/strength = 8.00000038
+shader_parameter/strength = 7.950000377625
 shader_parameter/vertical_strength = 0.50000002375
 shader_parameter/speed = 0.350000016625
 shader_parameter/frequency = 2.30000010925
@@ -31,11 +31,11 @@ fill = 2
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_4b7dj"]
 shader = ExtResource("2_maecu")
-shader_parameter/strength = 4.00000019
-shader_parameter/vertical_strength = 3.0000001425
-shader_parameter/speed = 0.3950000187625
-shader_parameter/frequency = 2.02000009595
-shader_parameter/phase_offset = 3.38
+shader_parameter/strength = 7.0000003325
+shader_parameter/vertical_strength = 3.3850001607875
+shader_parameter/speed = 0.390000018525
+shader_parameter/frequency = 2.000000095
+shader_parameter/phase_offset = 3.0
 shader_parameter/updates_per_second = 4.000000142499999
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_y2ir2"]
