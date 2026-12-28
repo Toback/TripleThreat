@@ -11,10 +11,10 @@ const RECORD_FPS := 60
 const RECORD_SECONDS := 4.2
 const MAX_FRAMES := RECORD_FPS * RECORD_SECONDS
 
-
 var state := ReplayState.RECORDING
 
 var frames: Array[Dictionary] = []
+var shader_time: float = 0.0
 var replay_position: float = 0.0
 var replay_speed: float = 1.0
 var target_replay_speed: float = 1.0
@@ -32,9 +32,9 @@ const DURATION_TO_MAX_REWIND_SPEED := 0.7
 const DURATION_GLOAT_SPEED := 0.2
 const SPEEDUP_DURATION := 0.4
 
-
 var replay_objects: Array[Node2D] = []
 var pending_audio_events: Array[Dictionary] = []
+var pending_particle_events: Array[Dictionary] = []
 
 @export var rewind_effect: ColorRect 
 @export var vhs_sound: AudioStream
@@ -43,7 +43,6 @@ var pending_audio_events: Array[Dictionary] = []
 @export var start_rewind_sound: AudioStream
 @export var rewind_ui: CanvasLayer
 @export var pressing_play_ui: CanvasLayer
-
 
 func _ready() -> void:
 	AudioManager.register_replay_manager(self)
@@ -74,6 +73,8 @@ func determine_replayable_objects() -> void:
 			
 func record_frame() -> void:
 	var frame: Dictionary = {}
+	shader_time += 1.0 / Engine.physics_ticks_per_second
+	frame["shader_time"] = shader_time
 
 	for object in replay_objects:
 		if not is_instance_valid(object):
@@ -91,6 +92,9 @@ func record_frame() -> void:
 	frame["audio_events"] = pending_audio_events.duplicate()
 	pending_audio_events.clear()
 	
+	frame["particle_events"] = pending_particle_events.duplicate()
+	pending_particle_events.clear()
+	
 	frames.append(frame)
 		
 	if frames.size() > MAX_FRAMES:
@@ -101,6 +105,17 @@ func record_audio_event(event: Dictionary) -> void:
 		return
 		
 	pending_audio_events.append(event.duplicate())
+
+func record_particle_event(particles: GPUParticles2D) -> void:
+	if state != ReplayState.RECORDING:
+		return
+		
+	pending_particle_events.append({
+		"particles": particles,
+		"position": particles.global_position,
+		"rotation": particles.global_rotation
+	})
+	
 
 func start_replay(team: String) -> void:
 	rewind_slowdown_started = false
@@ -148,7 +163,12 @@ func apply_frame(frame_index: int) -> void:
 	)
 
 	var frame := frames[frame_index]
-
+	
+	RenderingServer.global_shader_parameter_set(
+		"replay_time",
+		frame["shader_time"]
+	)
+	
 	for object in replay_objects:
 		if not is_instance_valid(object):
 			continue
@@ -167,6 +187,23 @@ func apply_frame(frame_index: int) -> void:
 		object.animated_sprite.flip_h = data["flip_h"]
 		object.visible = data["visible"]
 
+func play_frame_particles(frame_index: int) -> void:
+	if frame_index < 0 or frame_index >= frames.size():
+		return
+		
+	var frame: Dictionary = frames[frame_index]
+	
+	for event in frame.get("particle_events", []):
+		var particles: GPUParticles2D = event["particles"]
+		
+		if not is_instance_valid(particles):
+			continue
+
+		particles.global_position = event["position"]
+		particles.global_rotation = event["rotation"]
+		
+		particles.restart()
+
 func advance_replay(delta: float) -> void:
 	var previous_position := replay_position
 	replay_position += (replay_speed * delta * Engine.physics_ticks_per_second)
@@ -179,23 +216,28 @@ func advance_replay(delta: float) -> void:
 		for i in range(first_frame, last_frame + 1):
 			for event in frames[i].get("audio_events", []):
 				AudioManager.play_replay_event(event)
-	
-
+			play_frame_particles(i)
+			
 func _physics_process(delta: float) -> void:
 	match state:
 		ReplayState.RECORDING:
+			shader_time += delta
+			RenderingServer.global_shader_parameter_set(
+				"replay_time",
+				shader_time
+			)
 			record_frame()
 		
 		ReplayState.REWINDING:
 			advance_replay(delta)
-
+			
 			if replay_position <= 60.0 and not rewind_slowdown_started:
 				rewind_slowdown_started = true
 				rewind_ui.visible = false
 				pressing_play_ui.visible = true
 				tween_replay_speed(-0.8,0.3)
 				AudioManager.play_sound(play_tape_sound, -11.0)
-
+				
 			if replay_position <= 0.0:
 				replay_position = 0.0
 				
@@ -205,7 +247,7 @@ func _physics_process(delta: float) -> void:
 				replay_speed= 0.0
 				tween_replay_speed(NORMAL_SPEED, DURATION_TO_NORMAL_SPEED)
 				state = ReplayState.REPLAYING
-
+				
 				pressing_play_ui.visible = false
 				rewind_effect.visible = false
 				

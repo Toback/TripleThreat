@@ -41,8 +41,12 @@ func physics_do(delta: float) -> void:
 func emit_dust():
 	if dust_index == 0:
 		run_dust_1.restart()
+		if is_instance_valid(AudioManager.replay_manager):
+			AudioManager.replay_manager.record_particle_event(run_dust_1)
 	else:
 		run_dust_2.restart()
+		if is_instance_valid(AudioManager.replay_manager):
+			AudioManager.replay_manager.record_particle_event(run_dust_2)
 	dust_index = (dust_index + 1) % 2
 
 

@@ -789,6 +789,10 @@ position = Vector2(-109, 10)
 [node name="dash_state" parent="Players/WarriorTowerfall/states" index="1"]
 DASH_SPEED = 250.0
 CROUCH_DASH_SPEED = 250.0
+DASH_TIME = null
+DASH_COOLDOWN = null
+DASH_COYOTE_TIME = null
+DEFAULT_GRAVITY = null
 
 [node name="flap_state" parent="Players/WarriorTowerfall/states" index="2"]
 FLAP_HEIGHT = -20.0
@@ -813,6 +817,10 @@ DUMMY_BOOL = true
 [node name="dash_state" parent="Players/WarriorTowerfall2/states" index="1"]
 DASH_SPEED = 250.0
 CROUCH_DASH_SPEED = 250.0
+DASH_TIME = null
+DASH_COOLDOWN = null
+DASH_COYOTE_TIME = null
+DEFAULT_GRAVITY = null
 
 [node name="flap_state" parent="Players/WarriorTowerfall2/states" index="2"]
 FLAP_HEIGHT = -20.0
@@ -864,6 +872,7 @@ pressing_play_ui = NodePath("../GameManager/PressingPlayUI")
 
 [editable path="Players/WarriorTowerfall"]
 [editable path="Players/WarriorTowerfall2"]
+[editable path="ForestMapBackground"]
 [editable path="ForestMap1"]
 [editable path="ForestMap1/Award"]
 [editable path="ForestMap1/Award2"]
