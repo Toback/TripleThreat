@@ -1,6 +1,5 @@
 class_name DeadState extends State
 
-var respawn_location: Vector2 
 var DEATH_DURATION: float = 1.0
 var IFRAME_DURATION_AFTER_RESPAWN_TIME: float = 1.2
 var EXTEND_IFRAME_DURATION_TIME: float = 0.5

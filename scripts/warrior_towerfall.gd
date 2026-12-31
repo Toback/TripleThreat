@@ -1,4 +1,4 @@
-extends CharacterBody2D
+class_name Player extends CharacterBody2D
 
 var coyote_timer: float
 var dash_coyote_timer: float
@@ -30,6 +30,7 @@ var jumped_from_wall: bool = false
 
 @export var PLAYER_ID := 0 
 @export var DUMMY_BOOL: bool 
+@export var WRAP_BOOL: bool 
 @export var COYOTO_TIME := 0.07 # Always let warriors start with a big jump in the air
 @export var BOUNCE_TIME := 0.5
 @export var WALL_JUMP_GRACE_TIME := 0.15
@@ -39,6 +40,7 @@ var audio_index: int = 0
 @onready var audio_streams: Array[AudioStreamPlayer2D] = []
 @onready var berry_sprite: Sprite2D = $BerrySprite
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var wrap_wrenderer = $AnimatedSprite2D/WrapRenderer
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var platform_collider: CollisionShape2D = $PlatformCollider
 @onready var left_wall_cling_ray: RayCast2D = $left_wall_cling_ray
@@ -129,7 +131,7 @@ func _process(delta: float) -> void:
 				valid_jump_bool = true
 	else:
 		# If we aren't on the ground but received a jump input then flap
-		if input_jump and not has_berry:
+		if input_jump:
 			valid_flap_bool = true
 
 	
@@ -247,11 +249,15 @@ func _physics_process(delta: float) -> void:
 	
 	_face_input()
 	_extend_iframe_duration()
-	_wrap_character()
+	if WRAP_BOOL:
+		wrap_wrenderer.visible = true
+		_wrap_character()
+	else:
+		wrap_wrenderer.visible = false
 	move_and_slide()
 	grounded = is_on_floor()
 	walled   = is_on_wall()
-	
+
 	if dash_cooldown_timer == 0:
 		if dash_state.dashed_from_ground_into_ground:
 			dash_state.can_dash = true
@@ -406,7 +412,11 @@ func kill_player(killer, victim) -> void:
 		victim.award = null
 		temp_award.pick_up(killer) 
 	victim.set_state(victim.dead_state)
-	
+	if victim.is_in_group("Blue"):
+		Global.kill_player.emit("Blue")
+	else:
+		Global.kill_player.emit("Gold")
+
 func prepare_player_for_new_round() -> void:
 	#print("preparing", process_mode, " ", Global.game_state)
 	process_mode = Node.PROCESS_MODE_INHERIT

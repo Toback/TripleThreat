@@ -43,6 +43,7 @@ func _ready() -> void:
 	Global.snail_win.connect(round_win)
 	Global.berry_win.connect(round_win)
 	Global.replay_finished.connect(end_round)
+	Global.snail_crossed_finish.connect(handle_score_snail)
 	Global.score_berry.connect(handle_score_berry)
 	Global.pause_game.connect(handle_pause)
 	#AudioManager.play_background(current_round.background_music, -30.0)
@@ -80,8 +81,11 @@ func _on_resume_button_pressed() -> void:
 	var player_id: int = player_id_of_pauser
 	player_id_of_pauser = -1
 	handle_pause(player_id)
-	
-func handle_score_berry(team: String):
+
+func handle_score_snail(team: String)->void:
+	Global.snail_win.emit(team)
+
+func handle_score_berry(team: String)->void:
 	if team == "Gold":
 		gold_team_current_berries += 1
 	if team == "Blue":

@@ -27,6 +27,11 @@ func _on_play_button_pressed() -> void:
         "res://scenes/multiplayer_arena_640.tscn"
 	)
 	
+func _on_tutorial_button_pressed() -> void:
+	get_tree().change_scene_to_file(
+        "res://scenes/arena_tutorial.tscn"
+	)
+	
 func _on_button_focus_entered(button: Button) -> void:
 	button.add_theme_color_override("font_color", focus_color)
 	button.add_theme_color_override("font_hover_color", focus_color)

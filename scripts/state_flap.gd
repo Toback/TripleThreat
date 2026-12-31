@@ -92,7 +92,7 @@ func do(delta: float) -> void:
 	input_hold_jump = input.wants_hold_jump(body.PLAYER_ID)
 	input_pressed_jump = input.wants_jump(body.PLAYER_ID)
 	
-	if(input_pressed_jump) and not body.has_berry:
+	if input_pressed_jump:
 		animated_sprite.play("flap")
 		_flap()
 	

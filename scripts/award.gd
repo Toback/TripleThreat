@@ -1,6 +1,7 @@
 
 class_name Award extends CharacterBody2D
 
+@export var dummy_bool: bool = false
 @export var gravity: float = 900.0
 @export var throw_speed: float = 350.0
 @export var carry_offset: Vector2 = Vector2(0, -19)
@@ -21,8 +22,9 @@ func _physics_process(delta: float) -> void:
 			else:
 				global_position = holder.global_position + carry_offset	
 	else:
-		velocity.y += gravity * delta
-		move_and_slide()
+		if !dummy_bool:
+			velocity.y += gravity * delta
+			move_and_slide()
 
 #func play_sound(sound: AudioStream, volume_db: float = 0.0, random_offset: float = 0.0, offset: float = 0.0) -> void:
 	#audio_stream.stream = sound
@@ -66,3 +68,6 @@ func _on_pick_up_area_2d_body_entered(body: Node2D) -> void:
 	if body.is_in_group("Player") and active:
 		if body.has_berry==false and !is_instance_valid(body.award):
 			pick_up(body)
+			
+func switch_collision_mask()->void:
+	set_collision_mask_value(1, !get_collision_mask_value(1))

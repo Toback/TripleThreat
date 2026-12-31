@@ -7,9 +7,9 @@ var normalized_movement_direction: Vector2
 func enter() -> void:
 	#print("idle")
 	if body.has_berry:
-		animated_sprite.play("flap")
+		animated_sprite.play("idle")
 	else:
-		animated_sprite.play("flap")
+		animated_sprite.play("idle")
 	state_label.text = "dummy"
 	normalized_movement_direction = MOVEMENT_DIRECTION.normalized()
 	

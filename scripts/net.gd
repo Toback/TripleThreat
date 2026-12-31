@@ -24,7 +24,7 @@ func snail_win_explosion(_team: String)->void:
 		
 		this_win_explosion.global_position = global_position
 		this_win_explosion.emitting = true
-		AudioManager.play_sound(win_sound, -10.0, 0, 0, AudioManager.Bus.MASTER, false)
+		AudioManager.play_sound(win_sound, -20.0, 0, 0, AudioManager.Bus.MASTER, false)
 		this_win_explosion.global_position = Vector2(global_position.x, global_position.y-10)
 	
 		await get_tree().create_timer(1.0).timeout

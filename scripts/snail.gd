@@ -7,6 +7,7 @@ const SPEED = 20
 var animated_sprite: AnimatedSprite2D
 var direction = 1
 var player_near = false
+var snail_scored = false
 var audio_stream: AudioStreamPlayer2D
 var fade_tween: Tween
 enum OutlineMode {
@@ -15,6 +16,7 @@ enum OutlineMode {
 	GOLD,
 	BOTH
 }
+@export var cross_finish_line_sound: AudioStream
 
 func _ready():
 	animated_sprite = $AnimatedSprite2D
@@ -43,9 +45,11 @@ func _player_leaves_snail(body):
 func _snail_crossed_finish_line(area):
 	if area.is_in_group("Net") and Global.game_state == Global.GameState.PLAYING:
 		if area.is_in_group("Blue"):
-			Global.snail_win.emit("Blue")
+			Global.snail_crossed_finish.emit("Blue")
 		elif area.is_in_group("Gold"):
-			Global.snail_win.emit("Gold")
+			Global.snail_crossed_finish.emit("Gold")
+		AudioManager.play_sound(cross_finish_line_sound, -40.0)
+		snail_scored = true
 	
 func set_outline(blue_pushing: bool, gold_pushing: bool) -> void:
 	var mode: OutlineMode = OutlineMode.NONE
@@ -67,6 +71,9 @@ func handle_pause(player_id: int):
 	#audio_stream.stream_paused = true
 	
 func _physics_process(delta):
+	if snail_scored:
+		return 
+
 	var blue_count = 0
 	var gold_count = 0
 	var moving = false
