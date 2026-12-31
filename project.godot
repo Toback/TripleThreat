@@ -33,8 +33,7 @@ gdscript/warnings/unsafe_call_argument=1
 
 window/size/viewport_width=1600
 window/size/viewport_height=1200
-window/stretch/mode="canvas_items"
-window/stretch/scale_mode="integer"
+window/stretch/mode="viewport"
 window/main_scene="uid://c6klwrcofq384"
 
 [dotnet]

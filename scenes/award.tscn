@@ -36,10 +36,10 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_k8khj"]
-size = Vector2(12, 1.9999995)
+size = Vector2(11, 1.9999995)
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_k8khj"]
-radius = 5.0
+radius = 5.5
 height = 26.0
 
 [node name="Award" type="CharacterBody2D" node_paths=PackedStringArray("animated_sprite") groups=["Replayable"]]
@@ -51,12 +51,13 @@ throw_sound = ExtResource("3_4t5np")
 animated_sprite = NodePath("AnimatedSprite2D")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
-position = Vector2(-1, -13.5)
+position = Vector2(0, -14)
 sprite_frames = SubResource("SpriteFrames_w5xa4")
 animation = &"idle"
+offset = Vector2(-0.5, 0.5)
 
 [node name="FloorCollision" type="CollisionShape2D" parent="."]
-position = Vector2(0, -1.0000002)
+position = Vector2(0.5, -1)
 shape = SubResource("RectangleShape2D_k8khj")
 
 [node name="PickUpSound" type="AudioStreamPlayer2D" parent="."]
@@ -68,10 +69,10 @@ collision_layer = 4
 collision_mask = 4
 
 [node name="PickupCollision" type="CollisionShape2D" parent="PickUpArea2D"]
-position = Vector2(0, -13)
+position = Vector2(0.5, -13)
 shape = SubResource("CapsuleShape2D_k8khj")
 
-[node name="WrapRenderer" type="Node2D" parent="." node_paths=PackedStringArray("sprite")]
+[node name="WrapRenderer" type="Node2D" parent="." node_paths=PackedStringArray("sprite") groups=["Wrap"]]
 script = ExtResource("7_iyrcm")
 sprite = NodePath("../AnimatedSprite2D")
 

@@ -116,6 +116,7 @@ position = Vector2(3, 5)
 sprite_frames = SubResource("SpriteFrames_efm2s")
 animation = &"moving"
 autoplay = "idle"
+offset = Vector2(0.5, 0.5)
 
 [node name="OnSnailCheck" parent="." instance=ExtResource("3_efm2s")]
 script = null

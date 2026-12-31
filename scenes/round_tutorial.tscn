@@ -715,10 +715,11 @@ width = 320
 height = 240
 fill = 2
 
-[node name="TutorialRound" type="Node2D" node_paths=PackedStringArray("animated_sprite") groups=["Replayable"]]
+[node name="TutorialRound" type="Node2D" node_paths=PackedStringArray("animated_sprite", "wrap_bounds") groups=["Replayable"]]
 script = ExtResource("1_ojqhp")
 animated_sprite = NodePath("SpawnPoints/GoldSpawnPoint/AnimatedSprite2D")
 background_music = ExtResource("2_3fl3t")
+wrap_bounds = NodePath("WrapBounds")
 
 [node name="SpawnPoints" type="Node" parent="."]
 
@@ -916,6 +917,19 @@ position = Vector2(75, 739)
 
 [node name="DiscoBall2" parent="." instance=ExtResource("19_wla0j")]
 position = Vector2(-1, 736)
+
+[node name="WrapBounds" type="ReferenceRect" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -160.0
+offset_top = -120.0
+offset_right = 160.0
+offset_bottom = 120.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [editable path="Award"]
 [editable path="Award2"]

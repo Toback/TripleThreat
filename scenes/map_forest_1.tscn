@@ -715,10 +715,12 @@ width = 320
 height = 240
 fill = 2
 
-[node name="ForestMap1" type="Node2D" node_paths=PackedStringArray("animated_sprite")]
+[node name="ForestMap1" type="Node2D" node_paths=PackedStringArray("animated_sprite", "wrap_bounds")]
 script = ExtResource("1_fh677")
+zoom_amount = Vector2(5, 5)
 animated_sprite = NodePath("SpawnPoints/GoldSpawnPoint/AnimatedSprite2D")
 background_music = ExtResource("2_0le16")
+wrap_bounds = NodePath("WrapBounds5Zoom")
 
 [node name="SpawnPoints" type="Node" parent="."]
 
@@ -780,6 +782,19 @@ energy = 1.1
 blend_mode = 1
 range_item_cull_mask = 4
 texture = SubResource("GradientTexture2D_al8w5")
+
+[node name="WrapBounds5Zoom" type="ReferenceRect" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -160.0
+offset_top = -120.0
+offset_right = 160.0
+offset_bottom = 120.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [editable path="Award"]
 [editable path="Award2"]

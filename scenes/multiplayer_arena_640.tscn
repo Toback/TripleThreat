@@ -211,9 +211,10 @@ shader_parameter/offset_y = 4.7499999933364734e-08
 
 [node name="MultiplayerArena" type="Node2D"]
 
-[node name="GameManager" type="Node" parent="." node_paths=PackedStringArray("scroll_screen_effect", "current_round")]
+[node name="GameManager" type="Node" parent="." node_paths=PackedStringArray("camera", "scroll_screen_effect", "current_round")]
 unique_name_in_owner = true
 script = ExtResource("1_bf5ui")
+camera = NodePath("../Camera2D")
 scroll_screen_effect = NodePath("../VisualEffects/ScreenScrollLayer/ScreenScroll")
 round_win_sound = ExtResource("2_rgkvi")
 round_win_increment = ExtResource("3_0k0j2")

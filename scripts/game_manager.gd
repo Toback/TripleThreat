@@ -9,6 +9,8 @@ var gold_team_score: int = 0
 var gold_team_current_berries: int
 var gold_berries_needed_to_win: int
 var player_id_of_pauser: int = -1
+var default_zoom: Vector2 = Vector2(5,5)
+@export var camera : Camera2D
 @export var scroll_screen_effect: ScreenScrollEffect 
 @export var round_win_sound: AudioStream 
 @export var round_win_increment: AudioStream
@@ -150,8 +152,14 @@ func set_random_screen_scroll_amount(x_options: int, y_options: int) -> void:
 	var y_offset: float = scroll_y / float(y_options)
 	scroll_screen_effect.scroll_timed(Vector2(x_offset, y_offset), 2.0)
 
+func _reset_wrap_bounds(wrap_bounds: ReferenceRect) -> void:
+	for node in get_tree().get_nodes_in_group("Wrap"):
+		node.wrap_bounds = current_round.wrap_bounds
+
 func start_round():
 	Global.round_start.emit()
+	camera.zoom = current_round.zoom_amount if current_round.zoom_amount != Vector2.ZERO else default_zoom
+	_reset_wrap_bounds(current_round.wrap_bounds)
 	if current_round_number == 2:
 		scroll_screen_effect.scroll_timed(Vector2(0.5, 0), 2.0)
 		#scroll_screen_effect.scroll_continuous(Vector2(0.5, 0.5), 0.2)
@@ -222,7 +230,7 @@ func end_round():
 	# Load new Round immeditately
 	#var new_round = preload("res://scenes/map_forest_1.tscn").instantiate()
 	#new_round.name = "CurrentRound"
-	var new_round = preload("res://scenes/map_collision_test.tscn").instantiate()
+	var new_round = preload("res://scenes/map_forest_zoom_out.tscn").instantiate()
 	new_round.name = "CollisionTestRound"
 	
 	# Fade to dim
