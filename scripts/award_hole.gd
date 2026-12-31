@@ -16,18 +16,19 @@ var responsible_for_win_timer: float = 0
 
 
 func _ready() -> void:
-	animated_sprite.play("unfilled")
 	if is_in_group("Blue"):
 		team = "Blue"
+		animated_sprite.play("unfilled_blue")
 	elif is_in_group("Gold"):
 		team = "Gold"
+		animated_sprite.play("unfilled_gold")
 	Global.berry_win.connect(berry_win_explosion)
 
 func _process(delta: float)-> void:
 	responsible_for_win_timer = max(responsible_for_win_timer - delta, 0)
 	
 func _on_body_entered(_body: Node2D) -> void:
-	if _body.is_in_group("Player") and _body.is_in_group(team) and animated_sprite.animation == "unfilled":
+	if _body.is_in_group("Player") and _body.is_in_group(team) and "unfilled" in animated_sprite.animation:
 		if _body.has_berry:
 			animated_sprite.play("filled")
 			_body.has_berry = false
@@ -48,7 +49,7 @@ func berry_win_explosion(_team: String)->void:
 		
 		this_win_explosion.global_position = global_position
 		this_win_explosion.emitting = true
-		AudioManager.play_sound(win_sound, -10.0, 0, 0, AudioManager.Bus.MASTER, false)
+		AudioManager.play_sound(win_sound, -20.0, 0, 0, AudioManager.Bus.MASTER, false)
 		this_win_explosion.global_position = Vector2(global_position.x, global_position.y-10)
 	
 		await get_tree().create_timer(1.0).timeout

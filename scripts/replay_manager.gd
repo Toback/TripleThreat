@@ -48,6 +48,7 @@ func _ready() -> void:
 	AudioManager.register_replay_manager(self)
 	Global.snail_win.connect(start_replay)
 	Global.berry_win.connect(start_replay)
+	Global.military_win.connect(start_replay)
 	Global.round_start.connect(clear_replay)
 	determine_replayable_objects()
 	rewind_effect.visible = false

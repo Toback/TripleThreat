@@ -715,8 +715,9 @@ width = 320
 height = 240
 fill = 2
 
-[node name="ForestMap1" type="Node"]
+[node name="ForestMap1" type="Node2D" node_paths=PackedStringArray("animated_sprite")]
 script = ExtResource("1_fh677")
+animated_sprite = NodePath("SpawnPoints/GoldSpawnPoint/AnimatedSprite2D")
 background_music = ExtResource("2_0le16")
 
 [node name="SpawnPoints" type="Node" parent="."]

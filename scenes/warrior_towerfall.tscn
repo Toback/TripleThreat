@@ -736,6 +736,58 @@ floor_block_on_wall = false
 script = ExtResource("1_stw0o")
 Scarf = NodePath("Scarf")
 
+[node name="states" type="Node" parent="."]
+
+[node name="bounce_state" type="Node" parent="states"]
+script = ExtResource("8_r41gp")
+bounce_sound = ExtResource("20_ysjnq")
+
+[node name="dash_state" type="Node" parent="states"]
+script = ExtResource("9_2w338")
+dash_sound = ExtResource("23_71uli")
+
+[node name="flap_state" type="Node" parent="states"]
+script = ExtResource("10_k33ar")
+flap_sound = ExtResource("23_x1yqx")
+landing_sound = ExtResource("26_6yc7v")
+
+[node name="idle_state" type="Node" parent="states"]
+script = ExtResource("11_exis4")
+
+[node name="jump_state" type="Node" parent="states"]
+script = ExtResource("12_xaayg")
+JUMP_SPEED = -150.0
+AIR_SPEED = 80.0
+jump_sound = ExtResource("29_6yc7v")
+wall_jump_sound = ExtResource("29_6yc7v")
+landing_sound = ExtResource("26_6yc7v")
+
+[node name="run_state" type="Node" parent="states"]
+script = ExtResource("13_on7xn")
+RUN_SPEED = 100.0
+run_sound = ExtResource("29_0si57")
+
+[node name="crouch_state" type="Node" parent="states"]
+script = ExtResource("14_codp7")
+crouch_sound = ExtResource("32_71uli")
+
+[node name="wall_cling_state" type="Node" parent="states"]
+script = ExtResource("15_x1yqx")
+wall_cling_sound = ExtResource("34_71uli")
+
+[node name="ledge_grab_state" type="Node" parent="states"]
+script = ExtResource("37_irf6q")
+ledge_grab_sound = ExtResource("39_mlcvi")
+
+[node name="dummy_state" type="Node" parent="states"]
+script = ExtResource("40_dubwe")
+
+[node name="dead_state" type="Node" parent="states"]
+script = ExtResource("41_juc5n")
+death_sound = ExtResource("42_q6fkr")
+gold_death_particles_gradient = ExtResource("43_x66nc")
+blue_death_particles_gradient = ExtResource("44_bta10")
+
 [node name="BerrySprite" type="Sprite2D" parent="."]
 visible = false
 position = Vector2(0, -6)
@@ -855,59 +907,8 @@ position = Vector2(0, 25)
 shape = SubResource("CapsuleShape2D_6pwxe")
 
 [node name="input_component" type="Node" parent="."]
+unique_name_in_owner = true
 script = ExtResource("7_rcyuf")
-
-[node name="states" type="Node" parent="."]
-
-[node name="bounce_state" type="Node" parent="states"]
-script = ExtResource("8_r41gp")
-bounce_sound = ExtResource("20_ysjnq")
-
-[node name="dash_state" type="Node" parent="states"]
-script = ExtResource("9_2w338")
-dash_sound = ExtResource("23_71uli")
-
-[node name="flap_state" type="Node" parent="states"]
-script = ExtResource("10_k33ar")
-flap_sound = ExtResource("23_x1yqx")
-landing_sound = ExtResource("26_6yc7v")
-
-[node name="idle_state" type="Node" parent="states"]
-script = ExtResource("11_exis4")
-
-[node name="jump_state" type="Node" parent="states"]
-script = ExtResource("12_xaayg")
-JUMP_SPEED = -150.0
-AIR_SPEED = 80.0
-jump_sound = ExtResource("29_6yc7v")
-wall_jump_sound = ExtResource("29_6yc7v")
-landing_sound = ExtResource("26_6yc7v")
-
-[node name="run_state" type="Node" parent="states"]
-script = ExtResource("13_on7xn")
-RUN_SPEED = 100.0
-run_sound = ExtResource("29_0si57")
-
-[node name="crouch_state" type="Node" parent="states"]
-script = ExtResource("14_codp7")
-crouch_sound = ExtResource("32_71uli")
-
-[node name="wall_cling_state" type="Node" parent="states"]
-script = ExtResource("15_x1yqx")
-wall_cling_sound = ExtResource("34_71uli")
-
-[node name="ledge_grab_state" type="Node" parent="states"]
-script = ExtResource("37_irf6q")
-ledge_grab_sound = ExtResource("39_mlcvi")
-
-[node name="dummy_state" type="Node" parent="states"]
-script = ExtResource("40_dubwe")
-
-[node name="dead_state" type="Node" parent="states"]
-script = ExtResource("41_juc5n")
-death_sound = ExtResource("42_q6fkr")
-gold_death_particles_gradient = ExtResource("43_x66nc")
-blue_death_particles_gradient = ExtResource("44_bta10")
 
 [node name="LightContainer" type="Node2D" parent="."]
 

@@ -111,7 +111,7 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="ForestMapBackGround" type="Node2D"]
+[node name="ForestMapBackGround640" type="Node2D"]
 
 [node name="LayeredArt" type="Node2D" parent="."]
 light_mask = 0
