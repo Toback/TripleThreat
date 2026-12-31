@@ -25,8 +25,7 @@ var valid_dash_bool: bool = false
 var last_wrap_direction := Vector2i.ZERO
 var wrap_margin := 20.0
 var jumped_from_wall: bool = false
-
-@onready var wrap_bounds: ReferenceRect = get_tree().get_first_node_in_group("WrapBounds")
+var wrap_bounds: ReferenceRect
 
 @export var PLAYER_ID := 0 
 @export var DUMMY_BOOL: bool 

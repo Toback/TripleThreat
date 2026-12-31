@@ -309,8 +309,13 @@ func set_random_screen_scroll_amount(x_options: int, y_options: int) -> void:
 	var y_offset: float = scroll_y / float(y_options)
 	scroll_screen_effect.scroll_timed(Vector2(x_offset, y_offset), 2.0)
 
+func _reset_wrap_bounds(wrap_bounds: ReferenceRect) -> void:
+	for node in get_tree().get_nodes_in_group("Wrap"):
+		node.wrap_bounds = current_round.wrap_bounds
+
 func start_round():
 	Global.round_start.emit()
+	_reset_wrap_bounds(current_round.wrap_bounds)
 	round_was_won = false
 	blue_team_current_berries_berry_round = 0
 	gold_team_current_berries_berry_round = 0

@@ -61,10 +61,10 @@ animated_sprite = NodePath("AnimatedSprite2D")
 sprite_frames = SubResource("SpriteFrames_l4qxe")
 animation = &"unfilled_gold"
 autoplay = "unfilled"
-offset = Vector2(0, -13.5)
+offset = Vector2(0.5, -13.5)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, -13.5)
+position = Vector2(0.5, -13.5)
 shape = SubResource("CapsuleShape2D_srstx")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
