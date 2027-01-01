@@ -160,6 +160,7 @@ func start_round():
 	Global.round_start.emit()
 	camera.zoom = current_round.zoom_amount if current_round.zoom_amount != Vector2.ZERO else default_zoom
 	_reset_wrap_bounds(current_round.wrap_bounds)
+	
 	if current_round_number == 2:
 		scroll_screen_effect.scroll_timed(Vector2(0.5, 0), 2.0)
 		#scroll_screen_effect.scroll_continuous(Vector2(0.5, 0.5), 0.2)
