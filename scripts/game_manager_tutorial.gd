@@ -24,7 +24,6 @@ var blue_team_current_players: int = 0
 var gold_team_current_players: int = 0
 var controls_tween: Tween
 var round_was_won: bool = false
-		
 @export var scroll_screen_effect: ScreenScrollEffect 
 @export var win_sound: AudioStream 
 @export var round_win_sound: AudioStream 
