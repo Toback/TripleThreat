@@ -2,7 +2,7 @@ extends Node2D
 
 @export var disco_ball_sound: AudioStream
 
-const SPEED = 20
+const SPEED = 17
 
 var animated_sprite: AnimatedSprite2D
 var direction = 1

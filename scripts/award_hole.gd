@@ -30,7 +30,10 @@ func _process(delta: float)-> void:
 func _on_body_entered(_body: Node2D) -> void:
 	if _body.is_in_group("Player") and _body.is_in_group(team) and "unfilled" in animated_sprite.animation:
 		if _body.has_berry:
-			animated_sprite.play("filled")
+			if team == "Blue":
+				animated_sprite.play("filled_blue")
+			else:
+				animated_sprite.play("filled_gold")
 			_body.has_berry = false
 			_body.award.visible = false
 			_body.award.active = false

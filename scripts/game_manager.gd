@@ -1,6 +1,6 @@
 extends Node
 
-var wins_needed: int = 2
+var wins_needed: int = 3
 var current_round_number: int = 1
 var blue_team_score: int = 0
 var blue_team_current_berries: int
@@ -10,12 +10,15 @@ var gold_team_current_berries: int
 var gold_berries_needed_to_win: int
 var player_id_of_pauser: int = -1
 var default_zoom: Vector2 = Vector2(5,5)
+var blue_team_current_players: int = 0
+var gold_team_current_players: int = 0
 @export var camera : Camera2D
 @export var scroll_screen_effect: ScreenScrollEffect 
 @export var round_win_sound: AudioStream 
 @export var round_win_increment: AudioStream
 @export var round_start_sound: AudioStream
 @export var current_round : Round
+@export var win_sound: AudioStream 
 @onready var score_label: Label = $ScoreLabel
 @onready var fade_to_black = $BetweenRoundsUI/FadeToBlackColorRect
 @onready var fade_to_black_pause_menu = $PauseMenu/FadeToBlackColorRect2
@@ -44,12 +47,15 @@ func _ready() -> void:
 	go_control_pos = go_control.position
 	Global.snail_win.connect(round_win)
 	Global.berry_win.connect(round_win)
+	Global.military_win.connect(round_win)
 	Global.replay_finished.connect(end_round)
 	Global.snail_crossed_finish.connect(handle_score_snail)
 	Global.score_berry.connect(handle_score_berry)
 	Global.pause_game.connect(handle_pause)
+	Global.kill_player.connect(handle_kill_player)
 	#AudioManager.play_background(current_round.background_music, -30.0)
 	start_round()
+	Engine.time_scale = 0.8
 
 func handle_pause(player_id: int):
 	if Global.game_state == Global.GameState.PLAYING:
@@ -96,7 +102,19 @@ func handle_score_berry(team: String)->void:
 	if gold_team_current_berries == gold_berries_needed_to_win or\
 	   blue_team_current_berries == blue_berries_needed_to_win:
 		Global.berry_win.emit(team)
-	
+
+func handle_kill_player(team: String):
+	if team == "Gold":
+		gold_team_current_players -= 1
+	if team == "Blue":
+		blue_team_current_players -= 1
+	if gold_team_current_players == 0:
+		AudioManager.play_sound(win_sound, -20.0, 0, 0, AudioManager.Bus.MASTER, false)
+		Global.military_win.emit("Blue")
+	if blue_team_current_players == 0:
+		AudioManager.play_sound(win_sound, -20.0, 0, 0, AudioManager.Bus.MASTER, false)
+		Global.military_win.emit("Gold")
+
 
 func round_win(winning_team: String):
 	if Global.game_state != Global.GameState.BETWEEN_ROUNDS:
@@ -161,14 +179,18 @@ func start_round():
 	camera.zoom = current_round.zoom_amount if current_round.zoom_amount != Vector2.ZERO else default_zoom
 	_reset_wrap_bounds(current_round.wrap_bounds)
 	
-	if current_round_number == 2:
-		scroll_screen_effect.scroll_timed(Vector2(0.5, 0), 2.0)
+	#if current_round_number == 1:
+		#scroll_screen_effect.scroll_continuous(Vector2(0.5, 0.0), 0.2/3)
+	#if current_round_number == 2:
+		#scroll_screen_effect.scroll_timed(Vector2(0, 0), 2.0)
 		#scroll_screen_effect.scroll_continuous(Vector2(0.5, 0.5), 0.2)
 	# handle game state values
 	blue_team_current_berries = 0
 	gold_team_current_berries = 0
 	blue_berries_needed_to_win = 0
 	gold_berries_needed_to_win = 0
+	blue_team_current_players = 3
+	gold_team_current_players = 3
 	for node in get_tree().get_nodes_in_group("Blue"):
 		if node is AwardHole:
 			blue_berries_needed_to_win += 1
@@ -177,7 +199,7 @@ func start_round():
 		if node is AwardHole:
 			gold_berries_needed_to_win += 1
 	# Set up UI to play again. Useful for 2nd round and onwards	
-	Engine.time_scale = 1.0
+	#Engine.time_scale = 1.0
 	AudioManager.play_sound(round_start_sound, -20)
 	round_label.text = "Round %s" % current_round_number	
 	go_label.modulate.a = 0.0
@@ -231,7 +253,11 @@ func end_round():
 	# Load new Round immeditately
 	#var new_round = preload("res://scenes/map_forest_1.tscn").instantiate()
 	#new_round.name = "CurrentRound"
-	var new_round = preload("res://scenes/map_forest_zoom_out.tscn").instantiate()
+	var new_round
+	if current_round_number % 2 == 1:
+		new_round = preload("res://scenes/map_forest_zoom_out.tscn").instantiate()
+	else:
+		new_round = preload("res://scenes/map_forest_1.tscn").instantiate()
 	new_round.name = "CollisionTestRound"
 	
 	# Fade to dim

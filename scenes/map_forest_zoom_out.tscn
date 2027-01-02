@@ -745,10 +745,10 @@ autoplay = "idle"
 offset = Vector2(0, -10.5)
 
 [node name="Net" parent="." groups=["Blue"] instance=ExtResource("17_beal8")]
-position = Vector2(-103, 70)
+position = Vector2(-103, 8)
 
 [node name="DiscoBall" parent="." instance=ExtResource("18_ob0ql")]
-position = Vector2(1, 67)
+position = Vector2(1, 5)
 
 [node name="Award" parent="." instance=ExtResource("19_y8bhi")]
 position = Vector2(-59, 40)
@@ -794,5 +794,26 @@ offset_bottom = 150.0
 grow_horizontal = 2
 grow_vertical = 2
 
+[node name="AwardHole5" parent="." groups=["Blue"] instance=ExtResource("20_k7mlg")]
+position = Vector2(-131, 70)
+
+[node name="AwardHole6" parent="." groups=["Gold"] instance=ExtResource("20_k7mlg")]
+position = Vector2(130, 70)
+
+[node name="Award3" parent="." instance=ExtResource("19_y8bhi")]
+position = Vector2(-59, 100)
+
+[node name="Award4" parent="." instance=ExtResource("19_y8bhi")]
+position = Vector2(62, 100)
+
+[node name="Award5" parent="." instance=ExtResource("19_y8bhi")]
+position = Vector2(0, 90)
+
+[node name="Net2" parent="." groups=["Gold"] instance=ExtResource("17_beal8")]
+position = Vector2(137, 8)
+
 [editable path="Award"]
 [editable path="Award2"]
+[editable path="Award3"]
+[editable path="Award4"]
+[editable path="Award5"]

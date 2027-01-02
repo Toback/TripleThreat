@@ -1069,7 +1069,7 @@ layout_mode = 2
 size_flags_vertical = 1
 theme_override_fonts/font = ExtResource("5_18ju4")
 theme_override_font_sizes/font_size = 50
-text = "Jump / Fly"
+text = "Multi-Jump"
 
 [node name="Label3" type="Label" parent="GameManager/ControlsExplanation/CenterContainer/SubViewportContainer/SubViewport/HBoxContainer"]
 material = SubResource("ShaderMaterial_r8p2v")
